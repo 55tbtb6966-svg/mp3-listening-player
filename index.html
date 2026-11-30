@@ -390,7 +390,7 @@ body.dark-mode .study-controls select{
 .chapter{position:relative;min-height:60px;padding-bottom:15px}
 .chapter .chapter-star{position:absolute;right:1px;bottom:1px;min-width:24px;min-height:23px;padding:0 2px;border:0;border-radius:6px;background:transparent;color:#687c9c;font-size:20px;line-height:22px;cursor:pointer}
 .chapter .chapter-star.is-saved{color:#c18411;background:#fff0cb}
-.chapter .chapter-play{appearance:none;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;border:0;background:transparent;color:inherit;cursor:pointer;padding:4px 0 0}
+.chapter .chapter-play{appearance:none;-webkit-appearance:none;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;border:0;background:transparent !important;color:inherit;cursor:pointer;padding:4px 0 0;outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
 .chapter .chapter-play strong{font-size:12px}.chapter .chapter-play small{font-size:10px}
 .chapter-records{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px;font-size:12px}
 .chapter-records button{font-size:12px;padding:7px 10px;border-radius:8px}
@@ -414,6 +414,24 @@ body.dark-mode .chapter .chapter-star{color:#b3bfd3}
 body.dark-mode .star-playback-controls button{background:#263a54;border-color:#46607d;color:#e1ecff}
 body.dark-mode .star-playback-controls button.on{background:#385982;border-color:#739ccf}
 body.dark-mode .star-playback-controls span{color:#b5c4d9}
+
+.chapter.selected .chapter-play,
+.chapter.selected .chapter-play:focus,
+.chapter.selected .chapter-play:active,
+.chapter.selected .chapter-play:hover{
+  background:transparent !important;
+  box-shadow:none !important;
+  outline:none !important;
+}
+.chapter .chapter-play::-moz-focus-inner{border:0}
+.chapter .chapter-star,
+.chapter .chapter-star:focus,
+.chapter .chapter-star:active{
+  -webkit-tap-highlight-color:transparent;
+  outline:none;
+  box-shadow:none;
+}
+
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="English MP3"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-180.png"></head><body><main><h1 class="player-title"><img src="app-icon-180.png" alt="" class="player-title-icon">English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div class="quick-folder" aria-label="教材フォルダの再選択">
   <p id="lastFolderName" class="quick-folder-name" aria-live="polite">前回のフォルダ：未登録</p>
   <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
