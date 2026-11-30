@@ -626,7 +626,7 @@ function updateStarOnlyUI(){
  starOnlyToggle.classList.toggle('on',starOnly);
  starOnlyToggle.setAttribute('aria-pressed',String(starOnly));
  starPlaybackHint.textContent=starOnly
-   ?ids.length?`登録した${ids.length}チャプターだけを番号順に再生します。`:'登録がありません。☆を追加してください。'
+   ?ids.length?`登録した${ids.length}チャプターだけを表示・番号順に再生します。`:'登録がありません。☆を追加してください。'
    :ids.length?`登録済み ${ids.length}件 ／ 通常再生中`:'☆を登録すると、登録した英文だけを再生できます。';
 }
 starOnlyToggle.addEventListener('click',()=>{
@@ -642,7 +642,7 @@ starOnlyToggle.addEventListener('click',()=>{
  }else{
   starOnly=false;starCurrentIndex=-1;starFinished=false;studyReset();
  }
- updateStarOnlyUI();draw();
+ updateStarOnlyUI();lastChapterDraw=-1;maybeDrawChapters(true);draw();
 });
 function checkStarOnly(){
  if(!starOnly||!ready||studyEnabled.checked||audio.paused||audio.ended||starSeekGuard||starFinished)return;
@@ -698,8 +698,9 @@ function toggleChapterStar(t,index){
  const chapterNumber=index+1;
  if(old.has(chapterNumber))old.delete(chapterNumber);else old.add(chapterNumber);
  chapterStarDatabase[key]={...(chapterStarDatabase[key]||{}),name:t.file.name,size:t.file.size,duration:Number.isFinite(t.duration)?Math.round(t.duration*1000)/1000:null,chapters:[...old].sort((a,b)=>a-b),silence:$('#silence').value,starsUpdatedAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
- rememberChapterStars();drawChapters();updateStarOnlyUI();
- if(starOnly&&t===currentTrack()&&!savedChapterIndices(t).length){starOnly=false;starCurrentIndex=-1;starFinished=false;studyReset();updateStarOnlyUI();}
+ rememberChapterStars();
+ if(starOnly&&t===currentTrack()&&!savedChapterIndices(t).length){starOnly=false;starCurrentIndex=-1;starFinished=false;studyReset();}
+ updateStarOnlyUI();lastChapterDraw=-1;maybeDrawChapters(true);
 }
 function mergeChapterStarFile(record){
  if(!record||!['elp-chapter-stars-v1','elp-chapter-bookmarks-v2'].includes(record.format)||!Array.isArray(record.entries))return false;
@@ -1017,7 +1018,7 @@ for(const control of [studyRepetitions,studyPause])control.addEventListener('cha
  try{localStorage.setItem(control===studyRepetitions?'elp-study-reps':'elp-study-pause',control.value)}catch(e){}
  studyReset();
 });
-const tracks=Array(12).fill(null);let slots=[...document.querySelectorAll('[data-slot]')];let active=0,ready=false,loadId=0,analysisId=0;let pendingLoaded=null,pendingError=null;let chapterLoopGuard=false;let chapterFollow=true;let lastFollowedChapter=-1;const fmt=n=>Number.isFinite(n)?`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}.${Math.floor((n%1)*10)}`:'0:00.0';const currentTrack=()=>tracks[active];function msg(t,error=false){status.textContent=t;status.classList.toggle('error',error)}function buttons(){const t=currentTrack();document.querySelectorAll('button[disabled],button[data-jump],#setA,#setB,#clearAB,#clearPoints,#gotoA,#toggleAB').forEach(b=>{if(!b.classList.contains('slot'))b.disabled=!ready});seek.disabled=!ready;const valid=t&&t.A!==null&&t.B!==null&&t.B>t.A;$('#toggleAB').disabled=!ready||!valid||studyEnabled.checked||starOnly;$('#gotoA').disabled=!ready||!t||t.A===null||studyEnabled.checked||starOnly;$('#clearPoints').disabled=!ready||!t||(t.A===null&&t.B===null);$('#clearAB').disabled=!ready||!t||!t.repeat;$('#setB').disabled=!ready||studyEnabled.checked||starOnly;$('#atime').textContent=t&&t.A!==null?fmt(t.A):'未設定';$('#btime').textContent=t&&t.B!==null?fmt(t.B):'未設定';$('#toggleAB').textContent=t&&t.repeat?'リピート ON':'リピート OFF';$('#toggleAB').classList.toggle('activeAB',!!(t&&t.repeat));$('#abstate').textContent=t&&t.repeat?'A〜Bを繰り返し再生中':valid?'区間設定済み（リピートOFF）':'音源ごとにA・B位置を保持します。'}function drawChapters(){const t=currentTrack(),bar=$('#chapterbar');updateChapterStarCount();const previousScroll=bar.scrollLeft;bar.replaceChildren();const chapters=t?.chapters||[];if(!chapters.length){const span=document.createElement('span');span.className='chapterhelp';span.textContent=t?'解析待ち、または無音区間が見つかりません':'音源を選択してください';bar.append(span)}else{const pos=audio.currentTime||0;let selected=0;chapters.forEach((c,i)=>{if(c<=pos+0.05)selected=i});if(t.chapterRepeat&&Number.isInteger(t.selectedChapter))selected=Math.min(t.selectedChapter,chapters.length-1);chapters.forEach((c,i)=>{const b=document.createElement('div');b.className='chapter'+(i===selected?' selected':'');
+const tracks=Array(12).fill(null);let slots=[...document.querySelectorAll('[data-slot]')];let active=0,ready=false,loadId=0,analysisId=0;let pendingLoaded=null,pendingError=null;let chapterLoopGuard=false;let chapterFollow=true;let lastFollowedChapter=-1;const fmt=n=>Number.isFinite(n)?`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}.${Math.floor((n%1)*10)}`:'0:00.0';const currentTrack=()=>tracks[active];function msg(t,error=false){status.textContent=t;status.classList.toggle('error',error)}function buttons(){const t=currentTrack();document.querySelectorAll('button[disabled],button[data-jump],#setA,#setB,#clearAB,#clearPoints,#gotoA,#toggleAB').forEach(b=>{if(!b.classList.contains('slot'))b.disabled=!ready});seek.disabled=!ready;const valid=t&&t.A!==null&&t.B!==null&&t.B>t.A;$('#toggleAB').disabled=!ready||!valid||studyEnabled.checked||starOnly;$('#gotoA').disabled=!ready||!t||t.A===null||studyEnabled.checked||starOnly;$('#clearPoints').disabled=!ready||!t||(t.A===null&&t.B===null);$('#clearAB').disabled=!ready||!t||!t.repeat;$('#setB').disabled=!ready||studyEnabled.checked||starOnly;$('#atime').textContent=t&&t.A!==null?fmt(t.A):'未設定';$('#btime').textContent=t&&t.B!==null?fmt(t.B):'未設定';$('#toggleAB').textContent=t&&t.repeat?'リピート ON':'リピート OFF';$('#toggleAB').classList.toggle('activeAB',!!(t&&t.repeat));$('#abstate').textContent=t&&t.repeat?'A〜Bを繰り返し再生中':valid?'区間設定済み（リピートOFF）':'音源ごとにA・B位置を保持します。'}function drawChapters(){const t=currentTrack(),bar=$('#chapterbar');updateChapterStarCount();const previousScroll=bar.scrollLeft;bar.replaceChildren();const chapters=t?.chapters||[];if(!chapters.length){const span=document.createElement('span');span.className='chapterhelp';span.textContent=t?'解析待ち、または無音区間が見つかりません':'音源を選択してください';bar.append(span)}else{const pos=audio.currentTime||0;let selected=0;chapters.forEach((c,i)=>{if(c<=pos+0.05)selected=i});if(t.chapterRepeat&&Number.isInteger(t.selectedChapter))selected=Math.min(t.selectedChapter,chapters.length-1);chapters.forEach((c,i)=>{if(starOnly&&!chapterStarSet(t).has(i+1))return;const b=document.createElement('div');b.dataset.chapterIndex=String(i);b.className='chapter'+(i===selected?' selected':'');
  const playPart=document.createElement('button');playPart.type='button';playPart.className='chapter-play';
  const number=document.createElement('strong');number.textContent=String(i+1);
  const clock=document.createElement('small');clock.textContent=fmt(c);playPart.append(number,clock);
@@ -1056,7 +1057,7 @@ function maybeDrawChapters(force=false){
   drawChapters();
  }
  drawChapterTicks();
- const bar=$('#chapterbar'),item=bar.querySelectorAll('.chapter')[idx];
+ const bar=$('#chapterbar'),item=[...bar.querySelectorAll('.chapter')].find(el=>Number(el.dataset.chapterIndex)===idx);
  if(!item)return;
  // After a chapter is selected manually, preserve the list position while the
  // playing chapter remains visible. Recenter only when it moves out of view.
