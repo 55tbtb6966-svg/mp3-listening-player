@@ -435,6 +435,28 @@ body.dark-mode .star-playback-controls span{color:#b5c4d9}
 
 body.dark-mode .chapter{--chapter-base:#2c4565;--chapter-fill:#3f75dc}
 .chapter.selected .chapter-play strong,.chapter.selected .chapter-play small{color:inherit}
+
+/* Per-MP3 chapter record management lives in advanced settings only. */
+.record-manager{margin:10px 0;padding:12px;border:1px solid #c8d7eb;background:#edf3fb;border-radius:12px}
+.record-manager-title{font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.record-count{font-size:12px;color:#415f84;font-weight:600}
+.record-file-list{max-height:220px;overflow-y:auto;border:1px solid #c8d7eb;border-radius:9px;background:#f6f9fe;margin:9px 0;padding:6px}
+.record-file-row{display:flex;align-items:center;gap:7px;justify-content:space-between;border-bottom:1px solid #d9e4f0;padding:7px 4px;font-size:12px}
+.record-file-row:last-child{border-bottom:0}
+.record-file-row .record-file-name{min-width:0;overflow-wrap:anywhere;flex:1}
+.record-file-row .record-file-name small{display:block;color:#63758b;margin-top:3px}
+.record-file-row button{font-size:12px;min-height:32px;padding:5px 8px;flex:none}
+.record-review{background:#f7faff;border:1px solid #d0dff3;border-radius:9px;padding:10px;margin:9px 0}
+.record-review-title{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.record-review-detail{font-size:12px;color:#41536d;line-height:1.6;margin:5px 0 9px;white-space:pre-line}
+.record-review-actions{display:flex;gap:6px;flex-wrap:wrap}
+.record-review-actions button,.record-history-actions button{font-size:12px;min-height:36px;padding:6px 9px}
+.record-history-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.record-history-actions span{flex:1;min-width:160px}
+body.dark-mode .record-manager{background:#223248;border-color:#445e7b}
+body.dark-mode .record-file-list,body.dark-mode .record-review{background:#1b293d;border-color:#46617c}
+body.dark-mode .record-file-row{border-color:#40556d}
+body.dark-mode .record-file-row .record-file-name small,body.dark-mode .record-review-detail,body.dark-mode .record-count{color:#b8cbe4}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="English MP3"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-180.png"></head><body><main><h1 class="player-title"><img src="app-icon-180.png" alt="" class="player-title-icon">English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div class="quick-folder" aria-label="教材フォルダの再選択">
   <p id="lastFolderName" class="quick-folder-name" aria-live="polite">前回のフォルダ：未登録</p>
   <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -477,7 +499,23 @@ body.dark-mode .chapter{--chapter-base:#2c4565;--chapter-fill:#3f75dc}
 <div class="navigation-group"><div class="navigation-group-title">音源を切り替え</div>
   <div class="navigation-buttons"><button id="prevTrack" type="button" aria-label="前の音源、または現在の音源の先頭へ">⏮ <span>前の音源</span></button><button id="nextTrack" type="button" aria-label="次の音源へ">⏭ <span>次の音源</span></button></div></div>
 </div><section class="section framed-setting"><h2>細かい巻き戻し・早送り</h2><div class="grid"><button data-jump="-0.5" disabled>−0.5秒</button><button data-jump="-1" disabled>−1秒</button><button data-jump="-2" disabled>−2秒</button><button data-jump="-3" disabled>−3秒</button><button data-jump="-5" disabled>−5秒</button><button data-jump="1" disabled>＋1秒</button></div></section>
-<details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section settings-card chapter-records-settings"><h2>チャプター登録・バックアップ</h2><div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button type="button" id="exportChapterStars">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section lesson-memory-settings settings-card">
+<details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section settings-card chapter-records-settings"><h2>チャプター登録・バックアップ</h2>
+<div class="record-manager" aria-label="チャプター記録の個別管理">
+ <div class="record-manager-title">チャプター記録の確認 <span id="recordIssueCount" class="record-count">未確認</span></div>
+ <p class="lesson-help">選択・解析したMP3のみ照合します。未解析の音源は「未確認」です。不一致の際は自動上書きしません。</p>
+ <div id="chapterRecordList" class="record-file-list" aria-live="polite">音源を読み込んでください。</div>
+ <div id="chapterRecordReview" class="record-review" hidden>
+  <div id="recordReviewTitle" class="record-review-title"></div>
+  <div id="recordReviewDetail" class="record-review-detail"></div>
+  <div class="record-review-actions">
+   <button type="button" id="recordUseSaved">保存記録を使用</button>
+   <button type="button" id="recordUseNew">新しい解析結果を採用</button>
+   <button type="button" id="recordDefer">保留する</button>
+  </div>
+ </div>
+ <div class="record-history-actions"><button type="button" id="recordUndo" disabled>このMP3の直前の記録に戻す</button><span id="recordHistoryInfo" class="lesson-help">変更履歴はMP3ごとに保存します。</span></div>
+</div>
+<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button type="button" id="exportChapterStars">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section lesson-memory-settings settings-card">
 <h2>音源の記憶管理</h2>
 <p class="lesson-help">教材ごとの音源名・配置順を端末に記憶します。同じ教材内の1ファイル入れ替えも自動保存します。MP3本体やiCloud上のファイルは変更しません。</p>
 <div class="memory-reset-row"><button type="button" id="resetCurrentLesson">現在の教材の記憶をリセット</button><button type="button" id="resetAllLessons" class="reset-all">全教材の記憶をリセット</button></div>
@@ -606,6 +644,19 @@ function lessonFileKey(f){
 const CHAPTER_STAR_KEY='elp-chapter-stars-v1';
 let chapterStarDatabase={};
 try{const parsed=JSON.parse(localStorage.getItem(CHAPTER_STAR_KEY)||'{}');if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))chapterStarDatabase=parsed}catch(e){}
+// A bounded per-MP3 edit history (audio bytes never stored).
+const CHAPTER_HISTORY_KEY='elp-chapter-history-v1';
+let chapterRecordHistory={};
+try{const parsed=JSON.parse(localStorage.getItem(CHAPTER_HISTORY_KEY)||'{}');if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))chapterRecordHistory=parsed}catch(e){}
+function saveChapterHistory(){try{localStorage.setItem(CHAPTER_HISTORY_KEY,JSON.stringify(chapterRecordHistory))}catch(e){msg('変更履歴の保存容量が不足しています。',true)}}
+function rememberBeforeRecordChange(t,reason){
+ const key=starTrackKey(t),old=key&&chapterStarDatabase[key];
+ if(!old)return;
+ const rows=Array.isArray(chapterRecordHistory[key])?chapterRecordHistory[key]:[];
+ rows.unshift({at:new Date().toISOString(),reason,record:JSON.parse(JSON.stringify(old))});
+ chapterRecordHistory[key]=rows.slice(0,5);saveChapterHistory();
+}
+function currentRecordName(t){return (t?.lesson?t.lesson+' / ':'')+(t?.name||'不明なMP3')}
 function starTrackKey(t){
  if(!t?.file)return null;
  // Name and byte length identify the file independent of folder and copy timestamp.
@@ -618,7 +669,7 @@ function chapterStarEntry(t){
  if(Number.isFinite(entry.duration)&&Number.isFinite(t?.duration)&&Math.abs(entry.duration-t.duration)>0.5)return null;
  return entry;
 }
-function chapterStarSet(t){const entry=chapterStarEntry(t);return new Set(Array.isArray(entry?.chapters)?entry.chapters:[])}
+function chapterStarSet(t){const entry=chapterStarEntry(t);return new Set(entry?.starsPending||t?.suspendStars?[]:Array.isArray(entry?.chapters)?entry.chapters:[])}
 // Review mode is independent of star registration and does not alter saved stars.
 const starOnlyToggle=$('#starOnlyToggle'),starPlaybackHint=$('#starPlaybackHint');
 let starOnly=false,starCurrentIndex=-1,starFinished=false,starSeekGuard=false,starSeekTimer=null;
@@ -700,9 +751,10 @@ function validChapterSnapshot(entry,duration){
  }
  return true;
 }
-function saveChapterSnapshot(t,starts,ends){
+function saveChapterSnapshot(t,starts,ends,allowReplace=false){
  const key=starTrackKey(t);if(!key||!Number.isFinite(t.duration))return;
  const existing=chapterStarDatabase[key]||{};
+ if(!allowReplace&&Object.keys(existing).length&&Array.isArray(existing.starts))return;
  const updated={...existing,name:t.file.name,size:t.file.size,duration:Math.round(t.duration*1000)/1000,
   silence:String($('#silence').value),chapters:Array.isArray(existing.chapters)?existing.chapters:[],starts:[...starts],ends:[...ends],timingsUpdatedAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
  chapterStarDatabase[key]=updated;rememberChapterStars();
@@ -718,7 +770,7 @@ function toggleChapterStar(t,index){
  const old=chapterStarSet(t);
  const chapterNumber=index+1;
  if(old.has(chapterNumber))old.delete(chapterNumber);else old.add(chapterNumber);
- chapterStarDatabase[key]={...(chapterStarDatabase[key]||{}),name:t.file.name,size:t.file.size,duration:Number.isFinite(t.duration)?Math.round(t.duration*1000)/1000:null,chapters:[...old].sort((a,b)=>a-b),silence:$('#silence').value,starsUpdatedAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+ chapterStarDatabase[key]={...(chapterStarDatabase[key]||{}),name:t.file.name,size:t.file.size,duration:Number.isFinite(t.duration)?Math.round(t.duration*1000)/1000:null,chapters:[...old].sort((a,b)=>a-b),starsPending:false,heldStars:[],silence:$('#silence').value,starsUpdatedAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
  rememberChapterStars();
  if(starOnly&&t===currentTrack()&&!savedChapterIndices(t).length){starOnly=false;starCurrentIndex=-1;starFinished=false;studyReset();}
  updateStarOnlyUI();lastChapterDraw=-1;maybeDrawChapters(true);
@@ -748,6 +800,8 @@ function mergeChapterStarFile(record){
    duration:Number.isFinite(entry.duration)?entry.duration:(previous?.duration??null)};
   if(useIncomingStars){
    importedEntry.chapters=chapters;
+   importedEntry.starsPending=Boolean(entry.starsPending);
+   importedEntry.heldStars=Array.isArray(entry.heldStars)?entry.heldStars.filter(n=>Number.isInteger(n)&&n>0):[];
    importedEntry.starsUpdatedAt=entry.starsUpdatedAt||entry.updatedAt||record.exportedAt||null;
   }
   if(useIncomingTimings){
@@ -759,6 +813,16 @@ function mergeChapterStarFile(record){
   chapterStarDatabase[key]=importedEntry;imported++;
  }
  if(imported)rememberChapterStars();
+ if(record.history&&typeof record.history==='object'&&!Array.isArray(record.history)){
+  for(const [key,rows] of Object.entries(record.history)){
+   if(!Array.isArray(rows))continue;
+   const local=Array.isArray(chapterRecordHistory[key])?chapterRecordHistory[key]:[];
+   const merged=[...local,...rows.filter(x=>x&&typeof x.at==='string'&&x.record&&typeof x.record==='object')];
+   const uniq=new Map();for(const row of merged)uniq.set(row.at+'|'+row.reason,row);
+   chapterRecordHistory[key]=[...uniq.values()].sort((a,b)=>b.at.localeCompare(a.at)).slice(0,5);
+  }
+  saveChapterHistory();
+ }
  return true;
 }
 async function importChapterStarFile(files){
@@ -788,12 +852,101 @@ $('#exportChapterStars').addEventListener('click',()=>{
  const date=new Date();
  const stamp=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')+'_'+
   [date.getHours(),date.getMinutes(),date.getSeconds()].map(n=>String(n).padStart(2,'0')).join('-');
- const payload={format:'elp-chapter-bookmarks-v2',version:2,exportedAt:date.toISOString(),entries};
+ const payload={format:'elp-chapter-bookmarks-v2',version:2,exportedAt:date.toISOString(),entries,history:chapterRecordHistory};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download=`chapter-records-${stamp}.json`;document.body.append(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),60000);
  $('#starRecordStatus').textContent=`日付付きJSONの保存操作を開始しました。ファイルアプリで English MP3／学習記録／ に保存してください（元のJSONは自動更新されません）。`;
+});
+// Compare the on-device chapter analysis with the saved record per MP3.
+// A mismatch never mutates the authoritative saved starts, ends or stars.
+function compareChapterRecords(saved,detected,duration,silence){
+ if(!saved||(!Array.isArray(saved.starts)&&!Array.isArray(saved.ends)))return {kind:'new',reason:'チャプター位置の保存記録なし'};
+ if(!validChapterSnapshot(saved,duration))return {kind:'conflict',reason:'記録の長さまたはチャプター位置が一致しません'};
+ if(String(saved.silence)!==String(silence))return {kind:'conflict',reason:'無音判定設定が保存時と異なります'};
+ if(saved.starts.length!==detected.starts.length)return {kind:'conflict',reason:'チャプター数が異なります'};
+ // Ignore very small decoder variation; detect a meaningful shift of a boundary.
+ for(let i=0;i<saved.starts.length;i++)if(Math.abs(saved.starts[i]-detected.starts[i])>0.18)
+  return {kind:'conflict',reason:'開始時刻が0.18秒より大きく異なる箇所があります'};
+ for(let i=0;i<saved.ends.length;i++)if(Math.abs(saved.ends[i]-detected.ends[i])>0.22)
+  return {kind:'conflict',reason:'終了時刻が0.22秒より大きく異なる箇所があります'};
+ return {kind:'match',reason:'保存記録と一致'};
+}
+function getRecordStatus(t){
+ if(t?.pendingChapterReview)return t.recordCheckStatus==='deferred'?'保留中':'要確認';
+ if(t?.recordCheckStatus==='match')return '一致';
+ if(t?.recordCheckStatus==='new')return '新規保存';
+ if(t?.recordCheckStatus==='saved')return '保存記録を使用';
+ if(t?.recordCheckStatus==='adopted')return '新規解析を採用';
+ if(t?.recordCheckStatus==='deferred')return '保留中';
+ return '未確認';
+}
+function showRecordReview(t){
+ const panel=$('#chapterRecordReview'),title=$('#recordReviewTitle'),detail=$('#recordReviewDetail');
+ const pending=t?.pendingChapterReview;
+ panel.hidden=!pending;
+ if(pending){
+  title.textContent=currentRecordName(t);
+  const previous=pending.previous,upcoming=pending.candidate;
+  detail.textContent=`不一致：${pending.reason}\n保存：${previous?.starts?.length??'なし'}チャプター ／ 今回：${upcoming.starts.length}チャプター\n新しい結果を採用すると、このMP3の旧☆登録は保留し、変更前の記録を履歴に保存します。`;
+ }
+ const key=starTrackKey(t),history=key&&chapterRecordHistory[key]||[];
+ $('#recordUndo').disabled=!t||!history.length;
+ $('#recordHistoryInfo').textContent=history.length?`このMP3の履歴：${history.length}件（最新：${history[0].at.slice(0,19).replace('T',' ')}）`:'このMP3の変更履歴はありません。';
+}
+function updateChapterRecordManager(){
+ const list=$('#chapterRecordList');if(!list)return;
+ const checked=tracks.filter(Boolean),issues=checked.filter(t=>t.pendingChapterReview);
+ $('#recordIssueCount').textContent=`要確認 ${issues.length}件 ／ 読込 ${checked.length}件`;
+ list.replaceChildren();
+ if(!checked.length){list.textContent='MP3を読み込むと、ここに状態が表示されます。';showRecordReview(null);return}
+ for(const t of checked){
+  const row=document.createElement('div');row.className='record-file-row';
+  const label=document.createElement('div');label.className='record-file-name';label.textContent=currentRecordName(t);
+  const detail=document.createElement('small');detail.textContent=getRecordStatus(t)+(t.pendingChapterReview?' ・ '+t.pendingChapterReview.reason:'');label.append(detail);row.append(label);
+  if(t.pendingChapterReview){const btn=document.createElement('button');btn.type='button';btn.textContent='確認';btn.onclick=()=>{const idx=tracks.indexOf(t);if(idx!==active){loadSlot(idx);msg('対象MP3を開きました。詳細設定で保存記録との違いを確認できます。')}else showRecordReview(t)};row.append(btn)}
+  list.append(row);
+ }
+ showRecordReview(currentTrack());
+}
+function resolveCurrentRecord(action){
+ const t=currentTrack(),pending=t?.pendingChapterReview;if(!pending)return;
+ const key=starTrackKey(t),previous=chapterStarDatabase[key];
+ if(action==='defer'){t.recordCheckStatus='deferred';// No changes to the saved record.
+  $('#chapterstatus').textContent='不一致を保留しました。保存記録は変更していません。詳細設定から再確認できます。';
+ }else if(action==='saved'){
+  if(validChapterSnapshot(previous,t.duration)){t.chapters=[...previous.starts];t.chapterEnds=[...previous.ends];t.suspendStars=false;t.recordCheckStatus='saved';}
+  else{t.recordCheckStatus='deferred';$('#chapterstatus').textContent='保存記録をこのMP3に適用できません。新しい解析結果を使うか保留してください。';updateChapterRecordManager();return}
+  t.pendingChapterReview=null;
+ }else if(action==='new'){
+  rememberBeforeRecordChange(t,'新しい解析結果を採用');
+  const now=new Date().toISOString();
+  const oldStars=Array.isArray(previous?.chapters)?previous.chapters:[];
+  chapterStarDatabase[key]={...(previous||{}),name:t.file.name,size:t.file.size,duration:Math.round(t.duration*1000)/1000,
+   silence:String($('#silence').value),starts:[...pending.candidate.starts],ends:[...pending.candidate.ends],
+   chapters:[],heldStars:oldStars,starsPending:oldStars.length>0,
+   starsUpdatedAt:now,timingsUpdatedAt:now,updatedAt:now};
+  rememberChapterStars();t.chapters=[...pending.candidate.starts];t.chapterEnds=[...pending.candidate.ends];t.suspendStars=false;
+  t.recordCheckStatus='adopted';t.pendingChapterReview=null;
+  if(starOnly){starOnly=false;starCurrentIndex=-1;starFinished=false;}
+  $('#chapterstatus').textContent='このMP3だけ新しいチャプターを採用しました。旧☆は履歴に保管しています。';
+ }
+ t.selectedChapter=0;studyReset();lastChapterDraw=-1;maybeDrawChapters(true);updateChapterStarCount();draw();updateChapterRecordManager();
+}
+$('#recordUseSaved').addEventListener('click',()=>resolveCurrentRecord('saved'));
+$('#recordUseNew').addEventListener('click',()=>resolveCurrentRecord('new'));
+$('#recordDefer').addEventListener('click',()=>resolveCurrentRecord('defer'));
+$('#recordUndo').addEventListener('click',()=>{
+ const t=currentTrack(),key=starTrackKey(t),history=key&&chapterRecordHistory[key];
+ if(!t||!history?.length)return;
+ const record=history.shift().record;
+ chapterStarDatabase[key]=record;saveChapterHistory();rememberChapterStars();
+ if(validChapterSnapshot(record,t.duration)){t.chapters=[...record.starts];t.chapterEnds=[...record.ends];t.suspendStars=false;t.recordCheckStatus='saved';t.pendingChapterReview=null;}
+ else{t.recordCheckStatus='deferred';}
+ if(starOnly){starOnly=false;starCurrentIndex=-1;starFinished=false;}
+ studyReset();lastChapterDraw=-1;maybeDrawChapters(true);draw();updateChapterRecordManager();
+ $('#chapterstatus').textContent='このMP3の記録を直前の状態に戻しました。';
 });
 function rememberCurrentLesson(){
  if(!selectedLesson)return;
@@ -855,7 +1008,7 @@ function loadLesson(name){
  });
  $('#lessonChoice').value=name;
  $('#advancedLessonChoice').value=name;
- if(chosen.length)loadSlot(0,true,false);else draw();
+ if(chosen.length)loadSlot(0,true,false);else draw();updateChapterRecordManager();
  rememberCurrentLesson();
  msg(`${name}：${chosen.length}音源を読み込みました${sorted.length>tracks.length?`（先頭${tracks.length}件／全${sorted.length}件）`:''}。未使用フォルダ内は除外しています。`);
 }
@@ -1463,7 +1616,7 @@ function changeTrackFromButton(direction){
  loadSlot(target,false,wasPlaying);
 }
 function draw(){updateStarOnlyUI();document.querySelector('#moveUp').disabled=active===0||!tracks[active];document.querySelector('#moveDown').disabled=active===tracks.length-1||!tracks[active];slots.forEach((b,i)=>{b.classList.toggle('active',i===active);b.querySelector('span').textContent=tracks[i]?.name||'未選択';b.title=tracks[i]?.name||'音源 '+(i+1)});$('#now').textContent=currentTrack()?`音源 ${active+1}：${currentTrack().name}`:`音源 ${active+1}：未選択`;$('#current').textContent=fmt(audio.currentTime);$('#duration').textContent=fmt(audio.duration);seek.max=Number.isFinite(audio.duration)?String(audio.duration):'0';if(document.activeElement!==seek)seek.value=String(audio.currentTime||0);play.textContent=studyPhase==='gap'?'▶ ポーズを終了':audio.paused?'▶ 再生':'Ⅱ 停止';studyRender();buttons();updateTrackSwitches();maybeDrawChapters();drawWaveform()}
-function storePosition(){const t=currentTrack();if(t&&ready&&Number.isFinite(audio.currentTime))t.position=audio.currentTime}function loadSlot(i,skipStore=false,autoPlay=false){if(i<0||i>=tracks.length)return;starCurrentIndex=-1;starFinished=false;starSeekGuard=false;if(!skipStore)storePosition();studyReset();audio.pause();if(pendingLoaded)audio.removeEventListener('loadedmetadata',pendingLoaded);if(pendingError)audio.removeEventListener('error',pendingError);pendingLoaded=null;pendingError=null;active=i;ready=false;lastChapterDraw=-1;lastFollowedChapter=-1;chapterFollow=true;analysisId++;const token=++loadId;audio.removeAttribute('src');audio.load();const t=currentTrack();draw();updateMediaSession();if(!t){maybeDrawChapters(true);msg(`音源 ${i+1} は未選択です。下の「MP3を追加・入れ替え」から選んでください。`);return}maybeDrawChapters(true);$('#chapterstatus').textContent=t.chapters?'チャプターを復元しました':'無音区間を解析します';msg('読み込み中: '+t.name);audio.src=t.url;audio.defaultPlaybackRate=Number(speed.value);audio.playbackRate=Number(speed.value);applyPitchSetting();audio.load();const loaded=()=>{if(token!==loadId)return;audio.playbackRate=Number(speed.value);applyPitchSetting();ready=true;t.duration=audio.duration;starCurrentIndex=-1;try{audio.currentTime=Math.min(t.position||0,Number.isFinite(audio.duration)?audio.duration:0)}catch(e){}draw();maybeDrawChapters(true);msg((autoPlay?'読み込み完了（自動再生）: ':'読み込み完了（一時停止中）: ')+t.name);if(!t.chapters)analyzeTrack(t,token);if(autoPlay){audio.play().catch(e=>msg('次の音源を自動再生できません: '+e.message,true))}};const failed=()=>{if(token!==loadId)return;ready=false;draw();msg('読み込みに失敗しました。音源が端末にダウンロードされているか確認してください。',true)};pendingLoaded=loaded;pendingError=failed;audio.addEventListener('loadedmetadata',loaded,{once:true});audio.addEventListener('error',failed,{once:true});}function moveTrack(direction){
+function storePosition(){const t=currentTrack();if(t&&ready&&Number.isFinite(audio.currentTime))t.position=audio.currentTime}function loadSlot(i,skipStore=false,autoPlay=false){if(i<0||i>=tracks.length)return;starCurrentIndex=-1;starFinished=false;starSeekGuard=false;if(!skipStore)storePosition();studyReset();audio.pause();if(pendingLoaded)audio.removeEventListener('loadedmetadata',pendingLoaded);if(pendingError)audio.removeEventListener('error',pendingError);pendingLoaded=null;pendingError=null;active=i;ready=false;lastChapterDraw=-1;lastFollowedChapter=-1;chapterFollow=true;analysisId++;const token=++loadId;audio.removeAttribute('src');audio.load();const t=currentTrack();draw();updateMediaSession();updateChapterRecordManager();if(!t){maybeDrawChapters(true);msg(`音源 ${i+1} は未選択です。下の「MP3を追加・入れ替え」から選んでください。`);return}maybeDrawChapters(true);$('#chapterstatus').textContent=t.chapters?'チャプターを復元しました':'無音区間を解析します';msg('読み込み中: '+t.name);audio.src=t.url;audio.defaultPlaybackRate=Number(speed.value);audio.playbackRate=Number(speed.value);applyPitchSetting();audio.load();const loaded=()=>{if(token!==loadId)return;audio.playbackRate=Number(speed.value);applyPitchSetting();ready=true;t.duration=audio.duration;starCurrentIndex=-1;updateChapterRecordManager();try{audio.currentTime=Math.min(t.position||0,Number.isFinite(audio.duration)?audio.duration:0)}catch(e){}draw();maybeDrawChapters(true);msg((autoPlay?'読み込み完了（自動再生）: ':'読み込み完了（一時停止中）: ')+t.name);if(!t.chapters)analyzeTrack(t,token);if(autoPlay){audio.play().catch(e=>msg('次の音源を自動再生できません: '+e.message,true))}};const failed=()=>{if(token!==loadId)return;ready=false;draw();msg('読み込みに失敗しました。音源が端末にダウンロードされているか確認してください。',true)};pendingLoaded=loaded;pendingError=failed;audio.addEventListener('loadedmetadata',loaded,{once:true});audio.addEventListener('error',failed,{once:true});}function moveTrack(direction){
  const target=active+direction;
  if(target<0||target>=tracks.length||!tracks[active])return;
  storePosition();
@@ -1577,18 +1730,27 @@ for(let i=0;i<bins;i++){
 }
 t.meterLevels=meterLevels;t.meterStep=meterStep;
 drawWaveform();
-const threshold=Math.max(.0025,peak*.035),minBins=Math.ceil(minSilence/.01);const result=[0],chapterEnds=[];let silenceStart=-1;for(let k=0;k<=count;k++){const quiet=k<count&&levels[k]<threshold;if(quiet){if(silenceStart<0)silenceStart=k}else if(silenceStart>=0){if(k-silenceStart>=minBins){const startTime=k*.01;const chapterStart=Math.max(silenceStart*.01+0.02,startTime-0.10);if(startTime-result[result.length-1]>=1.1&&startTime<buffer.duration-.2)(chapterEnds.push(Math.max(result[result.length-1]+0.1,silenceStart*.01-0.06)),result.push(Math.min(buffer.duration,chapterStart)))}silenceStart=-1}}const entry=chapterStarEntry(t);
-const reusable=validChapterSnapshot(entry,buffer.duration)&&String(entry.silence)===String($('#silence').value);
-if(reusable){
- t.chapters=[...entry.starts];t.chapterEnds=[...entry.ends];
+const threshold=Math.max(.0025,peak*.035),minBins=Math.ceil(minSilence/.01);const result=[0],chapterEnds=[];let silenceStart=-1;for(let k=0;k<=count;k++){const quiet=k<count&&levels[k]<threshold;if(quiet){if(silenceStart<0)silenceStart=k}else if(silenceStart>=0){if(k-silenceStart>=minBins){const startTime=k*.01;const chapterStart=Math.max(silenceStart*.01+0.02,startTime-0.10);if(startTime-result[result.length-1]>=1.1&&startTime<buffer.duration-.2)(chapterEnds.push(Math.max(result[result.length-1]+0.1,silenceStart*.01-0.06)),result.push(Math.min(buffer.duration,chapterStart)))}silenceStart=-1}}const entry=chapterStarEntry(t),key=starTrackKey(t),rawSaved=key&&chapterStarDatabase[key];
+const candidate={starts:result,ends:chapterEnds};
+const verdict=compareChapterRecords(rawSaved,candidate,buffer.duration,$('#silence').value);
+t.pendingChapterReview=null;t.suspendStars=false;
+if(verdict.kind==='match'){
+ t.chapters=[...entry.starts];t.chapterEnds=[...entry.ends];t.recordCheckStatus='match';
+}else if(verdict.kind==='new'){
+ t.chapters=result;t.chapterEnds=chapterEnds;saveChapterSnapshot(t,result,chapterEnds);t.recordCheckStatus='new';
 }else{
- t.chapters=result;t.chapterEnds=chapterEnds;
- saveChapterSnapshot(t,result,chapterEnds);
+ const canKeep=validChapterSnapshot(rawSaved,buffer.duration);
+ t.chapters=canKeep?[...rawSaved.starts]:result;
+ t.chapterEnds=canKeep?[...rawSaved.ends]:chapterEnds;
+ // When saved timing cannot be used, keep bookmarks out of the newly-detected positions.
+ t.suspendStars=!canKeep;
+ t.pendingChapterReview={reason:verdict.reason,previous:rawSaved,candidate};
+ t.recordCheckStatus='conflict';
 }
 t.selectedChapter=0;maybeDrawChapters(true);studyReset();
 if(starOnly&&savedChapterIndices(t).length){starSeekTo(savedChapterIndices(t)[0]);if(studyEnabled.checked)studyStartChapter(starCurrentIndex)}
-updateStarOnlyUI();
-note.textContent=t.chapters.length+(reusable?'チャプターを保存記録から復元しました。':'チャプター検出（無音 '+minSilence+'秒以上）。')+'番号を押すと移動します。';}catch(err){if(task!==analysisId)return;t.chapters=[0];t.chapterEnds=[];t.selectedChapter=0;studyReset();maybeDrawChapters(true);note.textContent='解析できませんでした。通常再生は可能です（'+err.message+'）。'}}
+updateStarOnlyUI();updateChapterRecordManager();
+note.textContent=t.chapters.length+(verdict.kind==='match'?'チャプターを保存記録から復元しました。':verdict.kind==='conflict'?'チャプター記録に不一致があります。詳細設定でこのMP3を確認してください。':'チャプター検出（無音 '+minSilence+'秒以上）。')+'番号を押すと移動します。';}catch(err){if(task!==analysisId)return;t.chapters=[0];t.chapterEnds=[];t.selectedChapter=0;studyReset();maybeDrawChapters(true);note.textContent='解析できませんでした。通常再生は可能です（'+err.message+'）。'}}
 $('#analyze').onclick=()=>{const t=currentTrack();if(t&&ready){t.chapters=null;t.chapterEnds=[];analyzeTrack(t,loadId)}};$('#silence').onchange=()=>{const t=currentTrack();if(t&&ready){t.chapters=null;t.chapterEnds=[];analyzeTrack(t,loadId)}};function chapterMove(direction){const t=currentTrack(),cs=t?.chapters||[];if(!ready||!cs.length)return;
 if(starOnly){const ids=savedChapterIndices(t);if(!ids.length)return;const at=studyChapterAt(audio.currentTime);const j=ids.indexOf(at);let targetIndex=direction>0?ids[Math.min(ids.length-1,j+1)]:ids[Math.max(0,j-1)];if(j<0)targetIndex=direction>0?(ids.find(i=>i>at)??ids[0]):([...ids].reverse().find(i=>i<at)??ids[0]);starSeekTo(targetIndex);if(studyEnabled.checked)studyStartChapter(targetIndex);draw();return}
 const pos=audio.currentTime;let target;if(direction>0)target=cs.find(c=>c>pos+.15);else{target=cs[0];for(const c of cs){if(c>=pos-.3)break;target=c}}if(target!==undefined){studyReset();t.selectedChapter=Math.max(0,cs.indexOf(target));chapterFollow=false;audio.currentTime=target;draw();maybeDrawChapters(true)}}$('#repeatChapter').onclick=()=>{const t=currentTrack();if(!ready||!t?.chapters?.length||studyEnabled.checked||starOnly)return;t.chapterRepeat=!t.chapterRepeat;if(t.chapterRepeat){t.repeat=false;let i=0;for(let k=0;k<t.chapters.length;k++)if(t.chapters[k]<=audio.currentTime+0.05)i=k;t.selectedChapter=i;chapterFollow=false;audio.currentTime=t.chapters[i]}draw();maybeDrawChapters(true)};$('#prevTrack').onclick=()=>changeTrackFromButton(-1);$('#nextTrack').onclick=()=>changeTrackFromButton(1);
