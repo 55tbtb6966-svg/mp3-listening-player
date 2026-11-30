@@ -457,6 +457,27 @@ body.dark-mode .record-manager{background:#223248;border-color:#445e7b}
 body.dark-mode .record-file-list,body.dark-mode .record-review{background:#1b293d;border-color:#46617c}
 body.dark-mode .record-file-row{border-color:#40556d}
 body.dark-mode .record-file-row .record-file-name small,body.dark-mode .record-review-detail,body.dark-mode .record-count{color:#b8cbe4}
+
+/* Source-specific record management and remembered track order. */
+.source-details-content .chapter-record-manager-settings,
+.source-details-content .lesson-memory-settings{
+  margin:12px 0;padding:12px;border-radius:12px;
+  background:#f0f5fc;border:1px solid #d7e1ee;
+}
+.source-details-content .chapter-record-manager-settings h2,
+.source-details-content .lesson-memory-settings h2{
+  margin:0 0 9px;font-size:16px;
+}
+.source-details-content .chapter-record-manager-settings button,
+.source-details-content .lesson-memory-settings button{
+  max-width:100%;white-space:normal;
+}
+body.dark-mode .source-details-content .chapter-record-manager-settings,
+body.dark-mode .source-details-content .lesson-memory-settings{
+  background:#1c314a;border-color:#405570;color:#e4eaf5;
+}
+body.dark-mode .source-details-content .chapter-record-manager-settings h2,
+body.dark-mode .source-details-content .lesson-memory-settings h2{color:#f0f5ff}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="English MP3"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-180.png"></head><body><main><h1 class="player-title"><img src="app-icon-180.png" alt="" class="player-title-icon">English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div class="quick-folder" aria-label="教材フォルダの再選択">
   <p id="lastFolderName" class="quick-folder-name" aria-live="polite">前回のフォルダ：未登録</p>
   <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -472,7 +493,29 @@ body.dark-mode .record-file-row .record-file-name small,body.dark-mode .record-r
     <input id="lessonFolder" type="file" webkitdirectory directory multiple aria-label="教材フォルダを選択">
   </label>
   <p class="lesson-help">「English MP3」を選んだ後は、画面上部の「教材フォルダ」プルダウンで教材A・教材Bなどを切り替えられます。教材Aだけを直接選ぶこともできます。各教材の直下のMP3だけを読み込み、「未使用」などの下位フォルダは除外します。保存するのは並び順だけで、MP3本体は保存しません。</p>
-</div><div id="status" class="status" role="status" aria-live="polite">教材ごとの最大音源数は3〜99件（3件刻み）。音源のタップは切り替えのみで、自動再生しません。</div><div class="trackendsettings"><div class="trackendtitle">音源全体の再生モード</div><div class="trackmode-row"><button type="button" id="trackEndMode" class="trackmodebtn" aria-label="音源全体の再生モードを切り替え" title="再生モードを切り替え">🔂 1音源リピート</button><p class="trackendhint" id="trackModeHint" aria-live="polite">現在のMP3を先頭から繰り返します。</p></div><p class="trackendhint trackmode-priority">A-B・チャプターリピートが有効ならそちらを優先。</p></div><section class="section lesson-capacity-settings settings-card">
+</div><div id="status" class="status" role="status" aria-live="polite">教材ごとの最大音源数は3〜99件（3件刻み）。音源のタップは切り替えのみで、自動再生しません。</div><div class="trackendsettings"><div class="trackendtitle">音源全体の再生モード</div><div class="trackmode-row"><button type="button" id="trackEndMode" class="trackmodebtn" aria-label="音源全体の再生モードを切り替え" title="再生モードを切り替え">🔂 1音源リピート</button><p class="trackendhint" id="trackModeHint" aria-live="polite">現在のMP3を先頭から繰り返します。</p></div><p class="trackendhint trackmode-priority">A-B・チャプターリピートが有効ならそちらを優先。</p></div><section class="section settings-card chapter-record-manager-settings"><h2>チャプター記録の確認</h2>
+<div class="record-manager" aria-label="チャプター記録の個別管理">
+ <div class="record-manager-title">チャプター記録の確認 <span id="recordIssueCount" class="record-count">未確認</span></div>
+ <p class="lesson-help">選択・解析したMP3のみ照合します。未解析の音源は「未確認」です。不一致の際は自動上書きしません。</p>
+ <div id="chapterRecordList" class="record-file-list" aria-live="polite">音源を読み込んでください。</div>
+ <div id="chapterRecordReview" class="record-review" hidden>
+  <div id="recordReviewTitle" class="record-review-title"></div>
+  <div id="recordReviewDetail" class="record-review-detail"></div>
+  <div class="record-review-actions">
+   <button type="button" id="recordUseSaved">保存記録を使用</button>
+   <button type="button" id="recordUseNew">新しい解析結果を採用</button>
+   <button type="button" id="recordDefer">保留する</button>
+  </div>
+ </div>
+ <div class="record-history-actions"><button type="button" id="recordUndo" disabled>このMP3の直前の記録に戻す</button><span id="recordHistoryInfo" class="lesson-help">変更履歴はMP3ごとに保存します。</span></div>
+</div>
+</section>
+<section class="section lesson-memory-settings settings-card">
+<h2>音源の記憶管理</h2>
+<p class="lesson-help">教材ごとの音源名・配置順を端末に記憶します。同じ教材内の1ファイル入れ替えも自動保存します。MP3本体やiCloud上のファイルは変更しません。</p>
+<div class="memory-reset-row"><button type="button" id="resetCurrentLesson">現在の教材の記憶をリセット</button><button type="button" id="resetAllLessons" class="reset-all">全教材の記憶をリセット</button></div>
+<p class="lesson-help">確認後に記憶情報を削除します。現在読み込んでいる音声は再生を継続できます。</p>
+</section><section class="section lesson-capacity-settings settings-card">
 <h2>教材フォルダごとの最大音源数</h2>
 <label class="advanced-lesson-label" for="advancedLessonChoice">教材フォルダを選択</label>
 <select id="advancedLessonChoice" disabled aria-label="詳細設定で教材フォルダを選択"><option value="">先に English MP3 を選択してください</option></select>
@@ -500,27 +543,7 @@ body.dark-mode .record-file-row .record-file-name small,body.dark-mode .record-r
   <div class="navigation-buttons"><button id="prevTrack" type="button" aria-label="前の音源、または現在の音源の先頭へ">⏮ <span>前の音源</span></button><button id="nextTrack" type="button" aria-label="次の音源へ">⏭ <span>次の音源</span></button></div></div>
 </div><section class="section framed-setting"><h2>細かい巻き戻し・早送り</h2><div class="grid"><button data-jump="-0.5" disabled>−0.5秒</button><button data-jump="-1" disabled>−1秒</button><button data-jump="-2" disabled>−2秒</button><button data-jump="-3" disabled>−3秒</button><button data-jump="-5" disabled>−5秒</button><button data-jump="1" disabled>＋1秒</button></div></section>
 <details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section settings-card chapter-records-settings"><h2>チャプター登録・バックアップ</h2>
-<div class="record-manager" aria-label="チャプター記録の個別管理">
- <div class="record-manager-title">チャプター記録の確認 <span id="recordIssueCount" class="record-count">未確認</span></div>
- <p class="lesson-help">選択・解析したMP3のみ照合します。未解析の音源は「未確認」です。不一致の際は自動上書きしません。</p>
- <div id="chapterRecordList" class="record-file-list" aria-live="polite">音源を読み込んでください。</div>
- <div id="chapterRecordReview" class="record-review" hidden>
-  <div id="recordReviewTitle" class="record-review-title"></div>
-  <div id="recordReviewDetail" class="record-review-detail"></div>
-  <div class="record-review-actions">
-   <button type="button" id="recordUseSaved">保存記録を使用</button>
-   <button type="button" id="recordUseNew">新しい解析結果を採用</button>
-   <button type="button" id="recordDefer">保留する</button>
-  </div>
- </div>
- <div class="record-history-actions"><button type="button" id="recordUndo" disabled>このMP3の直前の記録に戻す</button><span id="recordHistoryInfo" class="lesson-help">変更履歴はMP3ごとに保存します。</span></div>
-</div>
-<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button type="button" id="exportChapterStars">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section lesson-memory-settings settings-card">
-<h2>音源の記憶管理</h2>
-<p class="lesson-help">教材ごとの音源名・配置順を端末に記憶します。同じ教材内の1ファイル入れ替えも自動保存します。MP3本体やiCloud上のファイルは変更しません。</p>
-<div class="memory-reset-row"><button type="button" id="resetCurrentLesson">現在の教材の記憶をリセット</button><button type="button" id="resetAllLessons" class="reset-all">全教材の記憶をリセット</button></div>
-<p class="lesson-help">確認後に記憶情報を削除します。現在読み込んでいる音声は再生を継続できます。</p>
-</section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option value="0.5" selected>0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
+<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button type="button" id="exportChapterStars">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option value="0.5" selected>0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
 <section class="section controlprefs settings-card"><h2>再生ボタン左右2個ずつの設定</h2><div class="prefrow four-prefs"><label>左端 <select id="trackLeftAction" aria-label="左端ボタンの動作"></select></label><label>再生の左 <select id="leftJump" aria-label="再生ボタン左の動作"></select></label><label>再生の右 <select id="rightJump" aria-label="再生ボタン右の動作"></select></label><label>右端 <select id="trackRightAction" aria-label="右端ボタンの動作"></select></label></div><div class="chapterhelp">音源切り替えは一時停止、チャプター移動はその位置から再生します。</div></section>
 <section class="section pitchsettings settings-card"><h2>ピッチ補正</h2><label class="pitchoption"><input type="checkbox" id="preservePitch" checked> 声の高さを維持（ピッチ補正）</label><div class="pitchhint" id="pitchHint" aria-live="polite"></div></section>
 <section class="section settings-card">
