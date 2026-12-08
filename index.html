@@ -276,7 +276,7 @@ body.dark-mode .lesson-quick-help{color:#b7cce1}
 .lesson-limit-row{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:13px;font-weight:700}
 .lesson-limit-row label{white-space:nowrap}
 .lesson-limit-row select{flex:1;min-width:0;font-size:16px}
-.slots.many-tracks{max-height:350px;overflow-y:auto;overscroll-behavior:contain;padding:3px;scrollbar-gutter:stable}
+.slots.many-tracks{max-height:350px;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:3px;scrollbar-gutter:stable}
 body.dark-mode .lesson-limit-row label{color:#e1edfa}
 
 /* A comfortable one-touch lesson picker with no visible caption. */
@@ -496,6 +496,21 @@ body.dark-mode .chapter-merge-panel{border-color:#496485}
 #chapterMergePanel{margin:2px 0 9px;background:#f8faff}
 body.dark-mode #chapterMergePanel{background:#20334d}
 .star-playback-controls #starPlaybackHint{flex-basis:100%;margin-top:1px}
+
+/* Saved stars: match the amber chapter-tick color in dark mode.
+   Override the global dark button rule (which previously hid this color). */
+body.dark-mode .chapter button.chapter-star.is-saved,
+body.dark-mode .chapter button.chapter-star.is-saved:active,
+body.dark-mode .chapter button.chapter-star.is-saved:focus {
+  color:#ffd266 !important;
+  background:#564823 !important;
+  -webkit-text-fill-color:#ffd266;
+}
+body.dark-mode .chapter button.chapter-star:not(.is-saved) {
+  color:#b3bfd3 !important;
+  background:transparent !important;
+  -webkit-text-fill-color:#b3bfd3;
+}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="English MP3"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-180.png"></head><body><main><h1 class="player-title"><img src="app-icon-180.png" alt="" class="player-title-icon">English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div class="quick-folder" aria-label="教材フォルダの再選択">
   <p id="lastFolderName" class="quick-folder-name" aria-live="polite">前回のフォルダ：未登録</p>
   <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
