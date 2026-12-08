@@ -276,7 +276,7 @@ body.dark-mode .lesson-quick-help{color:#b7cce1}
 .lesson-limit-row{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:13px;font-weight:700}
 .lesson-limit-row label{white-space:nowrap}
 .lesson-limit-row select{flex:1;min-width:0;font-size:16px}
-.slots.many-tracks{max-height:350px;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:3px;scrollbar-gutter:stable}
+.slots.many-tracks{max-height:none;overflow:visible;overscroll-behavior:auto;touch-action:auto;padding:3px;scrollbar-gutter:auto}
 body.dark-mode .lesson-limit-row label{color:#e1edfa}
 
 /* A comfortable one-touch lesson picker with no visible caption. */
@@ -395,7 +395,7 @@ body.dark-mode .study-controls select{
 .chapter-records{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px;font-size:12px}
 .chapter-records button{font-size:12px;padding:7px 10px;border-radius:8px}
 .chapter-records .record-hint{color:#5b6a7d;flex-basis:100%}
-body.dark-mode .chapter .chapter-star.is-saved{background:#564823;color:#ffd266}
+body.dark-mode .chapter .chapter-star.is-saved{background:#403b30;color:#c9aa73}
 body.dark-mode .chapter .chapter-star{color:#b3bfd3}
 
 /* Chapter bookmarks are deliberately small and unobtrusive. */
@@ -487,7 +487,7 @@ body.dark-mode .source-details-content .lesson-memory-settings h2{color:#f0f5ff}
 .chapter-merge-panel .lesson-help{display:block;line-height:1.5}
 .chaptertick.saved{background:#db9426}
 .chaptertick.current.saved{background:#db9426}
-body.dark-mode .chaptertick.saved,body.dark-mode .chaptertick.current.saved{background:#ffd266}
+body.dark-mode .chaptertick.saved,body.dark-mode .chaptertick.current.saved{background:#c9aa73}
 body.dark-mode .chapter-merge-panel{border-color:#496485}
 
 /* Inline chapter merge controls, opened below the ☆ playback switch. */
@@ -502,15 +502,24 @@ body.dark-mode #chapterMergePanel{background:#20334d}
 body.dark-mode .chapter button.chapter-star.is-saved,
 body.dark-mode .chapter button.chapter-star.is-saved:active,
 body.dark-mode .chapter button.chapter-star.is-saved:focus {
-  color:#ffd266 !important;
-  background:#564823 !important;
-  -webkit-text-fill-color:#ffd266;
+  color:#c9aa73 !important;
+  background:#403b30 !important;
+  -webkit-text-fill-color:#c9aa73;
 }
 body.dark-mode .chapter button.chapter-star:not(.is-saved) {
   color:#b3bfd3 !important;
   background:transparent !important;
   -webkit-text-fill-color:#b3bfd3;
 }
+
+/* Swipe vertically anywhere in the source list to scroll the entire page.
+   Avoid a nested scrolling area, especially on iPhone Safari. */
+#slots,#slots.many-tracks{max-height:none!important;overflow:visible!important;touch-action:pan-y!important;overscroll-behavior-y:auto!important}
+#slots .slot{touch-action:pan-y}
+/* The ☆ playback toggle uses the same bookmarked-star shade as chapter tiles. */
+#starOnlyToggle .star-only-icon{color:#c18411;font-weight:800;-webkit-text-fill-color:currentColor}
+body.dark-mode #starOnlyToggle .star-only-icon{color:#b3bfd3!important;-webkit-text-fill-color:#b3bfd3!important}
+body.dark-mode #starOnlyToggle.on .star-only-icon{color:#c9aa73!important;-webkit-text-fill-color:#c9aa73!important}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="English MP3"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-180.png"></head><body><main><h1 class="player-title"><img src="app-icon-180.png" alt="" class="player-title-icon">English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div class="quick-folder" aria-label="教材フォルダの再選択">
   <p id="lastFolderName" class="quick-folder-name" aria-live="polite">前回のフォルダ：未登録</p>
   <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -755,7 +764,7 @@ function starSeekTo(idx){
 function updateStarOnlyUI(){
  const t=currentTrack(),ids=savedChapterIndices(t);
  starOnlyToggle.disabled=!ready||!t?.chapters?.length||(!starOnly&&ids.length===0);
- starOnlyToggle.textContent=starOnly?'★ 登録のみ ON':'☆ 登録のみ OFF';
+ starOnlyToggle.innerHTML=starOnly?'<span class="star-only-icon">★</span> 登録のみ ON':'<span class="star-only-icon">☆</span> 登録のみ OFF';
  starOnlyToggle.classList.toggle('on',starOnly);
  starOnlyToggle.setAttribute('aria-pressed',String(starOnly));
  const mergeToggle=$('#chapterMergeDetailsToggle'),mergePanel=$('#chapterMergePanel');
