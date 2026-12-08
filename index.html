@@ -478,6 +478,17 @@ body.dark-mode .source-details-content .lesson-memory-settings{
 }
 body.dark-mode .source-details-content .chapter-record-manager-settings h2,
 body.dark-mode .source-details-content .lesson-memory-settings h2{color:#f0f5ff}
+
+/* Manual join tools and registered chapter marks. */
+.chapter-merge-panel{margin-top:12px;padding:10px;border:1px solid #c7d7eb;border-radius:10px}
+.chapter-merge-actions{display:flex;gap:8px;margin:9px 0;flex-wrap:wrap}
+.chapter-merge-actions button{flex:1;min-width:110px;padding:9px 10px}
+.chapter-merge-actions button:disabled{opacity:.45}
+.chapter-merge-panel .lesson-help{display:block;line-height:1.5}
+.chaptertick.saved{background:#db9426;width:2px;opacity:1;height:10px}
+.chaptertick.current.saved{background:#db9426;width:3px;height:12px}
+body.dark-mode .chaptertick.saved,body.dark-mode .chaptertick.current.saved{background:#ffd266}
+body.dark-mode .chapter-merge-panel{border-color:#496485}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="English MP3"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-180.png"></head><body><main><h1 class="player-title"><img src="app-icon-180.png" alt="" class="player-title-icon">English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div class="quick-folder" aria-label="教材フォルダの再選択">
   <p id="lastFolderName" class="quick-folder-name" aria-live="polite">前回のフォルダ：未登録</p>
   <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -506,6 +517,12 @@ body.dark-mode .source-details-content .lesson-memory-settings h2{color:#f0f5ff}
    <button type="button" id="recordUseNew">新しい解析結果を採用</button>
    <button type="button" id="recordDefer">保留する</button>
   </div>
+ </div>
+ <div class="chapter-merge-panel" aria-label="チャプターの手動結合">
+  <strong>チャプターを結合</strong>
+  <p class="lesson-help">再生位置のチャプターを、前または次のチャプターと結合します。音声ファイルは変更せず、このMP3のチャプター境界だけ保存します。操作前の記録は履歴から戻せます。</p>
+  <div class="chapter-merge-actions"><button type="button" id="mergePrevChapter" disabled>◀ 前と結合</button><button type="button" id="mergeNextChapter" disabled>次と結合 ▶</button></div>
+  <span id="chapterMergeInfo" class="lesson-help">音源を読み込んでください。</span>
  </div>
  <div class="record-history-actions"><button type="button" id="recordUndo" disabled>このMP3の直前の記録に戻す</button><span id="recordHistoryInfo" class="lesson-help">変更履歴はMP3ごとに保存します。</span></div>
 </div>
@@ -829,6 +846,8 @@ function mergeChapterStarFile(record){
   }
   if(useIncomingTimings){
    importedEntry.starts=[...entry.starts];importedEntry.ends=[...entry.ends];
+   importedEntry.manualMerged=Boolean(entry.manualMerged);
+   importedEntry.autoBaseline=entry.autoBaseline&&Array.isArray(entry.autoBaseline.starts)&&Array.isArray(entry.autoBaseline.ends)?entry.autoBaseline:null;
    importedEntry.silence=String(entry.silence||'0.5');
    importedEntry.timingsUpdatedAt=entry.timingsUpdatedAt||entry.updatedAt||record.exportedAt||null;
   }
@@ -885,6 +904,11 @@ $('#exportChapterStars').addEventListener('click',()=>{
 // Compare the on-device chapter analysis with the saved record per MP3.
 // A mismatch never mutates the authoritative saved starts, ends or stars.
 function compareChapterRecords(saved,detected,duration,silence){
+ if(saved?.manualMerged&&saved.autoBaseline){
+  const baseline={...saved.autoBaseline,duration:saved.duration,silence:saved.autoBaseline.silence??saved.silence};
+  const verdict=compareChapterRecords(baseline,detected,duration,silence);
+  return verdict.kind==='match'?{kind:'match',reason:'結合済みチャプターを保存記録から復元'}:verdict;
+ }
  if(!saved||(!Array.isArray(saved.starts)&&!Array.isArray(saved.ends)))return {kind:'new',reason:'チャプター位置の保存記録なし'};
  if(!validChapterSnapshot(saved,duration))return {kind:'conflict',reason:'記録の長さまたはチャプター位置が一致しません'};
  if(String(saved.silence)!==String(silence))return {kind:'conflict',reason:'無音判定設定が保存時と異なります'};
@@ -931,7 +955,7 @@ function updateChapterRecordManager(){
   if(t.pendingChapterReview){const btn=document.createElement('button');btn.type='button';btn.textContent='確認';btn.onclick=()=>{const idx=tracks.indexOf(t);if(idx!==active){loadSlot(idx);msg('対象MP3を開きました。詳細設定で保存記録との違いを確認できます。')}else showRecordReview(t)};row.append(btn)}
   list.append(row);
  }
- showRecordReview(currentTrack());
+ showRecordReview(currentTrack());updateMergeControls();
 }
 function resolveCurrentRecord(action){
  const t=currentTrack(),pending=t?.pendingChapterReview;if(!pending)return;
@@ -971,6 +995,62 @@ $('#recordUndo').addEventListener('click',()=>{
  studyReset();lastChapterDraw=-1;maybeDrawChapters(true);draw();updateChapterRecordManager();
  $('#chapterstatus').textContent='このMP3の記録を直前の状態に戻しました。';
 });
+
+// Merge adjacent chapters in the current MP3 without editing its audio data.
+function mergeSelectedChapterIndex(){
+ const t=currentTrack(),cs=t?.chapters||[];if(!cs.length)return -1;
+ let idx=0;for(let i=0;i<cs.length;i++)if(cs[i]<=audio.currentTime+0.05)idx=i;
+ return idx;
+}
+function updateMergeControls(){
+ const t=currentTrack(),cs=t?.chapters||[],idx=mergeSelectedChapterIndex();
+ const blocked=!ready||!t||cs.length<2||!!t.pendingChapterReview;
+ const prev=$('#mergePrevChapter'),next=$('#mergeNextChapter'),label=$('#chapterMergeInfo');
+ if(!prev||!next||!label)return;
+ prev.disabled=blocked||idx<=0;
+ next.disabled=blocked||idx>=cs.length-1;
+ label.textContent=!ready||!t?'音源を読み込んでください。':t.pendingChapterReview?'記録の不一致を解決してから結合してください。':`現在：チャプター ${idx+1} ／ 全${cs.length}件。結合後は番号と★登録を調整して保存します。`;
+}
+function mergeWithAdjacent(direction){
+ const t=currentTrack(),cs=t?.chapters;if(!ready||!t||!Array.isArray(cs)||cs.length<2||t.pendingChapterReview)return;
+ const idx=mergeSelectedChapterIndex(),other=idx+direction;
+ if(idx<0||other<0||other>=cs.length)return;
+ const removedStartIndex=Math.max(idx,other),removedEndIndex=removedStartIndex-1;
+ const startBefore=cs[removedStartIndex],left=removedStartIndex-1;
+ const key=starTrackKey(t);if(!key)return;
+ const prior=chapterStarDatabase[key]||{};
+ if(!validChapterSnapshot({starts:cs,ends:t.chapterEnds,duration:t.duration},t.duration)){
+  msg('結合するチャプター位置に不整合があるため操作できません。',true);return;
+ }
+ rememberBeforeRecordChange(t,`チャプター${left+1}と${removedStartIndex+1}を結合`);
+ const priorStar=chapterStarSet(t),newStars=new Set();
+ for(const n of priorStar){
+  const zero=n-1;
+  const updated=zero===removedStartIndex?left:zero>removedStartIndex?zero-1:zero;
+  newStars.add(updated+1);
+ }
+ const newStarts=[...cs],newEnds=[...t.chapterEnds];
+ newStarts.splice(removedStartIndex,1);newEnds.splice(removedEndIndex,1);
+ const now=new Date().toISOString();
+ // Retain the pre-merge automatic analysis as comparison reference.
+ const baseline=prior.manualMerged&&prior.autoBaseline?prior.autoBaseline:
+   t.lastDetectedCandidate||{starts:[...cs],ends:[...t.chapterEnds],silence:String($('#silence').value)};
+ chapterStarDatabase[key]={...prior,name:t.file.name,size:t.file.size,duration:Math.round(t.duration*1000)/1000,
+  starts:newStarts,ends:newEnds,chapters:[...newStars].sort((a,b)=>a-b),starsPending:false,heldStars:[],
+  silence:String($('#silence').value),manualMerged:true,autoBaseline:baseline,
+  starsUpdatedAt:now,timingsUpdatedAt:now,updatedAt:now};
+ rememberChapterStars();
+ const wasPlaying=!audio.paused;
+ audio.pause();studyReset();t.chapterRepeat=false;t.repeat=false;
+ t.chapters=newStarts;t.chapterEnds=newEnds;t.suspendStars=false;t.recordCheckStatus='saved';t.pendingChapterReview=null;
+ t.selectedChapter=Math.max(0,Math.min(left,newStarts.length-1));
+ if(starOnly){starCurrentIndex=-1;starFinished=false;}
+ lastChapterDraw=-1;draw();maybeDrawChapters(true);updateChapterRecordManager();
+ msg(`チャプター${left+1}と${removedStartIndex+1}を結合しました。${wasPlaying?'再生は一時停止しました。':''} 元に戻す場合は「直前の記録に戻す」を選んでください。`);
+}
+$('#mergePrevChapter').addEventListener('click',()=>mergeWithAdjacent(-1));
+$('#mergeNextChapter').addEventListener('click',()=>mergeWithAdjacent(1));
+
 function rememberCurrentLesson(){
  if(!selectedLesson)return;
  const previous=Array.isArray(lessonMemory[selectedLesson])?lessonMemory[selectedLesson]:[];
@@ -1234,6 +1314,7 @@ function drawChapterTicks(){
  const duration=audio.duration;
  if(!ready||!Number.isFinite(duration)||duration<=0||!cs.length){el.replaceChildren();el.dataset.signature='';return}
  const idx=Math.max(0,cs.reduce((a,c,i)=>c<=audio.currentTime+0.05?i:a,0));
+ const saved=chapterStarSet(t);
  const existing=el.children;
  const signature=cs.join(',')+'|'+duration;
  if(el.dataset.signature!==signature){
@@ -1242,7 +1323,7 @@ function drawChapterTicks(){
   cs.forEach((time,i)=>{const mark=document.createElement('span');mark.className='chaptertick';mark.style.left=(Math.max(0,Math.min(100,time/duration*100)))+'%';mark.title='チャプター '+(i+1);frag.appendChild(mark)});
   el.replaceChildren(frag);
  }
- [...el.children].forEach((mark,i)=>mark.classList.toggle('current',i===idx));
+ [...el.children].forEach((mark,i)=>{mark.classList.toggle('current',i===idx);mark.classList.toggle('saved',saved.has(i+1));mark.title='チャプター '+(i+1)+(saved.has(i+1)?' ★登録済み':'')});
 }
 function maybeDrawChapters(force=false){
  const t=currentTrack(),cs=t?.chapters||[];
@@ -1638,7 +1719,7 @@ function changeTrackFromButton(direction){
  if(wasPlaying)tracks[target].position=0;
  loadSlot(target,false,wasPlaying);
 }
-function draw(){updateStarOnlyUI();document.querySelector('#moveUp').disabled=active===0||!tracks[active];document.querySelector('#moveDown').disabled=active===tracks.length-1||!tracks[active];slots.forEach((b,i)=>{b.classList.toggle('active',i===active);b.querySelector('span').textContent=tracks[i]?.name||'未選択';b.title=tracks[i]?.name||'音源 '+(i+1)});$('#now').textContent=currentTrack()?`音源 ${active+1}：${currentTrack().name}`:`音源 ${active+1}：未選択`;$('#current').textContent=fmt(audio.currentTime);$('#duration').textContent=fmt(audio.duration);seek.max=Number.isFinite(audio.duration)?String(audio.duration):'0';if(document.activeElement!==seek)seek.value=String(audio.currentTime||0);play.textContent=studyPhase==='gap'?'▶ ポーズを終了':audio.paused?'▶ 再生':'Ⅱ 停止';studyRender();buttons();updateTrackSwitches();maybeDrawChapters();drawWaveform()}
+function draw(){updateStarOnlyUI();document.querySelector('#moveUp').disabled=active===0||!tracks[active];document.querySelector('#moveDown').disabled=active===tracks.length-1||!tracks[active];slots.forEach((b,i)=>{b.classList.toggle('active',i===active);b.querySelector('span').textContent=tracks[i]?.name||'未選択';b.title=tracks[i]?.name||'音源 '+(i+1)});$('#now').textContent=currentTrack()?`音源 ${active+1}：${currentTrack().name}`:`音源 ${active+1}：未選択`;$('#current').textContent=fmt(audio.currentTime);$('#duration').textContent=fmt(audio.duration);seek.max=Number.isFinite(audio.duration)?String(audio.duration):'0';if(document.activeElement!==seek)seek.value=String(audio.currentTime||0);play.textContent=studyPhase==='gap'?'▶ ポーズを終了':audio.paused?'▶ 再生':'Ⅱ 停止';studyRender();buttons();updateTrackSwitches();maybeDrawChapters();updateMergeControls();drawWaveform()}
 function storePosition(){const t=currentTrack();if(t&&ready&&Number.isFinite(audio.currentTime))t.position=audio.currentTime}function loadSlot(i,skipStore=false,autoPlay=false){if(i<0||i>=tracks.length)return;starCurrentIndex=-1;starFinished=false;starSeekGuard=false;if(!skipStore)storePosition();studyReset();audio.pause();if(pendingLoaded)audio.removeEventListener('loadedmetadata',pendingLoaded);if(pendingError)audio.removeEventListener('error',pendingError);pendingLoaded=null;pendingError=null;active=i;ready=false;lastChapterDraw=-1;lastFollowedChapter=-1;chapterFollow=true;analysisId++;const token=++loadId;audio.removeAttribute('src');audio.load();const t=currentTrack();draw();updateMediaSession();updateChapterRecordManager();if(!t){maybeDrawChapters(true);msg(`音源 ${i+1} は未選択です。下の「MP3を追加・入れ替え」から選んでください。`);return}maybeDrawChapters(true);$('#chapterstatus').textContent=t.chapters?'チャプターを復元しました':'無音区間を解析します';msg('読み込み中: '+t.name);audio.src=t.url;audio.defaultPlaybackRate=Number(speed.value);audio.playbackRate=Number(speed.value);applyPitchSetting();audio.load();const loaded=()=>{if(token!==loadId)return;audio.playbackRate=Number(speed.value);applyPitchSetting();ready=true;t.duration=audio.duration;starCurrentIndex=-1;updateChapterRecordManager();try{audio.currentTime=Math.min(t.position||0,Number.isFinite(audio.duration)?audio.duration:0)}catch(e){}draw();maybeDrawChapters(true);msg((autoPlay?'読み込み完了（自動再生）: ':'読み込み完了（一時停止中）: ')+t.name);if(!t.chapters)analyzeTrack(t,token);if(autoPlay){audio.play().catch(e=>msg('次の音源を自動再生できません: '+e.message,true))}};const failed=()=>{if(token!==loadId)return;ready=false;draw();msg('読み込みに失敗しました。音源が端末にダウンロードされているか確認してください。',true)};pendingLoaded=loaded;pendingError=failed;audio.addEventListener('loadedmetadata',loaded,{once:true});audio.addEventListener('error',failed,{once:true});}function moveTrack(direction){
  const target=active+direction;
  if(target<0||target>=tracks.length||!tracks[active])return;
@@ -1770,6 +1851,7 @@ if(verdict.kind==='match'){
  t.pendingChapterReview={reason:verdict.reason,previous:rawSaved,candidate};
  t.recordCheckStatus='conflict';
 }
+t.lastDetectedCandidate={starts:[...result],ends:[...chapterEnds],silence:String($('#silence').value)};
 t.selectedChapter=0;maybeDrawChapters(true);studyReset();
 if(starOnly&&savedChapterIndices(t).length){starSeekTo(savedChapterIndices(t)[0]);if(studyEnabled.checked)studyStartChapter(starCurrentIndex)}
 updateStarOnlyUI();updateChapterRecordManager();
