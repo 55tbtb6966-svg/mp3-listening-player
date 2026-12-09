@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English PDF + MP3</title><style>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}main{max-width:650px;margin:10px auto 40px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px #152c4b12}h1{font-size:21px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}button,input,select{font:inherit}button{border:0;border-radius:13px;min-height:49px;padding:10px 8px;background:#e8eef8;color:#18345b;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(.9)}button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid #88aaf6;outline-offset:2px}.top{background:#fff;padding:12px 0;border-bottom:1px solid #e4eaf4}.playrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:9px;align-items:center}.play{background:#2059d4;color:#fff;min-height:104px;font-size:24px;border-radius:22px;box-shadow:0 5px 14px #2059d43b}.rew{min-height:82px;font-size:16px}.smallhint{font-size:12px;color:#536680;text-align:center;margin:7px 0 0}.now{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}.times{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#2059d4;margin:9px 0;min-height:25px}.section{margin-top:16px}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot{min-height:61px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;font-size:14px}.slot span{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}.slot small{font-size:10px;font-weight:500;color:#64748b}.slot.active{background:#dce8ff;outline:2px solid #2157cb;color:#153d92}.pick{position:relative;display:block;overflow:hidden;text-align:center;background:#245dce;color:#fff;border-radius:13px;padding:15px 8px;font-weight:700;margin-top:9px;min-height:52px}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:100px;cursor:pointer}.clearall{display:block;width:auto;min-height:40px;margin:8px 0 0 auto;padding:8px 12px;font-size:12px;font-weight:600;background:#fff0ef;color:#a42617;border:1px solid #f2c8c4}.status{font-size:13px;color:#52617a;line-height:1.5;padding:9px;background:#f4f6fa;border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a42617}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:14px}.speedrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.speedrow select{padding:11px;border:1px solid #c0cce0;border-radius:10px;background:white}.ab{background:#f3f7ff;border:1px solid #d1def5;padding:13px;border-radius:15px}.ab .grid{margin:8px 0}.abstate{font-size:13px;line-height:1.6;color:#425677;margin-top:8px}.activeAB{background:#2059d4;color:white}.note{font-size:12px;color:#64748b;line-height:1.7;margin:16px 0 0}@media(max-width:370px){main{padding:12px}.play{font-size:21px}.rew{font-size:14px}.grid button{font-size:12px;padding:8px 3px}}
 .prefrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prefrow label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.prefrow select{min-width:0;padding:10px;border:1px solid #bac8de;border-radius:10px;background:white;font-size:16px}.controlprefs{margin-top:14px}.play{min-height:116px;font-size:26px}.rew{min-height:88px}.slots .slot{font-size:11px}
 .chapters{margin-top:12px}.chapterbar{display:flex;gap:3px;overflow-x:auto;padding:5px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}.chapter{flex:0 0 54px;min-width:54px;min-height:46px;background:#edf2fa;border:1px solid #d4e0f2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;scroll-snap-align:start}.chapter strong{font-size:12px}.chapter small{font-size:10px;font-variant-numeric:tabular-nums}.chapter.selected{background:linear-gradient(90deg,var(--chapter-fill,#6f9df3) 0 calc(var(--chapter-progress,0) * 100%),var(--chapter-base,#dce8ff) calc(var(--chapter-progress,0) * 100%) 100%);border:2px solid #2059d4}.chapteropts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}.chapteropts select{font-size:16px;padding:7px;border:1px solid #c4d1e4;border-radius:8px}.chapteractions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterrepeat{display:flex;align-items:center;gap:10px;margin:9px 0}.chapterrepeat button{flex:1}.chapterrepeat button.on{background:#2059d4;color:white}.chapterhelp{font-size:12px;color:#5b6a7d;margin:6px 0}
@@ -560,63 +560,7 @@ body.dark-mode .control-disclosure-title:after{color:#b5c4d9}
 body.dark-mode .control-order-help{color:#b5c4d9}
 body.dark-mode .control-order-row{background:#263a54;border-color:#46607d}
 body.dark-mode .control-order-row button{background:#334f70;color:#e1ecff;border-color:#55718c}
-
-/* PDF + MP3 companion view: keeps the complete original player inside a disclosure. */
-.pdf-mp3-workspace{border:1px solid #d7e2f0;border-radius:15px;background:#f9fbff;padding:10px;margin-bottom:12px}
-.pdf-mp3-workspace h2{margin:1px 0 8px;font-size:16px}
-.pdf-pick{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:6px 0}
-.pdf-pick label{display:inline-flex;align-items:center;background:#e7effe;border:1px solid #bdcde7;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;color:#1c4174;cursor:pointer}
-.pdf-pick input{display:none}
-.pdf-pick button,.pdf-toolbar button,.mini-controls button{min-height:38px;padding:7px 11px;border:1px solid #c6d6ed;border-radius:9px;font-size:13px}
-.pdf-name{color:#4f6480;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 90px}
-.pdf-toolbar{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0}
-.pdf-toolbar .pager,.pdf-toolbar .zoom-buttons{display:flex;gap:5px;align-items:center}
-.pdf-toolbar output{font-size:12px;color:#3a5370;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
-.pdf-toolbar button{min-width:35px;padding:7px 8px}
-.pdf-viewer{height:clamp(290px,56dvh,740px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#d8e0eb;border:1px solid #afbdcb;border-radius:10px;position:relative;text-align:center;touch-action:pan-x pan-y}
-#pdfCanvas{display:block;margin:0 auto;background:white;max-width:none;box-shadow:0 1px 10px #394d6333}
-.pdf-placeholder{padding:58px 18px;color:#546983;font-size:14px;line-height:1.7}
-.pdf-status{font-size:11px;color:#5c718d;line-height:1.5;min-height:17px;margin:7px 0 0}
-.pdf-native{display:none;width:100%;height:100%;border:0}
-.pdf-mp3-quick{border:1px solid #cfdbec;border-radius:12px;background:#fff;padding:10px;margin-top:10px}
-.mini-title{font-size:12px;color:#425773;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 0 7px}
-.mini-controls{display:flex;justify-content:center;align-items:center;gap:7px}
-.mini-controls button{flex:0 1 76px;font-size:19px;min-height:46px;padding:6px}
-.mini-controls button#miniPlay{flex:1 1 110px;font-size:14px;background:#245bd1;color:white;border-color:#245bd1}
-.mini-controls button:disabled{opacity:.45}
-.mini-bottom{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
-.mini-bottom label{font-size:12px;display:flex;gap:5px;align-items:center}
-.mini-bottom button{min-height:34px;padding:5px 9px;border-radius:8px;font-size:12px}
-#fullPlayer{margin:10px 0;border:1px solid #d5e1f0;border-radius:13px;padding:0;background:transparent}
-#fullPlayer>summary{cursor:pointer;font-weight:750;font-size:14px;padding:13px;background:#e7effd;border-radius:12px;list-style:revert}
-#fullPlayer>div{padding:10px 3px}
-.pdf-mode-note{font-size:11px;color:#6b7f9c;line-height:1.5;margin:8px 0}
-body.dark-mode .pdf-mp3-workspace,body.dark-mode .pdf-mp3-quick{background:#1b2c43;border-color:#486080}
-body.dark-mode .pdf-pick label,body.dark-mode #fullPlayer>summary{background:#2b4464;color:#e7f0ff;border-color:#526d90}
-body.dark-mode .pdf-toolbar output,body.dark-mode .pdf-name,body.dark-mode .pdf-status,body.dark-mode .mini-title{color:#c6d6e9}
-body.dark-mode .pdf-viewer{background:#283b54;border-color:#59708e}
-body.dark-mode #fullPlayer{border-color:#47627e}
-body.dark-mode #miniPlay{background:#376acc;color:white}
-@media(max-width:440px){main{padding:10px!important}.pdf-mp3-workspace{padding:8px}.pdf-viewer{height:53dvh}.mini-controls button{flex-basis:60px}}
-</style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="PDF + MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1>
-<section class="pdf-mp3-workspace" aria-label="PDF閲覧と簡易MP3再生">
- <h2>📖 PDFを読みながらMP3再生</h2>
- <div class="pdf-pick"><label>📄 PDFを開く<input id="pdfInput" type="file" accept="application/pdf,.pdf"></label><span class="pdf-name" id="pdfName">PDF未選択</span><button type="button" id="pdfExternal" disabled>別画面で開く</button></div>
- <div class="pdf-toolbar">
-   <div class="pager"><button type="button" id="pdfPrev" disabled aria-label="前のページ">◀</button><output id="pdfPageText">― / ―</output><button type="button" id="pdfNext" disabled aria-label="次のページ">▶</button></div>
-   <div class="zoom-buttons"><button type="button" id="pdfMinus" disabled aria-label="縮小">－</button><output id="pdfZoomText">100%</output><button type="button" id="pdfPlus" disabled aria-label="拡大">＋</button><button type="button" id="pdfFit" disabled>幅に合わせる</button></div>
- </div>
- <div class="pdf-viewer" id="pdfViewer" aria-label="PDFページ表示"><div class="pdf-placeholder" id="pdfPlaceholder">PDFを選ぶと、この場所に教科書を表示します。<br>ページ送り・拡大縮小に対応しています。</div><canvas id="pdfCanvas" hidden></canvas><iframe id="pdfNative" class="pdf-native" title="PDF代替表示"></iframe></div>
- <p id="pdfStatus" class="pdf-status" aria-live="polite">PDFは端末内で読み込みます。表示エンジンの初回読み込みには通信が必要です。</p>
- <div class="pdf-mp3-quick">
-   <div class="mini-title" id="miniTrackName">MP3を読み込んでください</div>
-   <div class="mini-controls"><button type="button" id="miniPrevTrack" aria-label="前の音源">⏮</button><button type="button" id="miniPrevChapter" aria-label="前のチャプター">◀</button><button type="button" id="miniPlay" aria-label="再生・停止">▶ 再生</button><button type="button" id="miniNextChapter" aria-label="次のチャプター">▶</button><button type="button" id="miniNextTrack" aria-label="次の音源">⏭</button></div>
-   <div class="mini-bottom"><label><input id="miniRepeat" type="checkbox">チャプターリピート</label><span id="miniChapterInfo" class="mini-title">チャプター未解析</span><button type="button" id="miniPickFolder">📂 教材フォルダ</button><button type="button" id="miniPickMP3">MP3追加</button></div>
- </div>
- <p class="pdf-mode-note">音源の選択・☆登録・ポーズ付き学習などの操作は、下の「MP3の詳細操作」を開いて使えます。既存のMP3専用アプリには変更を加えません。</p>
-</section>
-<details id="fullPlayer"><summary>⚙ MP3の詳細操作（音源・学習設定）を開く</summary><div>
-<section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
+</style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
 <input aria-label="前回の教材フォルダを再選択" directory="" id="quickLessonFolder" multiple="" type="file" webkitdirectory=""/>
@@ -710,7 +654,7 @@ body.dark-mode #miniPlay{background:#376acc;color:white}
 <label class="saver-time">切り替えまで <select aria-label="スクリーンセーバーまでの時間" id="saverDelay"><option value="30">30秒</option><option selected="" value="60">1分</option><option value="120">2分</option><option value="300">5分</option></select></label>
 <div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
-</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の並び順</h2><p class="control-order-help">上の5項目を並び替えます。変更は自動保存され、次回も同じ順番で表示します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></div></details></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
+</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の並び順</h2><p class="control-order-help">上の5項目を並び替えます。変更は自動保存され、次回も同じ順番で表示します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
 // Keep only the small theme preference; never store MP3 audio.
 const darkModeToggle=document.getElementById('darkMode');
@@ -2326,73 +2270,4 @@ function paint(){
 }
 reset.addEventListener('click',()=>{order=defaults.slice();save();paint()});
 paint();
-})();</script>
-<script>
-(()=>{'use strict';
- const $=id=>document.getElementById(id);
- const input=$('pdfInput'),canvas=$('pdfCanvas'),viewer=$('pdfViewer'),native=$('pdfNative');
- const status=$('pdfStatus'),name=$('pdfName');
- let pdfDoc=null,pdfUrl='',page=1,zoom=1,renderTask=null,renderSerial=0,loadingPromise=null,rawBytes=null,fileKey='';
- const setStatus=s=>status.textContent=s;
- const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
- function updateToolbar(){const valid=!!pdfDoc; $('pdfPageText').textContent=valid?`${page} / ${pdfDoc.numPages}`:'― / ―';$('pdfZoomText').textContent=Math.round(zoom*100)+'%';for(const id of ['pdfPrev','pdfNext','pdfMinus','pdfPlus','pdfFit'])$(id).disabled=!valid;$('pdfPrev').disabled=!valid||page<=1;$('pdfNext').disabled=!valid||page>=pdfDoc.numPages;}
- function savePage(){try{if(fileKey)localStorage.setItem('pdf-mp3-page-'+fileKey,String(page))}catch(e){}}
- async function renderPage(){if(!pdfDoc)return;const serial=++renderSerial;
-  if(renderTask){try{renderTask.cancel()}catch(e){}}
-  try{const p=await pdfDoc.getPage(page);if(serial!==renderSerial)return;const unscaled=p.getViewport({scale:1});const width=Math.max(200,viewer.clientWidth-4);const scale=width/unscaled.width*zoom;const v=p.getViewport({scale});const ratio=Math.min(window.devicePixelRatio||1,2);
-   canvas.width=Math.max(1,Math.round(v.width*ratio));canvas.height=Math.max(1,Math.round(v.height*ratio));canvas.style.width=Math.round(v.width)+'px';canvas.style.height=Math.round(v.height)+'px';
-   const ctx=canvas.getContext('2d',{alpha:false});renderTask=p.render({canvasContext:ctx,viewport:v,transform:ratio!==1?[ratio,0,0,ratio,0,0]:null});await renderTask.promise;if(serial!==renderSerial)return;
-   canvas.hidden=false;$('pdfPlaceholder').hidden=true;viewer.scrollTop=0;viewer.scrollLeft=0;setStatus('PDFを端末内で表示しています。左右スワイプでページ送り、2本指で拡大縮小できます。');updateToolbar();savePage();
-  }catch(e){if(e?.name==='RenderingCancelledException')return;setStatus('表示に失敗しました: '+(e?.message||e));}
- }
- async function loadPdfJs(){if(window.pdfjsLib)return window.pdfjsLib;if(loadingPromise)return loadingPromise;
-  loadingPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error('PDF表示ライブラリの初期化失敗'));s.onerror=()=>reject(new Error('PDF表示ライブラリを読み込めません'));document.head.append(s)});
-  return loadingPromise;
- }
- input.addEventListener('change',async()=>{const f=input.files?.[0];if(!f)return;
-  if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(f);$('pdfExternal').disabled=false;
-  fileKey=[f.name,f.size,f.lastModified].join('~');name.textContent=f.name;setStatus('PDFを読み込み中…');pdfDoc=null;canvas.hidden=true;native.style.display='none';updateToolbar();
-  try{rawBytes=await f.arrayBuffer();const lib=await loadPdfJs();lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdfDoc=await lib.getDocument({data:new Uint8Array(rawBytes)}).promise;try{page=clamp(Number(localStorage.getItem('pdf-mp3-page-'+fileKey))||1,1,pdfDoc.numPages)}catch(e){page=1}zoom=1;await renderPage();}
-  catch(e){setStatus('PDF描画エンジンを使えないため、標準表示に切り替えました。ページ移動は「別画面で開く」も利用できます。');native.src=pdfUrl;native.style.display='block';$('pdfPlaceholder').hidden=true;}
- });
- $('pdfExternal').addEventListener('click',()=>{if(pdfUrl)window.open(pdfUrl,'_blank','noopener,noreferrer')});
- $('pdfPrev').addEventListener('click',()=>{if(pdfDoc&&page>1){page--;renderPage()}});
- $('pdfNext').addEventListener('click',()=>{if(pdfDoc&&page<pdfDoc.numPages){page++;renderPage()}});
- $('pdfMinus').addEventListener('click',()=>{if(pdfDoc){zoom=clamp(Math.round((zoom-.25)*100)/100,.6,3);renderPage()}});
- $('pdfPlus').addEventListener('click',()=>{if(pdfDoc){zoom=clamp(Math.round((zoom+.25)*100)/100,.6,3);renderPage()}});
- $('pdfFit').addEventListener('click',()=>{zoom=1;renderPage()});
- let start=null;
- viewer.addEventListener('touchstart',e=>{if(e.touches.length===1){start={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}}else start=null},{passive:true});
- viewer.addEventListener('touchend',e=>{if(!start||!pdfDoc||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(zoom>1.01)return;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.4){if(dx<0&&page<pdfDoc.numPages)page++;else if(dx>0&&page>1)page--;else return;renderPage()}},{passive:true});
- // Pinch zoom when PDF.js is available; avoid stealing normal page scroll.
- let pinch=null;
- viewer.addEventListener('touchstart',e=>{if(e.touches.length===2){const a=e.touches[0],b=e.touches[1];pinch={distance:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),zoom}}},{passive:true});
- 
- viewer.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2&&pdfDoc){const a=e.touches[0],b=e.touches[1];const distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);const target=clamp(pinch.zoom*distance/Math.max(1,pinch.distance),.6,3);canvas.style.width=Math.round((canvas.width/(Math.min(window.devicePixelRatio||1,2)))*target/zoom)+'px';canvas.style.height=Math.round((canvas.height/(Math.min(window.devicePixelRatio||1,2)))*target/zoom)+'px';e.preventDefault()}},{passive:false});
- 
- // Commit scale at gesture finish using the last measured ratio.
- let zoomPending=1;viewer.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){const a=e.touches[0],b=e.touches[1];zoomPending=clamp(pinch.zoom*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/Math.max(1,pinch.distance),.6,3)}},{passive:true});
- viewer.addEventListener('touchend',e=>{if(pinch&&e.touches.length<2){pinch=null;if(pdfDoc&&Math.abs(zoomPending-zoom)>.03){zoom=zoomPending;renderPage()}zoomPending=zoom}},{passive:true});
- window.addEventListener('resize',()=>{if(pdfDoc){clearTimeout(window._pdfResize);window._pdfResize=setTimeout(renderPage,180)}});
- // Mirror the existing trusted player controls; do not create a second audio element.
- const audio=$('audio');
- function relay(mini,original){$(mini).addEventListener('click',()=>$(original)?.click())}
- for(const pair of [['miniPrevTrack','trackBack'],['miniPrevChapter','back'],['miniPlay','play'],['miniNextChapter','half'],['miniNextTrack','trackForward']])relay(...pair);
- $('miniPickFolder').addEventListener('click',()=>{const x=$('quickLessonFolder')||$('lessonFolder');if(x)x.click()});
- $('miniPickMP3').addEventListener('click',()=>{$('file')?.click()});
- let ignoreRepeat=false;
- $('miniRepeat').addEventListener('change',()=>{if(ignoreRepeat)return;const r=$('repeatChapter');if(r&&!r.disabled&&(r.getAttribute('aria-pressed')==='true')!==$('miniRepeat').checked)r.click()});
- function syncMini(){const orig=$('play');$('miniPlay').disabled=orig.disabled;$('miniPlay').textContent=audio.paused?'▶ 再生':'Ⅱ 停止';
-  for(const [a,b] of [['miniPrevTrack','trackBack'],['miniPrevChapter','back'],['miniNextChapter','half'],['miniNextTrack','trackForward']])$(a).disabled=$(b).disabled;
-  $('miniTrackName').textContent=$('now')?.textContent||'MP3を読み込んでください';
-  const sel=$('chapterbar')?.querySelector('.chapter.selected');$('miniChapterInfo').textContent=sel?'チャプター '+(Number(sel.dataset.chapterIndex)+1):'チャプター未解析';
-  const r=$('repeatChapter');ignoreRepeat=true;$('miniRepeat').checked=r?.getAttribute('aria-pressed')==='true';$('miniRepeat').disabled=r?.disabled??true;ignoreRepeat=false;
- }
- ['play','pause','timeupdate','loadedmetadata','ended','emptied'].forEach(x=>audio.addEventListener(x,syncMini));
- // Original UI mutates asynchronously during decode and when switching tracks.
- const obs=new MutationObserver(syncMini);for(const id of ['play','now','chapterbar','repeatChapter','trackBack','half']){const el=$(id);if(el)obs.observe(el,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','aria-pressed','class']})}
- syncMini();
- window.addEventListener('pagehide',()=>{if(pdfUrl)URL.revokeObjectURL(pdfUrl)});
-})();
-</script>
-</body></html>
+})();</script></body></html>
