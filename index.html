@@ -1,4 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f7fb"><title>English Listening Player</title><style>
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}main{max-width:650px;margin:10px auto 40px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px #152c4b12}h1{font-size:21px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}button,input,select{font:inherit}button{border:0;border-radius:13px;min-height:49px;padding:10px 8px;background:#e8eef8;color:#18345b;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(.9)}button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid #88aaf6;outline-offset:2px}.top{background:#fff;padding:12px 0;border-bottom:1px solid #e4eaf4}.playrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:9px;align-items:center}.play{background:#2059d4;color:#fff;min-height:104px;font-size:24px;border-radius:22px;box-shadow:0 5px 14px #2059d43b}.rew{min-height:82px;font-size:16px}.smallhint{font-size:12px;color:#536680;text-align:center;margin:7px 0 0}.now{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}.times{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#2059d4;margin:9px 0;min-height:25px}.section{margin-top:16px}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot{min-height:61px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;font-size:14px}.slot span{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}.slot small{font-size:10px;font-weight:500;color:#64748b}.slot.active{background:#dce8ff;outline:2px solid #2157cb;color:#153d92}.pick{position:relative;display:block;overflow:hidden;text-align:center;background:#245dce;color:#fff;border-radius:13px;padding:15px 8px;font-weight:700;margin-top:9px;min-height:52px}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:100px;cursor:pointer}.clearall{display:block;width:auto;min-height:40px;margin:8px 0 0 auto;padding:8px 12px;font-size:12px;font-weight:600;background:#fff0ef;color:#a42617;border:1px solid #f2c8c4}.status{font-size:13px;color:#52617a;line-height:1.5;padding:9px;background:#f4f6fa;border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a42617}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:14px}.speedrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.speedrow select{padding:11px;border:1px solid #c0cce0;border-radius:10px;background:white}.ab{background:#f3f7ff;border:1px solid #d1def5;padding:13px;border-radius:15px}.ab .grid{margin:8px 0}.abstate{font-size:13px;line-height:1.6;color:#425677;margin-top:8px}.activeAB{background:#2059d4;color:white}.note{font-size:12px;color:#64748b;line-height:1.7;margin:16px 0 0}@media(max-width:370px){main{padding:12px}.play{font-size:21px}.rew{font-size:14px}.grid button{font-size:12px;padding:8px 3px}}
 .prefrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prefrow label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.prefrow select{min-width:0;padding:10px;border:1px solid #bac8de;border-radius:10px;background:white;font-size:16px}.controlprefs{margin-top:14px}.play{min-height:116px;font-size:26px}.rew{min-height:88px}.slots .slot{font-size:11px}
 .chapters{margin-top:12px}.chapterbar{display:flex;gap:3px;overflow-x:auto;padding:5px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}.chapter{flex:0 0 54px;min-width:54px;min-height:46px;background:#edf2fa;border:1px solid #d4e0f2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;scroll-snap-align:start}.chapter strong{font-size:12px}.chapter small{font-size:10px;font-variant-numeric:tabular-nums}.chapter.selected{background:linear-gradient(90deg,var(--chapter-fill,#6f9df3) 0 calc(var(--chapter-progress,0) * 100%),var(--chapter-base,#dce8ff) calc(var(--chapter-progress,0) * 100%) 100%);border:2px solid #2059d4}.chapteropts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}.chapteropts select{font-size:16px;padding:7px;border:1px solid #c4d1e4;border-radius:8px}.chapteractions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterrepeat{display:flex;align-items:center;gap:10px;margin:9px 0}.chapterrepeat button{flex:1}.chapterrepeat button.on{background:#2059d4;color:white}.chapterhelp{font-size:12px;color:#5b6a7d;margin:6px 0}
@@ -530,83 +531,107 @@ body.dark-mode #starOnlyToggle.on .star-only-icon{color:#c9aa73!important;-webki
 body.dark-mode .chapter-group.joined{outline-color:#7c98c0;background:rgba(96,136,192,.09)}
 .chapter-merge-actions #unmergeChapterGroup{background:#eef3fa;color:#244771}
 body.dark-mode .chapter-merge-actions #unmergeChapterGroup{background:#293f5d;color:#e1ecff}
-</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="English MP3"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-icon-180.png"></head><body><main><h1 class="player-title"><img src="app-icon-180.png" alt="" class="player-title-icon">English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div class="quick-folder" aria-label="教材フォルダの再選択">
-  <p id="lastFolderName" class="quick-folder-name" aria-live="polite">前回のフォルダ：未登録</p>
-  <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
-    <input id="quickLessonFolder" type="file" webkitdirectory directory multiple aria-label="前回の教材フォルダを再選択">
-  </label>
-  <p class="quick-folder-hint">名前と並び順のみ記憶。毎回フォルダを選択してください（音源本体は保存しません）。</p>
-</div><div class="lesson-quick-switch" aria-label="教材を選択">
-  <label class="lesson-select-label" for="lessonChoice">
-    <select id="lessonChoice" disabled aria-label="教材フォルダを選択"><option value="">English MP3 を選択</option></select>
-  </label>
-</div><p id="selectedLessonLabel" class="selected-lesson-label" hidden aria-live="polite"></p><div class="slots" id="slots" aria-label="音源一覧"><button class="slot active" data-slot="0"><small>1</small><span>未選択</span></button><button class="slot" data-slot="1"><small>2</small><span>未選択</span></button><button class="slot" data-slot="2"><small>3</small><span>未選択</span></button><button class="slot" data-slot="3"><small>4</small><span>未選択</span></button><button class="slot" data-slot="4"><small>5</small><span>未選択</span></button><button class="slot" data-slot="5"><small>6</small><span>未選択</span></button><button class="slot" data-slot="6"><small>7</small><span>未選択</span></button><button class="slot" data-slot="7"><small>8</small><span>未選択</span></button><button class="slot" data-slot="8"><small>9</small><span>未選択</span></button><button class="slot" data-slot="9"><small>10</small><span>未選択</span></button><button class="slot" data-slot="10"><small>11</small><span>未選択</span></button><button class="slot" data-slot="11"><small>12</small><span>未選択</span></button></div><details class="source-details"><summary>⚙ 音源の詳細設定 <span class="source-caption">タップして開く</span></summary><div class="source-details-content"><div class="reorderbar"><span>選択中の音源を並び替え（教材内は自動記憶）</span><button id="moveUp" type="button">◀ 1つ前へ</button><button id="moveDown" type="button">1つ後へ ▶</button></div><div class="fileactions"><label class="pick">📁 MP3を選択（空き枠に追加・入れ替え）<input id="file" type="file" multiple accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/*" aria-label="MP3ファイルを選択"></label><button id="clearAll" type="button" class="clearall">全解除</button></div><div class="lesson-import">
-  <label class="folder-pick">📂 English MP3／教材フォルダを選択
-    <input id="lessonFolder" type="file" webkitdirectory directory multiple aria-label="教材フォルダを選択">
-  </label>
-  <p class="lesson-help">「English MP3」を選んだ後は、画面上部の「教材フォルダ」プルダウンで教材A・教材Bなどを切り替えられます。教材Aだけを直接選ぶこともできます。各教材の直下のMP3だけを読み込み、「未使用」などの下位フォルダは除外します。保存するのは並び順だけで、MP3本体は保存しません。</p>
-</div><div id="status" class="status" role="status" aria-live="polite">教材ごとの最大音源数は3〜99件（3件刻み）。音源のタップは切り替えのみで、自動再生しません。</div><div class="trackendsettings"><div class="trackendtitle">音源全体の再生モード</div><div class="trackmode-row"><button type="button" id="trackEndMode" class="trackmodebtn" aria-label="音源全体の再生モードを切り替え" title="再生モードを切り替え">🔂 1音源リピート</button><p class="trackendhint" id="trackModeHint" aria-live="polite">現在のMP3を先頭から繰り返します。</p></div><p class="trackendhint trackmode-priority">A-B・チャプターリピートが有効ならそちらを優先。</p></div><section class="section settings-card chapter-record-manager-settings"><h2>チャプター記録の確認</h2>
-<div class="record-manager" aria-label="チャプター記録の個別管理">
- <div class="record-manager-title">チャプター記録の確認 <span id="recordIssueCount" class="record-count">未確認</span></div>
- <p class="lesson-help">選択・解析したMP3のみ照合します。未解析の音源は「未確認」です。不一致の際は自動上書きしません。</p>
- <div id="chapterRecordList" class="record-file-list" aria-live="polite">音源を読み込んでください。</div>
- <div id="chapterRecordReview" class="record-review" hidden>
-  <div id="recordReviewTitle" class="record-review-title"></div>
-  <div id="recordReviewDetail" class="record-review-detail"></div>
-  <div class="record-review-actions">
-   <button type="button" id="recordUseSaved">保存記録を使用</button>
-   <button type="button" id="recordUseNew">新しい解析結果を採用</button>
-   <button type="button" id="recordDefer">保留する</button>
-  </div>
- </div>
- <div class="record-history-actions"><button type="button" id="recordUndo" disabled>このMP3の直前の記録に戻す</button><span id="recordHistoryInfo" class="lesson-help">変更履歴はMP3ごとに保存します。</span></div>
+
+
+/* Collapsible playback controls, with one common heading type size. */
+.reorderable-controls{display:flex;flex-direction:column;gap:9px;margin:12px 0}
+.reorderable-controls .control-config-item{margin:0;min-width:0;padding:0;background:transparent;border:0}
+.control-disclosure{border:1px solid #d1def5;border-radius:13px;background:#f3f7ff;overflow:hidden}
+.control-disclosure-title{display:list-item;list-style:none;cursor:pointer;position:relative;padding:12px 37px 12px 13px;font-size:14px;line-height:1.35;font-weight:700;color:#314c6e;-webkit-tap-highlight-color:transparent}
+.control-disclosure-title::-webkit-details-marker{display:none}
+.control-disclosure-title:after{content:'⌄';position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1;color:#536e92}
+.control-disclosure[open]>.control-disclosure-title:after{content:'⌃'}
+.control-disclosure-body{padding:0 12px 12px}
+.control-disclosure-body .studyhead{justify-content:flex-start;margin:0 0 7px}
+.control-disclosure-body .study-controls{margin-top:7px}
+.control-disclosure-body .navigation-buttons{margin:0}
+.control-disclosure-body .grid{margin-top:4px}
+.control-disclosure-title:focus-visible{outline:2px solid #4379ca;outline-offset:-2px}
+body.dark-mode .control-disclosure{background:#202f44;border-color:#405570}
+body.dark-mode .control-disclosure-title{color:#e3edfb}
+body.dark-mode .control-disclosure-title:after{color:#b5c4d9}
+.control-order-help{font-size:12px;color:#60718b;line-height:1.5;margin:6px 0 10px}
+.control-order-list{display:flex;flex-direction:column;gap:7px}
+.control-order-row{display:flex;gap:7px;align-items:center;border:1px solid #d1def5;border-radius:9px;padding:7px 8px;background:#f7faff}
+.control-order-label{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.3}
+.control-order-row button{flex:0 0 auto;padding:7px 8px;min-width:55px;font-size:12px;border-radius:8px;border:1px solid #bccce5;background:#e9f0ff;color:#20436f}
+.control-order-row button:disabled{opacity:.35}
+.control-order-reset{margin-top:10px;font-size:12px;padding:8px 10px}
+body.dark-mode .control-order-help{color:#b5c4d9}
+body.dark-mode .control-order-row{background:#263a54;border-color:#46607d}
+body.dark-mode .control-order-row button{background:#334f70;color:#e1ecff;border-color:#55718c}
+</style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
+<p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
+<label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
+<input aria-label="前回の教材フォルダを再選択" directory="" id="quickLessonFolder" multiple="" type="file" webkitdirectory=""/>
+</label>
+<p class="quick-folder-hint">名前と並び順のみ記憶。毎回フォルダを選択してください（音源本体は保存しません）。</p>
+</div><div aria-label="教材を選択" class="lesson-quick-switch">
+<label class="lesson-select-label" for="lessonChoice">
+<select aria-label="教材フォルダを選択" disabled="" id="lessonChoice"><option value="">English MP3 を選択</option></select>
+</label>
+</div><p aria-live="polite" class="selected-lesson-label" hidden="" id="selectedLessonLabel"></p><div aria-label="音源一覧" class="slots" id="slots"><button class="slot active" data-slot="0"><small>1</small><span>未選択</span></button><button class="slot" data-slot="1"><small>2</small><span>未選択</span></button><button class="slot" data-slot="2"><small>3</small><span>未選択</span></button><button class="slot" data-slot="3"><small>4</small><span>未選択</span></button><button class="slot" data-slot="4"><small>5</small><span>未選択</span></button><button class="slot" data-slot="5"><small>6</small><span>未選択</span></button><button class="slot" data-slot="6"><small>7</small><span>未選択</span></button><button class="slot" data-slot="7"><small>8</small><span>未選択</span></button><button class="slot" data-slot="8"><small>9</small><span>未選択</span></button><button class="slot" data-slot="9"><small>10</small><span>未選択</span></button><button class="slot" data-slot="10"><small>11</small><span>未選択</span></button><button class="slot" data-slot="11"><small>12</small><span>未選択</span></button></div><details class="source-details"><summary>⚙ 音源の詳細設定 <span class="source-caption">タップして開く</span></summary><div class="source-details-content"><div class="reorderbar"><span>選択中の音源を並び替え（教材内は自動記憶）</span><button id="moveUp" type="button">◀ 1つ前へ</button><button id="moveDown" type="button">1つ後へ ▶</button></div><div class="fileactions"><label class="pick">📁 MP3を選択（空き枠に追加・入れ替え）<input accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/*" aria-label="MP3ファイルを選択" id="file" multiple="" type="file"/></label><button class="clearall" id="clearAll" type="button">全解除</button></div><div class="lesson-import">
+<label class="folder-pick">📂 English MP3／教材フォルダを選択
+    <input aria-label="教材フォルダを選択" directory="" id="lessonFolder" multiple="" type="file" webkitdirectory=""/>
+</label>
+<p class="lesson-help">「English MP3」を選んだ後は、画面上部の「教材フォルダ」プルダウンで教材A・教材Bなどを切り替えられます。教材Aだけを直接選ぶこともできます。各教材の直下のMP3だけを読み込み、「未使用」などの下位フォルダは除外します。保存するのは並び順だけで、MP3本体は保存しません。</p>
+</div><div aria-live="polite" class="status" id="status" role="status">教材ごとの最大音源数は3〜99件（3件刻み）。音源のタップは切り替えのみで、自動再生しません。</div><div class="trackendsettings"><div class="trackendtitle">音源全体の再生モード</div><div class="trackmode-row"><button aria-label="音源全体の再生モードを切り替え" class="trackmodebtn" id="trackEndMode" title="再生モードを切り替え" type="button">🔂 1音源リピート</button><p aria-live="polite" class="trackendhint" id="trackModeHint">現在のMP3を先頭から繰り返します。</p></div><p class="trackendhint trackmode-priority">A-B・チャプターリピートが有効ならそちらを優先。</p></div><section class="section settings-card chapter-record-manager-settings"><h2>チャプター記録の確認</h2>
+<div aria-label="チャプター記録の個別管理" class="record-manager">
+<div class="record-manager-title">チャプター記録の確認 <span class="record-count" id="recordIssueCount">未確認</span></div>
+<p class="lesson-help">選択・解析したMP3のみ照合します。未解析の音源は「未確認」です。不一致の際は自動上書きしません。</p>
+<div aria-live="polite" class="record-file-list" id="chapterRecordList">音源を読み込んでください。</div>
+<div class="record-review" hidden="" id="chapterRecordReview">
+<div class="record-review-title" id="recordReviewTitle"></div>
+<div class="record-review-detail" id="recordReviewDetail"></div>
+<div class="record-review-actions">
+<button id="recordUseSaved" type="button">保存記録を使用</button>
+<button id="recordUseNew" type="button">新しい解析結果を採用</button>
+<button id="recordDefer" type="button">保留する</button>
+</div>
+</div>
+<div class="record-history-actions"><button disabled="" id="recordUndo" type="button">このMP3の直前の記録に戻す</button><span class="lesson-help" id="recordHistoryInfo">変更履歴はMP3ごとに保存します。</span></div>
 </div>
 </section>
 <section class="section lesson-memory-settings settings-card">
 <h2>音源の記憶管理</h2>
 <p class="lesson-help">教材ごとの音源名・配置順を端末に記憶します。同じ教材内の1ファイル入れ替えも自動保存します。MP3本体やiCloud上のファイルは変更しません。</p>
-<div class="memory-reset-row"><button type="button" id="resetCurrentLesson">現在の教材の記憶をリセット</button><button type="button" id="resetAllLessons" class="reset-all">全教材の記憶をリセット</button></div>
+<div class="memory-reset-row"><button id="resetCurrentLesson" type="button">現在の教材の記憶をリセット</button><button class="reset-all" id="resetAllLessons" type="button">全教材の記憶をリセット</button></div>
 <p class="lesson-help">確認後に記憶情報を削除します。現在読み込んでいる音声は再生を継続できます。</p>
 </section><section class="section lesson-capacity-settings settings-card">
 <h2>教材フォルダごとの最大音源数</h2>
 <label class="advanced-lesson-label" for="advancedLessonChoice">教材フォルダを選択</label>
-<select id="advancedLessonChoice" disabled aria-label="詳細設定で教材フォルダを選択"><option value="">先に English MP3 を選択してください</option></select>
+<select aria-label="詳細設定で教材フォルダを選択" disabled="" id="advancedLessonChoice"><option value="">先に English MP3 を選択してください</option></select>
 <div class="lesson-limit-row"><label for="lessonCapacity">この教材の最大音源数</label>
-<select id="lessonCapacity" disabled aria-label="選択した教材の最大音源数"><option value="3">3音源</option><option value="6">6音源</option><option value="9">9音源</option><option value="12" selected>12音源</option><option value="15">15音源</option><option value="18">18音源</option><option value="21">21音源</option><option value="24">24音源</option><option value="27">27音源</option><option value="30">30音源</option><option value="33">33音源</option><option value="36">36音源</option><option value="39">39音源</option><option value="42">42音源</option><option value="45">45音源</option><option value="48">48音源</option><option value="51">51音源</option><option value="54">54音源</option><option value="57">57音源</option><option value="60">60音源</option><option value="63">63音源</option><option value="66">66音源</option><option value="69">69音源</option><option value="72">72音源</option><option value="75">75音源</option><option value="78">78音源</option><option value="81">81音源</option><option value="84">84音源</option><option value="87">87音源</option><option value="90">90音源</option><option value="93">93音源</option><option value="96">96音源</option><option value="99">99音源</option></select></div>
+<select aria-label="選択した教材の最大音源数" disabled="" id="lessonCapacity"><option value="3">3音源</option><option value="6">6音源</option><option value="9">9音源</option><option selected="" value="12">12音源</option><option value="15">15音源</option><option value="18">18音源</option><option value="21">21音源</option><option value="24">24音源</option><option value="27">27音源</option><option value="30">30音源</option><option value="33">33音源</option><option value="36">36音源</option><option value="39">39音源</option><option value="42">42音源</option><option value="45">45音源</option><option value="48">48音源</option><option value="51">51音源</option><option value="54">54音源</option><option value="57">57音源</option><option value="60">60音源</option><option value="63">63音源</option><option value="66">66音源</option><option value="69">69音源</option><option value="72">72音源</option><option value="75">75音源</option><option value="78">78音源</option><option value="81">81音源</option><option value="84">84音源</option><option value="87">87音源</option><option value="90">90音源</option><option value="93">93音源</option><option value="96">96音源</option><option value="99">99音源</option></select></div>
 <p class="lesson-help">3・6・9…99音源から選択できます。教材ごとに設定を記憶します。音源数を変更すると選択中の教材を読み直し、再生位置はリセットされます。</p>
-</section></div></details></section><div class="top"><div class="now" id="now">MP3を選択してください</div><div class="playrow five-controls" aria-label="再生と移動の操作"><button id="trackBack" class="rew track-side" disabled aria-label="前の音源">⏮<span>前の音源</span></button><button id="back" class="rew" disabled aria-label="前のチャプター">◀<span>前のチャプター</span></button><button id="play" class="play" disabled aria-label="再生または一時停止">▶ 再生</button><button id="half" class="rew" disabled aria-label="次のチャプター">▶<span>次のチャプター</span></button><button id="trackForward" class="rew track-side" disabled aria-label="次の音源">⏭<span>次の音源</span></button></div><div class="chapters"><div id="chapterbar" class="chapterbar" aria-label="チャプター一覧"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button type="button" id="starOnlyToggle" aria-pressed="false" disabled>☆ 登録のみ OFF</button><button type="button" id="chapterMergeDetailsToggle" aria-expanded="false" aria-controls="chapterMergePanel">詳細 ▾</button><span id="starPlaybackHint" aria-live="polite">☆を登録すると、登録した英文だけを再生できます。</span></div><div class="chapter-merge-panel" id="chapterMergePanel" hidden aria-label="チャプターの手動結合">
-  <strong>チャプターを結合</strong>
-  <p class="lesson-help">結合しても元のチャプターの四角と☆を維持します。外枠で結合を表示し、結合解除すると元の分割に戻ります。音声ファイルは変更しません。</p>
-  <div class="chapter-merge-actions"><button type="button" id="mergePrevChapter" disabled>◀ 前と結合</button><button type="button" id="mergeNextChapter" disabled>次と結合 ▶</button><button type="button" id="unmergeChapterGroup" disabled>結合解除</button></div>
-  <span id="chapterMergeInfo" class="lesson-help">音源を読み込んでください。</span>
- </div><div class="chapterhelp" id="chapterstatus">番号と開始時刻を表示。シークバー操作時はチャプター一覧が追従します。チャプター選択後は一覧を固定し、再生中のチャプターが欄外に出たら中央へ自動移動します。</div></div><div class="seekwrap"><div id="chapterTicks" class="chapterticks" aria-hidden="true"></div><input id="seek" type="range" min="0" max="100" step="0.01" value="0" disabled aria-label="再生位置"></div><div class="times"><span id="current">0:00.0</span><span id="duration">0:00.0</span></div><div id="waveBox" class="wavebox"><canvas id="waveform" width="640" height="90" aria-label="再生中の音量に応じて動くインジケーター" role="img"></canvas></div></div>
+</section></div></details></section><div class="top"><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
+<strong>チャプターを結合</strong>
+<p class="lesson-help">結合しても元のチャプターの四角と☆を維持します。外枠で結合を表示し、結合解除すると元の分割に戻ります。音声ファイルは変更しません。</p>
+<div class="chapter-merge-actions"><button disabled="" id="mergePrevChapter" type="button">◀ 前と結合</button><button disabled="" id="mergeNextChapter" type="button">次と結合 ▶</button><button disabled="" id="unmergeChapterGroup" type="button">結合解除</button></div>
+<span class="lesson-help" id="chapterMergeInfo">音源を読み込んでください。</span>
+</div><div class="chapterhelp" id="chapterstatus">番号と開始時刻を表示。シークバー操作時はチャプター一覧が追従します。チャプター選択後は一覧を固定し、再生中のチャプターが欄外に出たら中央へ自動移動します。</div></div><div class="seekwrap"><div aria-hidden="true" class="chapterticks" id="chapterTicks"></div><input aria-label="再生位置" disabled="" id="seek" max="100" min="0" step="0.01" type="range" value="0"/></div><div class="times"><span id="current">0:00.0</span><span id="duration">0:00.0</span></div><div class="wavebox" id="waveBox"><canvas aria-label="再生中の音量に応じて動くインジケーター" height="90" id="waveform" role="img" width="640"></canvas></div></div>
+<section class="section speedsection framed-setting"><div class="speedrow"><label for="speed"><strong>再生速度</strong></label><select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option selected="" value="1">1.0×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></div></section>
+<section class="section repeatsettings"><div class="chapterrepeat"><button aria-pressed="false" disabled="" id="repeatChapter">🔁 チャプターリピート OFF</button></div></section>
+<div aria-label="再生操作の並び替え対象" class="reorderable-controls" id="customizablePlayerControls"><section class="section control-config-item" data-control-id="study"><details class="control-disclosure"><summary class="control-disclosure-title">ポーズ付きリピート学習</summary><div class="control-disclosure-body"><div class="studyhead"><label class="study-switch"><input id="studyEnabled" type="checkbox"/> ON</label></div>
 
-<section class="section speedsection framed-setting"><div class="speedrow"><label for="speed"><strong>再生速度</strong></label><select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1.0×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></div></section>
-<section class="section repeatsettings"><div class="chapterrepeat"><button id="repeatChapter" disabled aria-pressed="false">🔁 チャプターリピート OFF</button></div></section>
-<section class="section studysettings" aria-label="英会話のポーズ付き反復練習">
-  <div class="studyhead"><strong>🎙 ポーズ付きリピート学習</strong><label class="study-switch"><input id="studyEnabled" type="checkbox"> ON</label></div>
-  <div class="study-controls">
-    <label>1文の再生回数 <select id="studyRepetitions" aria-label="1文の繰り返し回数"><option value="2" selected>2回</option><option value="3">3回</option><option value="5">5回</option><option value="10">10回</option><option value="0">無制限</option></select></label>
-    <label>発話ポーズ <select id="studyPause" aria-label="英文の後の無音時間"><option value="0">なし</option><option value="1">1秒</option><option value="2">2秒</option><option value="3" selected>3秒</option><option value="5">5秒</option><option value="10">10秒</option></select></label>
-  </div>
-  <p id="studyStatus" class="study-status" aria-live="polite">OFF：通常の再生・リピートを使用します。</p>
-  <p class="study-help">ONでは各チャプターを指定回数だけ再生し、英文の後に無音を入れて次へ進みます。チャプターリピート・A–Bリピートとは排他的です。音源の最後で終了します。</p>
-</section>
+<div class="study-controls">
+<label>1文の再生回数 <select aria-label="1文の繰り返し回数" id="studyRepetitions"><option selected="" value="2">2回</option><option value="3">3回</option><option value="5">5回</option><option value="10">10回</option><option value="0">無制限</option></select></label>
+<label>発話ポーズ <select aria-label="英文の後の無音時間" id="studyPause"><option value="0">なし</option><option value="1">1秒</option><option value="2">2秒</option><option selected="" value="3">3秒</option><option value="5">5秒</option><option value="10">10秒</option></select></label>
+</div>
+<p aria-live="polite" class="study-status" id="studyStatus">OFF：通常の再生・リピートを使用します。</p>
+<p class="study-help">ONでは各チャプターを指定回数だけ再生し、英文の後に無音を入れて次へ進みます。チャプターリピート・A–Bリピートとは排他的です。音源の最後で終了します。</p>
+</div></details></section><section class="section control-config-item" data-control-id="ab"><details class="control-disclosure"><summary class="control-disclosure-title">A–B区間リピート</summary><div class="control-disclosure-body"><div class="grid"><button disabled="" id="setA">ここをAに</button><button disabled="" id="setB">ここをBに</button><button disabled="" id="clearAB">解除</button></div><div class="abstate">開始 A：<strong id="atime">未設定</strong>　終了 B：<strong id="btime">未設定</strong></div><div class="grid"><button disabled="" id="toggleAB">リピート OFF</button><button disabled="" id="gotoA">Aから再生</button><button disabled="" id="clearPoints">A・Bを消去</button></div><div class="abstate" id="abstate">音源ごとにA・B位置を保持します。</div></div></details></section><section class="section control-config-item" data-control-id="chapter"><details class="control-disclosure"><summary class="control-disclosure-title">チャプターを移動</summary><div class="control-disclosure-body">
+<div class="navigation-buttons chapteractions"><button aria-label="1回で現在のチャプターの先頭、素早く2回で前のチャプター" disabled="" id="prevChapter" type="button">◀ <span>前のチャプター</span></button><button aria-label="次のチャプターへ移動して再生" disabled="" id="nextChapter" type="button"><span>次のチャプター</span> ▶</button></div></div></details></section><section class="section control-config-item" data-control-id="track"><details class="control-disclosure"><summary class="control-disclosure-title">音源を切り替え</summary><div class="control-disclosure-body">
+<div class="navigation-buttons"><button aria-label="前の音源、または現在の音源の先頭へ" id="prevTrack" type="button">⏮ <span>前の音源</span></button><button aria-label="次の音源へ" id="nextTrack" type="button">⏭ <span>次の音源</span></button></div></div></details></section><section class="section control-config-item" data-control-id="jump"><details class="control-disclosure"><summary class="control-disclosure-title">細かい巻き戻し・早送り</summary><div class="control-disclosure-body"><div class="grid"><button data-jump="-0.5" disabled="">−0.5秒</button><button data-jump="-1" disabled="">−1秒</button><button data-jump="-2" disabled="">−2秒</button><button data-jump="-3" disabled="">−3秒</button><button data-jump="-5" disabled="">−5秒</button><button data-jump="1" disabled="">＋1秒</button></div></div></details></section></div>
 
-<section class="section ab"><h2>🔁 A–B区間リピート</h2><div class="grid"><button id="setA" disabled>ここをAに</button><button id="setB" disabled>ここをBに</button><button id="clearAB" disabled>解除</button></div><div class="abstate">開始 A：<strong id="atime">未設定</strong>　終了 B：<strong id="btime">未設定</strong></div><div class="grid"><button id="toggleAB" disabled>リピート OFF</button><button id="gotoA" disabled>Aから再生</button><button id="clearPoints" disabled>A・Bを消去</button></div><div class="abstate" id="abstate">音源ごとにA・B位置を保持します。</div></section><div class="navigation-switches" aria-label="音源とチャプターの移動">
-  <div class="navigation-group"><div class="navigation-group-title">チャプターを移動 <small>（前：1回で先頭・素早く2回で前へ）</small></div>
-  <div class="navigation-buttons chapteractions"><button id="prevChapter" type="button" disabled aria-label="1回で現在のチャプターの先頭、素早く2回で前のチャプター">◀ <span>前のチャプター</span></button><button id="nextChapter" type="button" disabled aria-label="次のチャプターへ移動して再生"><span>次のチャプター</span> ▶</button></div></div>
-<div class="navigation-group"><div class="navigation-group-title">音源を切り替え</div>
-  <div class="navigation-buttons"><button id="prevTrack" type="button" aria-label="前の音源、または現在の音源の先頭へ">⏮ <span>前の音源</span></button><button id="nextTrack" type="button" aria-label="次の音源へ">⏭ <span>次の音源</span></button></div></div>
-</div><section class="section framed-setting"><h2>細かい巻き戻し・早送り</h2><div class="grid"><button data-jump="-0.5" disabled>−0.5秒</button><button data-jump="-1" disabled>−1秒</button><button data-jump="-2" disabled>−2秒</button><button data-jump="-3" disabled>−3秒</button><button data-jump="-5" disabled>−5秒</button><button data-jump="1" disabled>＋1秒</button></div></section>
 <details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section settings-card chapter-records-settings"><h2>チャプター登録・バックアップ</h2>
-<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button type="button" id="exportChapterStars">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option value="0.5" selected>0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
-<section class="section controlprefs settings-card"><h2>再生ボタン左右2個ずつの設定</h2><div class="prefrow four-prefs"><label>左端 <select id="trackLeftAction" aria-label="左端ボタンの動作"></select></label><label>再生の左 <select id="leftJump" aria-label="再生ボタン左の動作"></select></label><label>再生の右 <select id="rightJump" aria-label="再生ボタン右の動作"></select></label><label>右端 <select id="trackRightAction" aria-label="右端ボタンの動作"></select></label></div><div class="chapterhelp">音源切り替えは一時停止、チャプター移動はその位置から再生します。</div></section>
-<section class="section pitchsettings settings-card"><h2>ピッチ補正</h2><label class="pitchoption"><input type="checkbox" id="preservePitch" checked> 声の高さを維持（ピッチ補正）</label><div class="pitchhint" id="pitchHint" aria-live="polite"></div></section>
+<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button id="exportChapterStars" type="button">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option selected="" value="0.5">0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
+<section class="section controlprefs settings-card"><h2>再生ボタン左右2個ずつの設定</h2><div class="prefrow four-prefs"><label>左端 <select aria-label="左端ボタンの動作" id="trackLeftAction"></select></label><label>再生の左 <select aria-label="再生ボタン左の動作" id="leftJump"></select></label><label>再生の右 <select aria-label="再生ボタン右の動作" id="rightJump"></select></label><label>右端 <select aria-label="右端ボタンの動作" id="trackRightAction"></select></label></div><div class="chapterhelp">音源切り替えは一時停止、チャプター移動はその位置から再生します。</div></section>
+<section class="section pitchsettings settings-card"><h2>ピッチ補正</h2><label class="pitchoption"><input checked="" id="preservePitch" type="checkbox"/> 声の高さを維持（ピッチ補正）</label><div aria-live="polite" class="pitchhint" id="pitchHint"></div></section>
 <section class="section settings-card">
-<label class="waveoption"><input id="showWaveform" type="checkbox" checked>音量インジケーターを表示する</label>
+<label class="waveoption"><input checked="" id="showWaveform" type="checkbox"/>音量インジケーターを表示する</label>
 <label class="indicator-design">デザイン
-<select id="indicatorStyle" aria-label="音量インジケーターのデザイン">
+<select aria-label="音量インジケーターのデザイン" id="indicatorStyle">
 <option value="retro">レトロ（現在のバー表示）</option>
 <option value="retroColor">レトロ（マルチカラー）</option>
 <option value="retroColorFlow">レトロ（マルチカラー・流れる）</option>
@@ -617,20 +642,19 @@ body.dark-mode .chapter-merge-actions #unmergeChapterGroup{background:#293f5d;co
 <option value="ledStereoMono">2段LEDスペクトラム（単色）</option>
 <option value="led">LEDドットマトリクス</option>
 <option value="circle">円形ビジュアライザー</option>
-
 <option value="pulse">マルチカラーネオン（流れる）</option>
 <option value="pulseMono">単色ネオン（流れる・グリーン）</option>
 </select></label>
-<label class="indicator-tap-option"><input id="tapChangeIndicator" type="checkbox" checked> インジケーターをタップしてデザインを切り替える</label>
+<label class="indicator-tap-option"><input checked="" id="tapChangeIndicator" type="checkbox"/> インジケーターをタップしてデザインを切り替える</label>
 <p class="indicator-help">レトロ・波形・スペクトラム・2段LEDスペクトラム・LED・円形ビジュアライザー・流れるネオンを選べます。波形系は音声データを、その他は音量データをもとに表示します。</p>
 </section>
-<section class="section settings-card"><label class="wakeoption"><input id="keepAwake" type="checkbox" checked>再生中は画面を消さない</label><div class="wakehint" id="wakeStatus">ON：再生中のみ画面の自動ロックを防ぎます（対応ブラウザのみ）。</div></section><section class="section settings-card saver-settings">
+<section class="section settings-card"><label class="wakeoption"><input checked="" id="keepAwake" type="checkbox"/>再生中は画面を消さない</label><div class="wakehint" id="wakeStatus">ON：再生中のみ画面の自動ロックを防ぎます（対応ブラウザのみ）。</div></section><section class="section settings-card saver-settings">
 <h2>画面焼き付き対策（スクリーンセーバー）</h2>
-<label class="saver-option"><input id="saverEnabled" type="checkbox"> 再生中、操作しなければ暗い画面に切り替える</label>
-<label class="saver-time">切り替えまで <select id="saverDelay" aria-label="スクリーンセーバーまでの時間"><option value="30">30秒</option><option value="60" selected>1分</option><option value="120">2分</option><option value="300">5分</option></select></label>
-<div class="saver-buttons"><button type="button" id="saverNow">今すぐ暗い画面にする</button></div>
+<label class="saver-option"><input id="saverEnabled" type="checkbox"/> 再生中、操作しなければ暗い画面に切り替える</label>
+<label class="saver-time">切り替えまで <select aria-label="スクリーンセーバーまでの時間" id="saverDelay"><option value="30">30秒</option><option selected="" value="60">1分</option><option value="120">2分</option><option value="300">5分</option></select></label>
+<div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
-</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></main><div id="screenSaver" class="screen-saver" hidden role="button" tabindex="0" aria-label="スクリーンセーバー。画面をタップして戻る"><div class="saver-orb" aria-hidden="true"></div></div><audio id="audio" preload="metadata" playsinline></audio><script>
+</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の並び順</h2><p class="control-order-help">上の5項目を並び替えます。変更は自動保存され、次回も同じ順番で表示します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
 // Keep only the small theme preference; never store MP3 audio.
 const darkModeToggle=document.getElementById('darkMode');
@@ -2213,4 +2237,37 @@ if('mediaSession' in navigator){
  updateMediaSession();
 }
 window.addEventListener('pagehide',e=>{if(!e.persisted){audio.pause();tracks.forEach(t=>{if(t)URL.revokeObjectURL(t.url)})}});draw()})();
-</script></body></html>
+</script><script>(()=>{
+'use strict';
+const key='elp-control-display-order-v1';
+const names={study:'ポーズ付きリピート学習',ab:'A–B区間リピート',chapter:'チャプターを移動',track:'音源を切り替え',jump:'細かい巻き戻し・早送り'};
+const defaults=Object.keys(names);
+const holder=document.getElementById('customizablePlayerControls');
+const editor=document.getElementById('controlOrderList');
+const reset=document.getElementById('resetControlOrder');
+if(!holder||!editor||!reset)return;
+function getSaved(){
+ try{const arr=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(arr))return [...new Set(arr.filter(id=>defaults.includes(id)))].concat(defaults.filter(id=>!arr.includes(id)))}catch(e){}
+ return defaults.slice();
+}
+let order=getSaved();
+function save(){try{localStorage.setItem(key,JSON.stringify(order))}catch(e){}}
+function paint(){
+ const elements=new Map([...holder.children].map(el=>[el.dataset.controlId,el]));
+ order.forEach(id=>{const el=elements.get(id);if(el)holder.appendChild(el)});
+ editor.replaceChildren();
+ order.forEach((id,i)=>{
+  const row=document.createElement('div');row.className='control-order-row';
+  const label=document.createElement('span');label.className='control-order-label';label.textContent=`${i+1}. ${names[id]}`;row.append(label);
+  for(const [delta,name] of [[-1,'↑ 上へ'],[1,'↓ 下へ']]){
+   const btn=document.createElement('button');btn.type='button';btn.textContent=name;btn.disabled=i+delta<0||i+delta>=order.length;
+   btn.setAttribute('aria-label',`${names[id]}を${delta<0?'上':'下'}へ移動`);
+   btn.addEventListener('click',()=>{const to=order.indexOf(id)+delta;if(to<0||to>=order.length)return;[order[i],order[to]]=[order[to],order[i]];save();paint()});
+   row.append(btn);
+  }
+  editor.append(row);
+ });
+}
+reset.addEventListener('click',()=>{order=defaults.slice();save();paint()});
+paint();
+})();</script></body></html>
