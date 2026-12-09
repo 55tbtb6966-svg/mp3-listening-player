@@ -571,7 +571,13 @@ body.dark-mode .control-order-row button{background:#334f70;color:#e1ecff;border
 body.focus-play-mode main > section.section:not(.repeatsettings),body.focus-play-mode main > .reorderable-controls,body.focus-play-mode main > details.advanced-settings,body.focus-play-mode main > p.note{display:none!important}
 body.focus-play-mode .top .wavebox,body.focus-play-mode .top #waveBox,body.focus-play-mode .chapters #chapterstatus,body.focus-play-mode .chapters #chapterMergeDetailsToggle,body.focus-play-mode .chapters #chapterMergePanel,body.focus-play-mode .chapters #starPlaybackHint{display:none!important}
 body.focus-play-mode .focus-chapter-toolbar{display:flex}
-body.focus-play-mode .chapterbar{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,52px);grid-auto-columns:max-content;align-content:start;align-items:stretch;gap:5px 4px;min-height:113px;max-height:113px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+body.focus-play-mode .chapterbar{display:flex;align-items:stretch;gap:6px;padding:5px 2px 8px;min-height:178px;max-height:178px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+/* Each horizontal page has three fixed-height rows; numbers run left-to-right. */
+body.focus-play-mode .focus-chapter-page{display:flex;flex:0 0 100%;width:100%;min-width:0;flex-direction:column;gap:5px;height:166px;scroll-snap-align:start;scroll-snap-stop:always}
+body.focus-play-mode .focus-chapter-row{display:flex;flex:0 0 52px;height:52px;gap:4px;align-items:stretch;white-space:nowrap;min-width:0}
+body.focus-play-mode .focus-chapter-row>.chapter-group{flex:0 0 auto}
+body.focus-play-mode .focus-chapter-row>.chapter{flex:0 0 54px}
+
 body.focus-play-mode .chapter-group{height:52px;min-height:52px;max-height:52px;align-self:start}
 body.focus-play-mode .chapter-group .chapter{min-height:52px;height:52px;max-height:52px}
 body.focus-play-mode .chapter .chapter-star{pointer-events:none!important;user-select:none}
@@ -631,7 +637,7 @@ body.dark-mode #focusModeCaption{color:#b6c7dc}
 <div class="lesson-limit-row"><label for="lessonCapacity">この教材の最大音源数</label>
 <select aria-label="選択した教材の最大音源数" disabled="" id="lessonCapacity"><option value="3">3音源</option><option value="6">6音源</option><option value="9">9音源</option><option selected="" value="12">12音源</option><option value="15">15音源</option><option value="18">18音源</option><option value="21">21音源</option><option value="24">24音源</option><option value="27">27音源</option><option value="30">30音源</option><option value="33">33音源</option><option value="36">36音源</option><option value="39">39音源</option><option value="42">42音源</option><option value="45">45音源</option><option value="48">48音源</option><option value="51">51音源</option><option value="54">54音源</option><option value="57">57音源</option><option value="60">60音源</option><option value="63">63音源</option><option value="66">66音源</option><option value="69">69音源</option><option value="72">72音源</option><option value="75">75音源</option><option value="78">78音源</option><option value="81">81音源</option><option value="84">84音源</option><option value="87">87音源</option><option value="90">90音源</option><option value="93">93音源</option><option value="96">96音源</option><option value="99">99音源</option></select></div>
 <p class="lesson-help">3・6・9…99音源から選択できます。教材ごとに設定を記憶します。音源数を変更すると選択中の教材を読み直し、再生位置はリセットされます。</p>
-</section></div></details></section><div class="top"><div class="focus-mode-switchbar"><button id="focusModeToggle" type="button" aria-pressed="false">再生特化 ▣</button><span id="focusModeCaption">通常表示</span></div><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div class="focus-chapter-toolbar"><span>チャプター一覧（2段）</span><button id="focusGoCurrent" type="button">現在位置へ</button></div><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
+</section></div></details></section><div class="top"><div class="focus-mode-switchbar"><button id="focusModeToggle" type="button" aria-pressed="false">再生特化 ▣</button><span id="focusModeCaption">通常表示</span></div><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div class="focus-chapter-toolbar"><span>チャプター一覧（3段・横送り）</span><button id="focusGoCurrent" type="button">現在位置へ</button></div><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
 <strong>チャプターを結合</strong>
 <p class="lesson-help">結合しても元のチャプターの四角と☆を維持します。外枠で結合を表示し、結合解除すると元の分割に戻ります。音声ファイルは変更しません。</p>
 <div class="chapter-merge-actions"><button disabled="" id="mergePrevChapter" type="button">◀ 前と結合</button><button disabled="" id="mergeNextChapter" type="button">次と結合 ▶</button><button disabled="" id="unmergeChapterGroup" type="button">結合解除</button></div>
@@ -1446,13 +1452,29 @@ for(const control of [studyRepetitions,studyPause])control.addEventListener('cha
  try{localStorage.setItem(control===studyRepetitions?'elp-study-reps':'elp-study-pause',control.value)}catch(e){}
  studyReset();
 });
-const tracks=Array(12).fill(null);let slots=[...document.querySelectorAll('[data-slot]')];let active=0,ready=false,loadId=0,analysisId=0;let pendingLoaded=null,pendingError=null;let chapterLoopGuard=false;let chapterFollow=true;let lastFollowedChapter=-1;const fmt=n=>Number.isFinite(n)?`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}.${Math.floor((n%1)*10)}`:'0:00.0';const currentTrack=()=>tracks[active];function msg(t,error=false){status.textContent=t;status.classList.toggle('error',error)}function buttons(){const t=currentTrack();document.querySelectorAll('button[disabled],button[data-jump],#setA,#setB,#clearAB,#clearPoints,#gotoA,#toggleAB').forEach(b=>{if(!b.classList.contains('slot'))b.disabled=!ready});seek.disabled=!ready;const valid=t&&t.A!==null&&t.B!==null&&t.B>t.A;$('#toggleAB').disabled=!ready||!valid||studyEnabled.checked||starOnly;$('#gotoA').disabled=!ready||!t||t.A===null||studyEnabled.checked||starOnly;$('#clearPoints').disabled=!ready||!t||(t.A===null&&t.B===null);$('#clearAB').disabled=!ready||!t||!t.repeat;$('#setB').disabled=!ready||studyEnabled.checked||starOnly;$('#atime').textContent=t&&t.A!==null?fmt(t.A):'未設定';$('#btime').textContent=t&&t.B!==null?fmt(t.B):'未設定';$('#toggleAB').textContent=t&&t.repeat?'リピート ON':'リピート OFF';$('#toggleAB').classList.toggle('activeAB',!!(t&&t.repeat));$('#abstate').textContent=t&&t.repeat?'A〜Bを繰り返し再生中':valid?'区間設定済み（リピートOFF）':'音源ごとにA・B位置を保持します。'}function chapterProgressForIndex(t,idx){const chapters=t?.chapters||[];if(!chapters.length||idx<0||idx>=chapters.length)return 0;const start=chapters[idx]||0;let end=Number.isFinite(audio.duration)?audio.duration:start+1;if(idx+1<chapters.length&&chapters[idx+1]>start)end=chapters[idx+1];const span=Math.max(0.05,end-start);return Math.max(0,Math.min(1,((audio.currentTime||0)-start)/span))}function updateSelectedChapterProgress(){const bar=$('#chapterbar'),t=currentTrack();[...bar.querySelectorAll('.chapter')].forEach(el=>{const idx=Number(el.dataset.chapterIndex);let fraction=el.classList.contains('selected')?chapterProgressForIndex(t,idx):0;const parent=el.parentElement;if(parent?.classList.contains('chapter-group')){const peers=[...parent.querySelectorAll('.chapter')];const at=peers.indexOf(el);fraction=Math.max(0,Math.min(1,fraction*peers.length-at))}el.style.setProperty('--chapter-progress',String(fraction.toFixed(4)))})}function drawChapters(){
+const tracks=Array(12).fill(null);let slots=[...document.querySelectorAll('[data-slot]')];let active=0,ready=false,loadId=0,analysisId=0;let pendingLoaded=null,pendingError=null;let chapterLoopGuard=false;let chapterFollow=true;let lastFollowedChapter=-1;const fmt=n=>Number.isFinite(n)?`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}.${Math.floor((n%1)*10)}`:'0:00.0';const currentTrack=()=>tracks[active];function msg(t,error=false){status.textContent=t;status.classList.toggle('error',error)}function buttons(){const t=currentTrack();document.querySelectorAll('button[disabled],button[data-jump],#setA,#setB,#clearAB,#clearPoints,#gotoA,#toggleAB').forEach(b=>{if(!b.classList.contains('slot'))b.disabled=!ready});seek.disabled=!ready;const valid=t&&t.A!==null&&t.B!==null&&t.B>t.A;$('#toggleAB').disabled=!ready||!valid||studyEnabled.checked||starOnly;$('#gotoA').disabled=!ready||!t||t.A===null||studyEnabled.checked||starOnly;$('#clearPoints').disabled=!ready||!t||(t.A===null&&t.B===null);$('#clearAB').disabled=!ready||!t||!t.repeat;$('#setB').disabled=!ready||studyEnabled.checked||starOnly;$('#atime').textContent=t&&t.A!==null?fmt(t.A):'未設定';$('#btime').textContent=t&&t.B!==null?fmt(t.B):'未設定';$('#toggleAB').textContent=t&&t.repeat?'リピート ON':'リピート OFF';$('#toggleAB').classList.toggle('activeAB',!!(t&&t.repeat));$('#abstate').textContent=t&&t.repeat?'A〜Bを繰り返し再生中':valid?'区間設定済み（リピートOFF）':'音源ごとにA・B位置を保持します。'}function chapterProgressForIndex(t,idx){const chapters=t?.chapters||[];if(!chapters.length||idx<0||idx>=chapters.length)return 0;const start=chapters[idx]||0;let end=Number.isFinite(audio.duration)?audio.duration:start+1;if(idx+1<chapters.length&&chapters[idx+1]>start)end=chapters[idx+1];const span=Math.max(0.05,end-start);return Math.max(0,Math.min(1,((audio.currentTime||0)-start)/span))}function updateSelectedChapterProgress(){const bar=$('#chapterbar'),t=currentTrack();[...bar.querySelectorAll('.chapter')].forEach(el=>{const idx=Number(el.dataset.chapterIndex);let fraction=el.classList.contains('selected')?chapterProgressForIndex(t,idx):0;const parent=el.parentElement;if(parent?.classList.contains('chapter-group')){const peers=[...parent.querySelectorAll('.chapter')];const at=peers.indexOf(el);fraction=Math.max(0,Math.min(1,fraction*peers.length-at))}el.style.setProperty('--chapter-progress',String(fraction.toFixed(4)))})}/* Page the chapter strip horizontally; each page presents three rows of up to
+   five original-sized tiles, numbered left-to-right before starting a new row.
+   Joined groups stay together inside one row without shrinking their tiles. */
+function layoutFocusChapterPages(bar,nodes){
+ const maxPerRow=5,rowsPerPage=3;
+ let page=null,row=null,used=0,rowCount=0;
+ const newPage=()=>{page=document.createElement('div');page.className='focus-chapter-page';bar.append(page);rowCount=0};
+ const newRow=()=>{if(!page||rowCount>=rowsPerPage)newPage();row=document.createElement('div');row.className='focus-chapter-row';page.append(row);rowCount++;used=0};
+ for(const node of nodes){
+  const count=Math.max(1,node.querySelectorAll('.chapter').length||1);
+  if(!row||used>0&&used+count>maxPerRow)newRow();
+  row.append(node);used+=count;
+  if(used>=maxPerRow)row=null;
+ }
+}
+function drawChapters(){
  const t=currentTrack(),bar=$('#chapterbar');updateChapterStarCount();
  const previousScroll=bar.scrollLeft;bar.replaceChildren();const groups=t?.chapterGroups||[];
  const chapters=t?.chapters||[];
  if(!chapters.length){const span=document.createElement('span');span.className='chapterhelp';span.textContent=t?'解析待ち、または無音区間が見つかりません':'音源を選択してください';bar.append(span)}
  else if(groups.length){
   const selected=(t.chapterRepeat&&Number.isInteger(t.selectedChapter))?t.selectedChapter:groupIndexAt(t,audio.currentTime);
+  const focusNodes=[];
   for(let gi=0;gi<groups.length;gi++){
    const g=groups[gi];if(starOnly&&!groupStarIndices(t).includes(gi+1))continue;
    const outer=document.createElement('div');outer.className='chapter-group'+(g.last>g.first?' joined':'');
@@ -1485,16 +1507,18 @@ const tracks=Array(12).fill(null);let slots=[...document.querySelectorAll('[data
     star.onclick=()=>toggleChapterStar(t,original);
     b.append(playPart,star);outer.append(b);
    }
-   bar.append(outer);
+   if(focusPlayMode)focusNodes.push(outer);else bar.append(outer);
   }
+  if(focusPlayMode)layoutFocusChapterPages(bar,focusNodes);
   bar.scrollLeft=previousScroll;
  }else{
   // Fallback for audio with no valid saved chapter boundaries.
+  const fallbackNodes=[];
   chapters.forEach((c,i)=>{
    const b=document.createElement('div');b.className='chapter';b.dataset.chapterIndex=String(i);
    const play=document.createElement('button');play.type='button';play.className='chapter-play';play.textContent=(i+1)+' '+fmt(c);play.onclick=()=>{audio.currentTime=c;draw()};
-   b.append(play);bar.append(b);
-  });bar.scrollLeft=previousScroll;
+   b.append(play);if(focusPlayMode)fallbackNodes.push(b);else bar.append(b);
+  });if(focusPlayMode)layoutFocusChapterPages(bar,fallbackNodes);bar.scrollLeft=previousScroll;
  }
  updateSelectedChapterProgress();
  $('#repeatChapter').disabled=!ready||!chapters.length||studyEnabled.checked||starOnly;
@@ -1559,13 +1583,14 @@ function maybeDrawChapters(force=false){
  if(!item)return;
  // After a chapter is selected manually, preserve the list position while the
  // playing chapter remains visible. Recenter only when it moves out of view.
- const itemLeft=item.offsetLeft-bar.offsetLeft;
- const itemRight=itemLeft+item.offsetWidth;
+ const focusPage=focusPlayMode?item.closest('.focus-chapter-page'):null;
+ const itemLeft=focusPage?focusPage.offsetLeft:item.offsetLeft-bar.offsetLeft;
+ const itemRight=itemLeft+(focusPage?focusPage.offsetWidth:item.offsetWidth);
  const visibleLeft=bar.scrollLeft;
  const visibleRight=visibleLeft+bar.clientWidth;
  const outOfView=itemLeft<visibleLeft-1||itemRight>visibleRight+1;
  if((!focusPlayMode||!focusListLocked)&&((chapterFollow&&idx!==lastFollowedChapter)||outOfView)){
-  const desired=itemLeft-(bar.clientWidth-item.clientWidth)/2;
+  const desired=focusPage?focusPage.offsetLeft:itemLeft-(bar.clientWidth-item.clientWidth)/2;
   bar.scrollTo({left:Math.max(0,desired),behavior:'auto'});
   chapterFollow=true;
  }
