@@ -1,6 +1,6 @@
 {
-  "name": "English Listening Player",
-  "short_name": "English MP3",
+  "name": "English PDF + MP3 Companion",
+  "short_name": "PDF + MP3",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
