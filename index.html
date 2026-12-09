@@ -560,6 +560,33 @@ body.dark-mode .control-disclosure-title:after{color:#b5c4d9}
 body.dark-mode .control-order-help{color:#b5c4d9}
 body.dark-mode .control-order-row{background:#263a54;border-color:#46607d}
 body.dark-mode .control-order-row button{background:#334f70;color:#e1ecff;border-color:#55718c}
+
+/* Optional listening-focused layout. Playback/MediaSession actions stay unchanged. */
+.focus-mode-switchbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 7px}
+#focusModeToggle{font-size:12px;min-height:32px;padding:5px 11px;border-radius:9px;border:1px solid #90abc9;background:#e9f0fa;color:#244c76;font-weight:700}
+#focusModeToggle[aria-pressed="true"]{background:#315e93;color:white;border-color:#315e93}
+#focusModeCaption{font-size:11px;color:#6b7890}
+.focus-chapter-toolbar{display:none;justify-content:space-between;align-items:center;gap:8px;margin:3px 0 7px;font-size:12px;font-weight:700}
+#focusGoCurrent{font-size:12px;min-height:31px;padding:5px 10px;border-radius:8px}
+body.focus-play-mode main > section.section:not(.repeatsettings),body.focus-play-mode main > .reorderable-controls,body.focus-play-mode main > details.advanced-settings,body.focus-play-mode main > p.note{display:none!important}
+body.focus-play-mode .top .wavebox,body.focus-play-mode .top #waveBox,body.focus-play-mode .chapters #chapterstatus,body.focus-play-mode .chapters #chapterMergeDetailsToggle,body.focus-play-mode .chapters #chapterMergePanel,body.focus-play-mode .chapters #starPlaybackHint{display:none!important}
+body.focus-play-mode .focus-chapter-toolbar{display:flex}
+body.focus-play-mode .chapterbar{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,52px);grid-auto-columns:max-content;align-content:start;align-items:stretch;gap:5px 4px;min-height:113px;max-height:113px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+body.focus-play-mode .chapter-group{height:52px;min-height:52px;max-height:52px;align-self:start}
+body.focus-play-mode .chapter-group .chapter{min-height:52px;height:52px;max-height:52px}
+body.focus-play-mode .chapter .chapter-star{pointer-events:none!important;user-select:none}
+body.focus-play-mode .chapter .chapter-play{position:absolute;inset:0;width:100%;height:100%;min-height:0;z-index:1}
+body.focus-play-mode .chapter .chapter-star{z-index:2}
+body.focus-play-mode .chapterbar .chapter-group.joined{outline-offset:-1px}
+body.focus-play-mode .star-playback-controls{margin:4px 0 7px}
+body.focus-play-mode .top{margin-top:0}
+body.focus-play-mode .chapters{margin-top:10px}
+body.focus-play-mode .repeatsettings{display:block!important}
+body.focus-play-mode .play{min-height:92px}
+body.focus-play-mode .rew{min-height:75px}
+body.dark-mode #focusModeToggle{background:#2b425f;color:#e9f0ff;border-color:#58759b}
+body.dark-mode #focusModeToggle[aria-pressed="true"]{background:#4270a4;color:white}
+body.dark-mode #focusModeCaption{color:#b6c7dc}
 </style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -604,7 +631,7 @@ body.dark-mode .control-order-row button{background:#334f70;color:#e1ecff;border
 <div class="lesson-limit-row"><label for="lessonCapacity">この教材の最大音源数</label>
 <select aria-label="選択した教材の最大音源数" disabled="" id="lessonCapacity"><option value="3">3音源</option><option value="6">6音源</option><option value="9">9音源</option><option selected="" value="12">12音源</option><option value="15">15音源</option><option value="18">18音源</option><option value="21">21音源</option><option value="24">24音源</option><option value="27">27音源</option><option value="30">30音源</option><option value="33">33音源</option><option value="36">36音源</option><option value="39">39音源</option><option value="42">42音源</option><option value="45">45音源</option><option value="48">48音源</option><option value="51">51音源</option><option value="54">54音源</option><option value="57">57音源</option><option value="60">60音源</option><option value="63">63音源</option><option value="66">66音源</option><option value="69">69音源</option><option value="72">72音源</option><option value="75">75音源</option><option value="78">78音源</option><option value="81">81音源</option><option value="84">84音源</option><option value="87">87音源</option><option value="90">90音源</option><option value="93">93音源</option><option value="96">96音源</option><option value="99">99音源</option></select></div>
 <p class="lesson-help">3・6・9…99音源から選択できます。教材ごとに設定を記憶します。音源数を変更すると選択中の教材を読み直し、再生位置はリセットされます。</p>
-</section></div></details></section><div class="top"><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
+</section></div></details></section><div class="top"><div class="focus-mode-switchbar"><button id="focusModeToggle" type="button" aria-pressed="false">再生特化 ▣</button><span id="focusModeCaption">通常表示</span></div><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div class="focus-chapter-toolbar"><span>チャプター一覧（2段）</span><button id="focusGoCurrent" type="button">現在位置へ</button></div><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
 <strong>チャプターを結合</strong>
 <p class="lesson-help">結合しても元のチャプターの四角と☆を維持します。外枠で結合を表示し、結合解除すると元の分割に戻ります。音声ファイルは変更しません。</p>
 <div class="chapter-merge-actions"><button disabled="" id="mergePrevChapter" type="button">◀ 前と結合</button><button disabled="" id="mergeNextChapter" type="button">次と結合 ▶</button><button disabled="" id="unmergeChapterGroup" type="button">結合解除</button></div>
@@ -1493,6 +1520,31 @@ function drawChapterTicks(){
  }
  [...el.children].forEach((mark,i)=>{mark.classList.toggle('current',i===idx);mark.classList.toggle('saved',saved.has(i+1));mark.title='チャプター '+(i+1)+(saved.has(i+1)?' ★登録済み':'')});
 }
+const FOCUS_MODE_KEY='elp-focus-play-mode-v1';
+let focusPlayMode=false,focusListLocked=false;
+try{focusPlayMode=localStorage.getItem(FOCUS_MODE_KEY)==='1'}catch(e){}
+function applyFocusPlayMode(){
+ document.body.classList.toggle('focus-play-mode',focusPlayMode);
+ const toggle=$('#focusModeToggle');
+ toggle.setAttribute('aria-pressed',String(focusPlayMode));
+ toggle.textContent=focusPlayMode?'通常表示へ':'再生特化 ▣';
+ $('#focusModeCaption').textContent=focusPlayMode?'再生・チャプター操作':'通常表示';
+ focusListLocked=false;
+ chapterFollow=true;lastFollowedChapter=-1;lastChapterDraw=-1;
+ drawChapters();maybeDrawChapters(true);
+}
+$('#focusModeToggle').addEventListener('click',()=>{
+ focusPlayMode=!focusPlayMode;
+ try{localStorage.setItem(FOCUS_MODE_KEY,focusPlayMode?'1':'0')}catch(e){}
+ applyFocusPlayMode();
+});
+$('#chapterbar').addEventListener('touchstart',()=>{if(focusPlayMode)focusListLocked=true},{passive:true});
+$('#chapterbar').addEventListener('wheel',()=>{if(focusPlayMode)focusListLocked=true},{passive:true});
+$('#focusGoCurrent').addEventListener('click',()=>{
+ focusListLocked=false;chapterFollow=true;lastFollowedChapter=-1;
+ maybeDrawChapters(true);
+});
+queueMicrotask(()=>{if(focusPlayMode)applyFocusPlayMode()});
 function maybeDrawChapters(force=false){
  const t=currentTrack(),cs=t?.chapters||[];
  let idx=0;
@@ -1512,7 +1564,7 @@ function maybeDrawChapters(force=false){
  const visibleLeft=bar.scrollLeft;
  const visibleRight=visibleLeft+bar.clientWidth;
  const outOfView=itemLeft<visibleLeft-1||itemRight>visibleRight+1;
- if((chapterFollow&&idx!==lastFollowedChapter)||outOfView){
+ if((!focusPlayMode||!focusListLocked)&&((chapterFollow&&idx!==lastFollowedChapter)||outOfView)){
   const desired=itemLeft-(bar.clientWidth-item.clientWidth)/2;
   bar.scrollTo({left:Math.max(0,desired),behavior:'auto'});
   chapterFollow=true;
@@ -2270,4 +2322,5 @@ function paint(){
 }
 reset.addEventListener('click',()=>{order=defaults.slice();save();paint()});
 paint();
-})();</script></body></html>
+})();
+</script></body></html>
