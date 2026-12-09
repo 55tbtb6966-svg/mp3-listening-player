@@ -560,6 +560,11 @@ body.dark-mode .control-disclosure-title:after{color:#b5c4d9}
 body.dark-mode .control-order-help{color:#b5c4d9}
 body.dark-mode .control-order-row{background:#263a54;border-color:#46607d}
 body.dark-mode .control-order-row button{background:#334f70;color:#e1ecff;border-color:#55718c}
+
+.click-noise-option{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.5}
+.click-noise-option input{margin-top:4px;flex-shrink:0}
+.click-noise-hint,.click-noise-note{margin:7px 0 0;font-size:12px;line-height:1.5;color:#61748f}
+body.dark-mode .click-noise-hint,body.dark-mode .click-noise-note{color:#b5c4d9}
 </style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -627,6 +632,12 @@ body.dark-mode .control-order-row button{background:#334f70;color:#e1ecff;border
 <details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section settings-card chapter-records-settings"><h2>チャプター登録・バックアップ</h2>
 <div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button id="exportChapterStars" type="button">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option selected="" value="0.5">0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
 <section class="section controlprefs settings-card"><h2>再生ボタン左右2個ずつの設定</h2><div class="prefrow four-prefs"><label>左端 <select aria-label="左端ボタンの動作" id="trackLeftAction"></select></label><label>再生の左 <select aria-label="再生ボタン左の動作" id="leftJump"></select></label><label>再生の右 <select aria-label="再生ボタン右の動作" id="rightJump"></select></label><label>右端 <select aria-label="右端ボタンの動作" id="trackRightAction"></select></label></div><div class="chapterhelp">音源切り替えは一時停止、チャプター移動はその位置から再生します。</div></section>
+<section class="section settings-card click-noise-settings" aria-label="クリックノイズ対策">
+<h2>クリックノイズ対策（試験機能）</h2>
+<label class="click-noise-option"><input type="checkbox" id="clickNoiseFix"> チャプターリピート時のノイズ軽減を試す（初期OFF）</label>
+<p class="click-noise-hint" id="clickNoiseHint" aria-live="polite">OFF：従来の再生方式。ON：繰り返し境界だけ短いフェード処理を試します。</p>
+<p class="click-noise-note">初回ON時に音声処理機能を準備します。効果がなければOFFにできます。iPhoneで再生が不安定になった場合はOFFにし、必要ならアプリを開き直してください。</p>
+</section>
 <section class="section pitchsettings settings-card"><h2>ピッチ補正</h2><label class="pitchoption"><input checked="" id="preservePitch" type="checkbox"/> 声の高さを維持（ピッチ補正）</label><div aria-live="polite" class="pitchhint" id="pitchHint"></div></section>
 <section class="section settings-card">
 <label class="waveoption"><input checked="" id="showWaveform" type="checkbox"/>音量インジケーターを表示する</label>
@@ -681,6 +692,86 @@ const controlSelects=controlIds.map(id=>$('#'+id));
 controlSelects.forEach((select,i)=>{for(const n of jumpValues){const opt=document.createElement('option');opt.value=String(n);opt.textContent=jumpLabel(n);select.appendChild(opt)}select.value=controlDefaults[i]});
 function updateSideLabels(){controlSelects.forEach((select,i)=>{const b=$('#'+controlButtons[i]),[symbol,label]=shortLabel(select.value);b.replaceChildren(document.createTextNode(symbol));const sp=document.createElement('span');sp.textContent=label;b.appendChild(sp);b.setAttribute('aria-label',jumpLabel(select.value));b.title=jumpLabel(select.value)})}
 controlSelects.forEach(select=>select.addEventListener('change',()=>{updateSideLabels();updatePrimaryControls()}));updateSideLabels();
+
+// Optional, user-enabled click reduction at automatic chapter-repeat boundaries.
+// IMPORTANT: the legacy HTMLMediaElement route is completely untouched until enabled.
+const clickNoiseFixToggle=$('#clickNoiseFix'),clickNoiseHint=$('#clickNoiseHint');
+let clickAudioContext=null,clickGain=null,clickSource=null,clickFadeTimer=null,clickFadePending=false;
+let clickNoiseEnabled=false;
+function clickNoiseText(t){clickNoiseHint.textContent=t}
+function clickGainUnity(){
+ if(!clickGain||!clickAudioContext)return;
+ try{const now=clickAudioContext.currentTime;clickGain.gain.cancelScheduledValues(now);clickGain.gain.setValueAtTime(1,now)}catch(e){}
+}
+function clickCancelFade(){
+ if(clickFadeTimer!==null){clearTimeout(clickFadeTimer);clickFadeTimer=null}
+ clickFadePending=false;clickGainUnity();
+}
+async function clickInitAudio(){
+ if(clickGain){if(clickAudioContext?.state==='suspended')await clickAudioContext.resume();return true}
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ if(!Ctx)return false;
+ // Create the media source only on explicit ON, once for this page lifetime.
+ const context=new Ctx(),gain=context.createGain();
+ try{
+  const source=context.createMediaElementSource(audio);
+  source.connect(gain);gain.connect(context.destination);
+  clickAudioContext=context;clickGain=gain;clickSource=source;
+  gain.gain.value=1;
+  if(context.state==='suspended')await context.resume();
+  return context.state==='running';
+ }catch(e){
+  // Once a media element has been routed to WebAudio it cannot be disconnected
+  // back to its original native output within this page. Never retry creation.
+  if(!clickSource)try{await context.close()}catch(ignore){}
+  throw e;
+ }
+}
+clickNoiseFixToggle.addEventListener('change',async()=>{
+ if(!clickNoiseFixToggle.checked){
+  clickNoiseEnabled=false;clickCancelFade();
+  clickNoiseText('OFF：フェード処理は無効です。ONを試した後は音声が通常ゲインで通過します。');
+  try{localStorage.setItem('elp-click-noise-fix','0')}catch(e){}
+  return;
+ }
+ clickNoiseFixToggle.disabled=true;
+ clickNoiseText('音声処理機能を準備しています…');
+ try{
+  if(!await clickInitAudio())throw new Error('音声処理が有効になりませんでした');
+  clickNoiseEnabled=true;clickNoiseText('ON：チャプターリピートの折り返し時だけ、短いフェードアウト／インを試します。');
+  try{localStorage.setItem('elp-click-noise-fix','1')}catch(e){}
+ }catch(e){
+  clickNoiseEnabled=false;clickNoiseFixToggle.checked=false;clickCancelFade();
+  clickNoiseText('この環境では対策を有効にできませんでした。OFFでご利用ください。必要ならアプリを再起動してください。');
+ }finally{clickNoiseFixToggle.disabled=false}
+});
+// Restore saved choice as an unchecked suggestion, since audio routing can only
+// be initialized reliably from a user gesture on iPhone.
+try{if(localStorage.getItem('elp-click-noise-fix')==='1')clickNoiseText('前回はONでした。iPhoneの音声制限に対応するため、起動後はOFFです。使用時にONにしてください。')}catch(e){}
+function clickFadeToRepeat(target){
+ if(!clickNoiseEnabled||!clickGain||!clickAudioContext||clickAudioContext.state!=='running')return false;
+ if(clickFadePending)return true;
+ clickFadePending=true;
+ const ctx=clickAudioContext,g=clickGain.gain,now=ctx.currentTime;
+ try{g.cancelScheduledValues(now);g.setValueAtTime(1,now);g.linearRampToValueAtTime(0,now+.008)}catch(e){clickCancelFade();return false}
+ clickFadeTimer=setTimeout(()=>{
+  clickFadeTimer=null;
+  if(!clickFadePending)return;
+  try{audio.currentTime=target}catch(e){clickCancelFade();return}
+  // Finish the fade only after the browser reports that the new position is ready.
+  // Fallback prevents silence on browsers that don't emit seeked in a timely way.
+  clickFadeTimer=setTimeout(()=>{clickFadeTimer=null;clickCancelFade()},220);
+ },9);
+ return true;
+}
+audio.addEventListener('seeked',()=>{
+ if(!clickFadePending||!clickGain||!clickAudioContext)return;
+ if(clickFadeTimer!==null){clearTimeout(clickFadeTimer);clickFadeTimer=null}
+ const now=clickAudioContext.currentTime;
+ try{clickGain.gain.cancelScheduledValues(now);clickGain.gain.setValueAtTime(0,now);clickGain.gain.linearRampToValueAtTime(1,now+.008)}catch(e){clickGainUnity()}
+ clickFadePending=false;
+});
+
 const LAST_FOLDER_KEY='elp-last-folder-name-v1';
 function updateLastFolderDisplay(name){
  const safeName=typeof name==='string'?name.trim():'';
@@ -1888,7 +1979,7 @@ function changeTrackFromButton(direction){
  loadSlot(target,false,wasPlaying);
 }
 function draw(){updateStarOnlyUI();document.querySelector('#moveUp').disabled=active===0||!tracks[active];document.querySelector('#moveDown').disabled=active===tracks.length-1||!tracks[active];slots.forEach((b,i)=>{b.classList.toggle('active',i===active);b.querySelector('span').textContent=tracks[i]?.name||'未選択';b.title=tracks[i]?.name||'音源 '+(i+1)});$('#now').textContent=currentTrack()?`音源 ${active+1}：${currentTrack().name}`:`音源 ${active+1}：未選択`;$('#current').textContent=fmt(audio.currentTime);$('#duration').textContent=fmt(audio.duration);seek.max=Number.isFinite(audio.duration)?String(audio.duration):'0';if(document.activeElement!==seek)seek.value=String(audio.currentTime||0);play.textContent=studyPhase==='gap'?'▶ ポーズを終了':audio.paused?'▶ 再生':'Ⅱ 停止';studyRender();buttons();updateTrackSwitches();maybeDrawChapters();updateMergeControls();drawWaveform()}
-function storePosition(){const t=currentTrack();if(t&&ready&&Number.isFinite(audio.currentTime))t.position=audio.currentTime}function loadSlot(i,skipStore=false,autoPlay=false){if(i<0||i>=tracks.length)return;starCurrentIndex=-1;starFinished=false;starSeekGuard=false;if(!skipStore)storePosition();studyReset();audio.pause();if(pendingLoaded)audio.removeEventListener('loadedmetadata',pendingLoaded);if(pendingError)audio.removeEventListener('error',pendingError);pendingLoaded=null;pendingError=null;active=i;ready=false;lastChapterDraw=-1;lastFollowedChapter=-1;chapterFollow=true;analysisId++;const token=++loadId;audio.removeAttribute('src');audio.load();const t=currentTrack();draw();updateMediaSession();updateChapterRecordManager();if(!t){maybeDrawChapters(true);msg(`音源 ${i+1} は未選択です。下の「MP3を追加・入れ替え」から選んでください。`);return}maybeDrawChapters(true);$('#chapterstatus').textContent=t.chapters?'チャプターを復元しました':'無音区間を解析します';msg('読み込み中: '+t.name);audio.src=t.url;audio.defaultPlaybackRate=Number(speed.value);audio.playbackRate=Number(speed.value);applyPitchSetting();audio.load();const loaded=()=>{if(token!==loadId)return;audio.playbackRate=Number(speed.value);applyPitchSetting();ready=true;t.duration=audio.duration;starCurrentIndex=-1;updateChapterRecordManager();try{audio.currentTime=Math.min(t.position||0,Number.isFinite(audio.duration)?audio.duration:0)}catch(e){}draw();maybeDrawChapters(true);msg((autoPlay?'読み込み完了（自動再生）: ':'読み込み完了（一時停止中）: ')+t.name);if(!t.chapters)analyzeTrack(t,token);if(autoPlay){audio.play().catch(e=>msg('次の音源を自動再生できません: '+e.message,true))}};const failed=()=>{if(token!==loadId)return;ready=false;draw();msg('読み込みに失敗しました。音源が端末にダウンロードされているか確認してください。',true)};pendingLoaded=loaded;pendingError=failed;audio.addEventListener('loadedmetadata',loaded,{once:true});audio.addEventListener('error',failed,{once:true});}function moveTrack(direction){
+function storePosition(){const t=currentTrack();if(t&&ready&&Number.isFinite(audio.currentTime))t.position=audio.currentTime}function loadSlot(i,skipStore=false,autoPlay=false){if(i<0||i>=tracks.length)return;clickCancelFade();starCurrentIndex=-1;starFinished=false;starSeekGuard=false;if(!skipStore)storePosition();studyReset();audio.pause();if(pendingLoaded)audio.removeEventListener('loadedmetadata',pendingLoaded);if(pendingError)audio.removeEventListener('error',pendingError);pendingLoaded=null;pendingError=null;active=i;ready=false;lastChapterDraw=-1;lastFollowedChapter=-1;chapterFollow=true;analysisId++;const token=++loadId;audio.removeAttribute('src');audio.load();const t=currentTrack();draw();updateMediaSession();updateChapterRecordManager();if(!t){maybeDrawChapters(true);msg(`音源 ${i+1} は未選択です。下の「MP3を追加・入れ替え」から選んでください。`);return}maybeDrawChapters(true);$('#chapterstatus').textContent=t.chapters?'チャプターを復元しました':'無音区間を解析します';msg('読み込み中: '+t.name);audio.src=t.url;audio.defaultPlaybackRate=Number(speed.value);audio.playbackRate=Number(speed.value);applyPitchSetting();audio.load();const loaded=()=>{if(token!==loadId)return;audio.playbackRate=Number(speed.value);applyPitchSetting();ready=true;t.duration=audio.duration;starCurrentIndex=-1;updateChapterRecordManager();try{audio.currentTime=Math.min(t.position||0,Number.isFinite(audio.duration)?audio.duration:0)}catch(e){}draw();maybeDrawChapters(true);msg((autoPlay?'読み込み完了（自動再生）: ':'読み込み完了（一時停止中）: ')+t.name);if(!t.chapters)analyzeTrack(t,token);if(autoPlay){audio.play().catch(e=>msg('次の音源を自動再生できません: '+e.message,true))}};const failed=()=>{if(token!==loadId)return;ready=false;draw();msg('読み込みに失敗しました。音源が端末にダウンロードされているか確認してください。',true)};pendingLoaded=loaded;pendingError=failed;audio.addEventListener('loadedmetadata',loaded,{once:true});audio.addEventListener('error',failed,{once:true});}function moveTrack(direction){
  const target=active+direction;
  if(target<0||target>=tracks.length||!tracks[active])return;
  storePosition();
@@ -2082,7 +2173,8 @@ function checkChapterRepeat(){
   chapterSeekUnlock=setTimeout(()=>{chapterLoopGuard=false;chapterSeekUnlock=null},650);
   // Extra pre-roll reduces missing consonants after repeated media seeks.
   const preRoll=Math.min(0.07,start);
-  audio.currentTime=Math.max(0,start-preRoll);
+  const target=Math.max(0,start-preRoll);
+  if(!clickFadeToRepeat(target))audio.currentTime=target;
   if(audio.paused&&audio.ended)audio.play().catch(()=>{});
  }
 }function checkAB(){const t=currentTrack();if(studyEnabled.checked||starOnly)return;if(ready&&t&&t.repeat&&t.A!==null&&t.B!==null&&(audio.currentTime>=t.B||audio.currentTime<t.A)){audio.currentTime=t.A}}audio.addEventListener('timeupdate',()=>{checkStudyRepeat();checkStarOnly();checkAB();checkChapterRepeat();draw()});let repeatFrame=0;function fastRepeatCheck(){if(!audio.paused){checkStudyRepeat();checkStarOnly();checkChapterRepeat();checkAB()}repeatFrame=requestAnimationFrame(fastRepeatCheck)}repeatFrame=requestAnimationFrame(fastRepeatCheck);audio.addEventListener('seeked',()=>{if(starSeekGuard){starSeekGuard=false;if(starSeekTimer!==null){clearTimeout(starSeekTimer);starSeekTimer=null}return}if(chapterLoopGuard){chapterLoopGuard=false;if(chapterSeekUnlock!==null){clearTimeout(chapterSeekUnlock);chapterSeekUnlock=null}return}checkAB();checkChapterRepeat()});['durationchange','play','pause'].forEach(ev=>audio.addEventListener(ev,draw));const trackEndMode=$('#trackEndMode');
