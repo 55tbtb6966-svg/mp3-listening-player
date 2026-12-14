@@ -572,7 +572,7 @@ body.focus-play-mode main > section.section:not(.repeatsettings),body.focus-play
 body.focus-play-mode .top .wavebox,body.focus-play-mode .top #waveBox,body.focus-play-mode .chapters #chapterstatus,body.focus-play-mode .chapters #chapterMergeDetailsToggle,body.focus-play-mode .chapters #chapterMergePanel,body.focus-play-mode .chapters #starPlaybackHint{display:none!important}
 body.focus-play-mode .focus-chapter-toolbar{display:flex}
 body.focus-play-mode .chapterbar{display:flex;align-items:stretch;gap:6px;padding:5px 2px 8px;min-height:178px;max-height:178px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x}
-/* Each horizontal page has three fixed-height rows; numbers run left-to-right. */
+/* Each horizontal page has three fixed-height rows; columns adapt to available width. */
 body.focus-play-mode .focus-chapter-page{display:flex;flex:0 0 100%;width:100%;min-width:0;flex-direction:column;gap:5px;height:166px;scroll-snap-align:start;scroll-snap-stop:always}
 body.focus-play-mode .focus-chapter-row{display:flex;flex:0 0 52px;height:52px;gap:4px;align-items:stretch;white-space:nowrap;min-width:0}
 body.focus-play-mode .focus-chapter-row>.chapter-group{flex:0 0 auto}
@@ -637,7 +637,7 @@ body.dark-mode #focusModeCaption{color:#b6c7dc}
 <div class="lesson-limit-row"><label for="lessonCapacity">この教材の最大音源数</label>
 <select aria-label="選択した教材の最大音源数" disabled="" id="lessonCapacity"><option value="3">3音源</option><option value="6">6音源</option><option value="9">9音源</option><option selected="" value="12">12音源</option><option value="15">15音源</option><option value="18">18音源</option><option value="21">21音源</option><option value="24">24音源</option><option value="27">27音源</option><option value="30">30音源</option><option value="33">33音源</option><option value="36">36音源</option><option value="39">39音源</option><option value="42">42音源</option><option value="45">45音源</option><option value="48">48音源</option><option value="51">51音源</option><option value="54">54音源</option><option value="57">57音源</option><option value="60">60音源</option><option value="63">63音源</option><option value="66">66音源</option><option value="69">69音源</option><option value="72">72音源</option><option value="75">75音源</option><option value="78">78音源</option><option value="81">81音源</option><option value="84">84音源</option><option value="87">87音源</option><option value="90">90音源</option><option value="93">93音源</option><option value="96">96音源</option><option value="99">99音源</option></select></div>
 <p class="lesson-help">3・6・9…99音源から選択できます。教材ごとに設定を記憶します。音源数を変更すると選択中の教材を読み直し、再生位置はリセットされます。</p>
-</section></div></details></section><div class="top"><div class="focus-mode-switchbar"><button id="focusModeToggle" type="button" aria-pressed="false">再生特化 ▣</button><span id="focusModeCaption">通常表示</span></div><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div class="focus-chapter-toolbar"><span>チャプター一覧（3段・横送り）</span><button id="focusGoCurrent" type="button">現在位置へ</button></div><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
+</section></div></details></section><div class="top"><div class="focus-mode-switchbar"><button id="focusModeToggle" type="button" aria-pressed="false">再生モード ▣</button><span id="focusModeCaption">通常モード</span></div><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div class="focus-chapter-toolbar"><span>チャプター一覧（3段・横送り）</span><button id="focusGoCurrent" type="button">現在位置へ</button></div><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
 <strong>チャプターを結合</strong>
 <p class="lesson-help">結合しても元のチャプターの四角と☆を維持します。外枠で結合を表示し、結合解除すると元の分割に戻ります。音声ファイルは変更しません。</p>
 <div class="chapter-merge-actions"><button disabled="" id="mergePrevChapter" type="button">◀ 前と結合</button><button disabled="" id="mergeNextChapter" type="button">次と結合 ▶</button><button disabled="" id="unmergeChapterGroup" type="button">結合解除</button></div>
@@ -1456,7 +1456,13 @@ const tracks=Array(12).fill(null);let slots=[...document.querySelectorAll('[data
    five original-sized tiles, numbered left-to-right before starting a new row.
    Joined groups stay together inside one row without shrinking their tiles. */
 function layoutFocusChapterPages(bar,nodes){
- const maxPerRow=5,rowsPerPage=3;
+ // Keep five original-sized tiles per row on iPhone. On wider desktop
+ // screens use the available space (up to ten tiles) so that the chapter
+ // sequence does not leave a large empty area between chapter 15 and 16.
+ const tileWidth=54, tileGap=4;
+ const available=Math.max(0,bar.clientWidth-4);
+ const maxPerRow=Math.max(5,Math.min(10,Math.floor((available+tileGap)/(tileWidth+tileGap))));
+ const rowsPerPage=3;
  let page=null,row=null,used=0,rowCount=0;
  const newPage=()=>{page=document.createElement('div');page.className='focus-chapter-page';bar.append(page);rowCount=0};
  const newRow=()=>{if(!page||rowCount>=rowsPerPage)newPage();row=document.createElement('div');row.className='focus-chapter-row';page.append(row);rowCount++;used=0};
@@ -1551,8 +1557,8 @@ function applyFocusPlayMode(){
  document.body.classList.toggle('focus-play-mode',focusPlayMode);
  const toggle=$('#focusModeToggle');
  toggle.setAttribute('aria-pressed',String(focusPlayMode));
- toggle.textContent=focusPlayMode?'通常表示へ':'再生特化 ▣';
- $('#focusModeCaption').textContent=focusPlayMode?'再生・チャプター操作':'通常表示';
+ toggle.textContent=focusPlayMode?'通常モードへ':'再生モード ▣';
+ $('#focusModeCaption').textContent=focusPlayMode?'再生モード':'通常モード';
  focusListLocked=false;
  chapterFollow=true;lastFollowedChapter=-1;lastChapterDraw=-1;
  drawChapters();maybeDrawChapters(true);
@@ -1568,7 +1574,22 @@ $('#focusGoCurrent').addEventListener('click',()=>{
  focusListLocked=false;chapterFollow=true;lastFollowedChapter=-1;
  maybeDrawChapters(true);
 });
-queueMicrotask(()=>{if(focusPlayMode)applyFocusPlayMode()});
+// Rebuild pages when the usable row width changes (desktop resize/rotation).
+let lastFocusColumns=0;
+function focusColumnCount(){
+ const bar=$('#chapterbar');
+ return Math.max(5,Math.min(10,Math.floor((Math.max(0,bar.clientWidth-4)+4)/58)));
+}
+window.addEventListener('resize',()=>{
+ if(!focusPlayMode)return;
+ const columns=focusColumnCount();
+ if(columns===lastFocusColumns)return;
+ lastFocusColumns=columns;
+ lastChapterDraw=-1;
+ drawChapters();
+ maybeDrawChapters(true);
+},{passive:true});
+queueMicrotask(()=>{if(focusPlayMode){applyFocusPlayMode();lastFocusColumns=focusColumnCount()}});
 function maybeDrawChapters(force=false){
  const t=currentTrack(),cs=t?.chapters||[];
  let idx=0;
