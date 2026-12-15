@@ -605,6 +605,17 @@ body.dark-mode .focus-mode-label{color:#c0d0e4}
 body.dark-mode .focus-mode-segments{border-color:#617b99;background:#1d3048}
 body.dark-mode .focus-mode-segments button{color:#c3d1e3!important;background:transparent!important}
 body.dark-mode .focus-mode-segments button[aria-pressed="true"]{background:#4a7dbb!important;color:white!important}
+
+/* Editing: large touch target without changing the original chapter cell dimensions. */
+.chapter .chapter-star{z-index:4;right:0;bottom:0;width:32px;height:29px;min-width:32px;min-height:29px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 4px 3px 0;font-size:13px;line-height:16px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chapter .chapter-play{position:relative;z-index:1;touch-action:pan-x;-webkit-touch-callout:none}
+.chapter-star-editor{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 11px;padding:9px;border:1px solid #c9d7ed;border-radius:10px;background:rgba(211,224,244,.26)}
+.chapter-star-editor #detailChapterStar{min-height:39px;padding:8px 12px;border:1px solid #bdcde4;border-radius:8px;background:#e9f0ff;color:#344765;font-weight:700}
+.chapter-star-editor #detailChapterStar.is-saved{color:#866323;background:#fff0cb}
+.chapter-star-editor #detailChapterStar:disabled{opacity:.55}
+body.dark-mode .chapter-star-editor{border-color:#4b627f;background:#20334d}
+body.dark-mode .chapter-star-editor #detailChapterStar{background:#2b405c;color:#e2eaf5;border-color:#546e8d}
+body.dark-mode .chapter-star-editor #detailChapterStar.is-saved{color:#c9aa73;background:#403b30}
 </style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -650,6 +661,7 @@ body.dark-mode .focus-mode-segments button[aria-pressed="true"]{background:#4a7d
 <select aria-label="選択した教材の最大音源数" disabled="" id="lessonCapacity"><option value="3">3音源</option><option value="6">6音源</option><option value="9">9音源</option><option selected="" value="12">12音源</option><option value="15">15音源</option><option value="18">18音源</option><option value="21">21音源</option><option value="24">24音源</option><option value="27">27音源</option><option value="30">30音源</option><option value="33">33音源</option><option value="36">36音源</option><option value="39">39音源</option><option value="42">42音源</option><option value="45">45音源</option><option value="48">48音源</option><option value="51">51音源</option><option value="54">54音源</option><option value="57">57音源</option><option value="60">60音源</option><option value="63">63音源</option><option value="66">66音源</option><option value="69">69音源</option><option value="72">72音源</option><option value="75">75音源</option><option value="78">78音源</option><option value="81">81音源</option><option value="84">84音源</option><option value="87">87音源</option><option value="90">90音源</option><option value="93">93音源</option><option value="96">96音源</option><option value="99">99音源</option></select></div>
 <p class="lesson-help">3・6・9…99音源から選択できます。教材ごとに設定を記憶します。音源数を変更すると選択中の教材を読み直し、再生位置はリセットされます。</p>
 </section></div></details></section><div class="top"><div class="focus-mode-switchbar"><span class="focus-mode-label">画面表示</span><div class="focus-mode-segments" role="group" aria-label="画面表示モード"><button id="focusModeNormal" type="button" aria-pressed="true">通常</button><button id="focusModePlay" type="button" aria-pressed="false">▶ 再生</button></div></div><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div class="focus-chapter-toolbar"><span>チャプター一覧（3段・横送り）</span><button id="focusGoCurrent" type="button">現在位置へ</button></div><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
+<div class="chapter-star-editor"><strong>☆ チャプター登録</strong><button type="button" id="detailChapterStar" disabled>☆ 現在のチャプターを登録</button><span id="detailChapterStarInfo" class="lesson-help">再生中のチャプターを登録・解除できます。再生位置は変わりません。</span></div>
 <strong>チャプターを結合</strong>
 <p class="lesson-help">結合しても元のチャプターの四角と☆を維持します。外枠で結合を表示し、結合解除すると元の分割に戻ります。音声ファイルは変更しません。</p>
 <div class="chapter-merge-actions"><button disabled="" id="mergePrevChapter" type="button">◀ 前と結合</button><button disabled="" id="mergeNextChapter" type="button">次と結合 ▶</button><button disabled="" id="unmergeChapterGroup" type="button">結合解除</button></div>
@@ -1174,10 +1186,33 @@ function mergeSelectedChapterIndex(){
  if(chapterEditTrack!==t){chapterEditTrack=t;chapterEditSelection=null}
  return Number.isInteger(chapterEditSelection)&&chapterEditSelection<t.chapters.length?chapterEditSelection:groupIndexAt(t,audio.currentTime);
 }
+function currentOriginalChapterForStar(t){
+ const starts=t?.groupBaseStarts?.length?t.groupBaseStarts:t?.chapters||[];
+ if(!starts.length)return -1;
+ const pos=audio.currentTime||0;let result=0;
+ for(let i=0;i<starts.length;i++)if(starts[i]<=pos+0.05)result=i;
+ return result;
+}
+function updateDetailChapterStar(){
+ const t=currentTrack(),button=$('#detailChapterStar'),info=$('#detailChapterStarInfo');
+ if(!button||!info)return;
+ const index=currentOriginalChapterForStar(t);
+ button.disabled=!ready||index<0||starOnly||!!t?.pendingChapterReview;
+ const saved=index>=0&&chapterStarSet(t).has(index+1);
+ button.classList.toggle('is-saved',saved);
+ button.textContent=index<0?'☆ 現在のチャプターを登録':`${saved?'★ 登録解除':'☆ 登録する'}（チャプター ${index+1}）`;
+ info.textContent=starOnly?'登録のみOFFにすると編集できます。':t?.pendingChapterReview?'チャプター記録の不一致を先に確認してください。':'現在の再生位置のチャプターを登録・解除します。再生位置は変更しません。';
+}
+$('#detailChapterStar').addEventListener('click',()=>{
+ const t=currentTrack(),index=currentOriginalChapterForStar(t);
+ if(!ready||!t||index<0||starOnly||t.pendingChapterReview)return;
+ toggleChapterStar(t,index);updateDetailChapterStar();
+});
 function updateMergeControls(){
  const t=currentTrack(),groups=t?.chapterGroups||[],idx=mergeSelectedChapterIndex();
  const blocked=!ready||!t||groups.length<1||!!t.pendingChapterReview;
  const prev=$('#mergePrevChapter'),next=$('#mergeNextChapter'),undo=$('#unmergeChapterGroup'),label=$('#chapterMergeInfo');
+ updateDetailChapterStar();
  if(!prev||!next||!label||!undo)return;
  prev.disabled=blocked||idx<=0;next.disabled=blocked||idx>=groups.length-1;
  const g=groups[idx];undo.disabled=blocked||!g||g.first===g.last;
@@ -1513,7 +1548,28 @@ function drawChapters(){
     const number=document.createElement('strong');number.textContent=String(original+1);
     const clock=document.createElement('small');clock.textContent=fmt(t.groupBaseStarts[original]);playPart.append(number,clock);
     playPart.title=`チャプター ${original+1}（${g.first+1}〜${g.last+1}の結合単位）`;
+    // In normal mode, hold the number/time for ~550 ms to toggle its own star.
+    // A short tap keeps the established seek-and-play behavior.
+    let pressTimer=null,pressStartX=0,pressStartY=0,suppressNextClick=false;
+    const cancelPress=()=>{if(pressTimer!==null){clearTimeout(pressTimer);pressTimer=null}};
+    playPart.addEventListener('pointerdown',event=>{
+     if(focusPlayMode||starOnly||!ready||event.pointerType==='mouse'&&event.button!==0)return;
+     cancelPress();pressStartX=event.clientX;pressStartY=event.clientY;
+     pressTimer=setTimeout(()=>{
+      pressTimer=null;suppressNextClick=true;
+      toggleChapterStar(t,original);
+      if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+     },550);
+    });
+    playPart.addEventListener('pointermove',event=>{
+     if(Math.abs(event.clientX-pressStartX)>10||Math.abs(event.clientY-pressStartY)>10)cancelPress();
+    });
+    playPart.addEventListener('pointerup',cancelPress);
+    playPart.addEventListener('pointercancel',cancelPress);
+    playPart.addEventListener('pointerleave',cancelPress);
+    playPart.addEventListener('contextmenu',event=>{if(!focusPlayMode){event.preventDefault();cancelPress()}});
     playPart.onclick=()=>{
+     if(suppressNextClick){suppressNextClick=false;return}
      if(!ready)return;chapterFollow=false;chapterEditTrack=t;chapterEditSelection=gi;updateMergeControls();t.selectedChapter=gi;studyReset();
      if(starOnly){starCurrentIndex=gi;starFinished=false;}
      audio.currentTime=g.start;draw();const promise=audio.play();if(promise?.catch)promise.catch(e=>msg('再生できません: '+e.message,true));
@@ -1522,7 +1578,7 @@ function drawChapters(){
     const isSaved=t.groupOriginalStars.has(original+1);
     star.classList.toggle('is-saved',isSaved);star.textContent=isSaved?'★':'☆';
     star.setAttribute('aria-label',`チャプター${original+1}の${isSaved?'登録を解除':'☆登録'}`);
-    star.onclick=()=>toggleChapterStar(t,original);
+    star.onclick=event=>{event.preventDefault();event.stopPropagation();if(!focusPlayMode)toggleChapterStar(t,original)};
     b.append(playPart,star);outer.append(b);
    }
    if(focusPlayMode)focusNodes.push(outer);else bar.append(outer);
