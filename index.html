@@ -621,6 +621,49 @@ body.dark-mode .chapter .chapter-star.is-saved .star-visible{background:#403b30}
 body.dark-mode .chapter-star-editor{border-color:#4b627f;background:#20334d}
 body.dark-mode .chapter-star-editor #detailChapterStar{background:#2b405c;color:#e2eaf5;border-color:#546e8d}
 body.dark-mode .chapter-star-editor #detailChapterStar.is-saved{color:#c9aa73;background:#403b30}
+
+/* Split each existing chapter tile into independent tap zones.
+   Upper part: chapter seek/play. Lower part: centered star toggle.
+   Keep the original tile dimensions and number/time font sizes. */
+body:not(.focus-play-mode) .chapter{padding-bottom:0;overflow:hidden}
+body:not(.focus-play-mode) .chapter .chapter-play{
+ position:absolute;top:0;left:0;right:0;bottom:auto;
+ width:100%;height:54%;min-height:0;flex:none;z-index:2;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:1px 0 0;gap:0;touch-action:manipulation;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+body:not(.focus-play-mode) .chapter .chapter-star{
+ position:absolute;left:0;right:0;bottom:0;top:auto;
+ width:100%;height:46%;min-width:0;min-height:0;z-index:4;
+ display:flex;align-items:center;justify-content:center;
+ padding:0;border:0;border-radius:0;
+ background:rgba(255,255,255,.09)!important;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ -webkit-user-select:none;user-select:none;
+}
+body:not(.focus-play-mode) .chapter .chapter-star.is-saved{
+ background:rgba(225,184,101,.33)!important;
+}
+body:not(.focus-play-mode) .chapter .chapter-star .star-visible,
+body:not(.focus-play-mode) .chapter .chapter-star.is-saved .star-visible{
+ display:flex;align-items:center;justify-content:center;
+ background:transparent!important;min-width:18px;height:17px;
+ font-size:13px;line-height:16px;
+}
+body.dark-mode:not(.focus-play-mode) .chapter button.chapter-star{
+ background:rgba(22,35,54,.14)!important;
+}
+body.dark-mode:not(.focus-play-mode) .chapter button.chapter-star.is-saved,
+body.dark-mode:not(.focus-play-mode) .chapter button.chapter-star.is-saved:active,
+body.dark-mode:not(.focus-play-mode) .chapter button.chapter-star.is-saved:focus{
+ background:rgba(174,140,85,.30)!important;
+ color:#c9aa73!important;-webkit-text-fill-color:#c9aa73;
+}
+/* In playback mode the full tile remains one seek/play target and stars remain read-only. */
+body.focus-play-mode .chapter .chapter-star{left:0;right:0;width:100%;height:46%;bottom:0;top:auto;display:flex;align-items:center;justify-content:center;pointer-events:none!important;padding:0;background:transparent!important}
+body.focus-play-mode .chapter .chapter-star .star-visible{background:transparent!important}
+body.focus-play-mode .chapter .chapter-play{z-index:1}
 </style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -1553,28 +1596,9 @@ function drawChapters(){
     const number=document.createElement('strong');number.textContent=String(original+1);
     const clock=document.createElement('small');clock.textContent=fmt(t.groupBaseStarts[original]);playPart.append(number,clock);
     playPart.title=`チャプター ${original+1}（${g.first+1}〜${g.last+1}の結合単位）`;
-    // In normal mode, hold the number/time for ~550 ms to toggle its own star.
-    // A short tap keeps the established seek-and-play behavior.
-    let pressTimer=null,pressStartX=0,pressStartY=0,suppressNextClick=false;
-    const cancelPress=()=>{if(pressTimer!==null){clearTimeout(pressTimer);pressTimer=null}};
-    playPart.addEventListener('pointerdown',event=>{
-     if(focusPlayMode||starOnly||!ready||event.pointerType==='mouse'&&event.button!==0)return;
-     cancelPress();pressStartX=event.clientX;pressStartY=event.clientY;
-     pressTimer=setTimeout(()=>{
-      pressTimer=null;suppressNextClick=true;
-      toggleChapterStar(t,original);
-      if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
-     },550);
-    });
-    playPart.addEventListener('pointermove',event=>{
-     if(Math.abs(event.clientX-pressStartX)>10||Math.abs(event.clientY-pressStartY)>10)cancelPress();
-    });
-    playPart.addEventListener('pointerup',cancelPress);
-    playPart.addEventListener('pointercancel',cancelPress);
-    playPart.addEventListener('pointerleave',cancelPress);
-    playPart.addEventListener('contextmenu',event=>{if(!focusPlayMode){event.preventDefault();cancelPress()}});
+    // Tap the upper half to play; the lower star zone toggles registration.
+    // No long-press handler: iOS text selection/context menu stays out of the way.
     playPart.onclick=()=>{
-     if(suppressNextClick){suppressNextClick=false;return}
      if(!ready)return;chapterFollow=false;chapterEditTrack=t;chapterEditSelection=gi;updateMergeControls();t.selectedChapter=gi;studyReset();
      if(starOnly){starCurrentIndex=gi;starFinished=false;}
      audio.currentTime=g.start;draw();const promise=audio.play();if(promise?.catch)promise.catch(e=>msg('再生できません: '+e.message,true));
