@@ -721,6 +721,13 @@ body.focus-play-mode .focus-chapter-row>.chapter{height:80px;min-height:80px;max
 body.focus-play-mode .chapter-group,
 body.focus-play-mode .chapter-group .chapter{height:80px;min-height:80px;max-height:80px}
 
+
+/* Per-section visibility controls; retain each section in the DOM and its state. */
+.reorderable-controls .control-config-item.control-is-hidden{display:none!important}
+.control-order-visibility{display:flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap;font-size:12px;cursor:pointer}
+.control-order-visibility input{width:17px;height:17px;margin:0;accent-color:#3468c2}
+.control-order-row:has(.control-order-visibility input:not(:checked)) .control-order-label{opacity:.55}
+.control-order-row .control-order-visibility{padding:4px 2px}
 </style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -816,7 +823,7 @@ body.focus-play-mode .chapter-group .chapter{height:80px;min-height:80px;max-hei
 <label class="saver-time">切り替えまで <select aria-label="スクリーンセーバーまでの時間" id="saverDelay"><option value="30">30秒</option><option selected="" value="60">1分</option><option value="120">2分</option><option value="300">5分</option></select></label>
 <div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
-</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の並び順</h2><p class="control-order-help">上の5項目を並び替えます。変更は自動保存され、次回も同じ順番で表示します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
+</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
 // Keep only the small theme preference; never store MP3 audio.
 const darkModeToggle=document.getElementById('darkMode');
@@ -2511,25 +2518,42 @@ window.addEventListener('pagehide',e=>{if(!e.persisted){audio.pause();tracks.for
 </script><script>(()=>{
 'use strict';
 const key='elp-control-display-order-v1';
+const visibilityKey='elp-control-display-visibility-v1';
 const names={study:'ポーズ付きリピート学習',ab:'A–B区間リピート',chapter:'チャプターを移動',track:'音源を切り替え',jump:'細かい巻き戻し・早送り'};
 const defaults=Object.keys(names);
 const holder=document.getElementById('customizablePlayerControls');
 const editor=document.getElementById('controlOrderList');
 const reset=document.getElementById('resetControlOrder');
+const showAll=document.getElementById('showAllControls');
 if(!holder||!editor||!reset)return;
 function getSaved(){
  try{const arr=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(arr))return [...new Set(arr.filter(id=>defaults.includes(id)))].concat(defaults.filter(id=>!arr.includes(id)))}catch(e){}
  return defaults.slice();
 }
 let order=getSaved();
+function readVisibility(){
+ try{
+  const data=JSON.parse(localStorage.getItem(visibilityKey)||'null');
+  if(data&&typeof data==='object'&&!Array.isArray(data))return Object.fromEntries(defaults.map(id=>[id,data[id]!==false]));
+ }catch(e){}
+ return Object.fromEntries(defaults.map(id=>[id,true]));
+}
+let visibility=readVisibility();
+function saveVisibility(){try{localStorage.setItem(visibilityKey,JSON.stringify(visibility))}catch(e){}}
 function save(){try{localStorage.setItem(key,JSON.stringify(order))}catch(e){}}
 function paint(){
  const elements=new Map([...holder.children].map(el=>[el.dataset.controlId,el]));
- order.forEach(id=>{const el=elements.get(id);if(el)holder.appendChild(el)});
+ order.forEach(id=>{const el=elements.get(id);if(el){holder.appendChild(el);el.classList.toggle('control-is-hidden',visibility[id]===false)}});
  editor.replaceChildren();
  order.forEach((id,i)=>{
   const row=document.createElement('div');row.className='control-order-row';
-  const label=document.createElement('span');label.className='control-order-label';label.textContent=`${i+1}. ${names[id]}`;row.append(label);
+  const label=document.createElement('span');label.className='control-order-label';label.textContent=`${i+1}. ${names[id]}`;
+  const showLabel=document.createElement('label');showLabel.className='control-order-visibility';
+  const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=visibility[id]!==false;
+  checkbox.setAttribute('aria-label',`${names[id]}を表示する`);
+  checkbox.addEventListener('change',()=>{visibility[id]=checkbox.checked;saveVisibility();paint()});
+  showLabel.append(checkbox,document.createTextNode('表示'));
+  row.append(label,showLabel);
   for(const [delta,name] of [[-1,'↑ 上へ'],[1,'↓ 下へ']]){
    const btn=document.createElement('button');btn.type='button';btn.textContent=name;btn.disabled=i+delta<0||i+delta>=order.length;
    btn.setAttribute('aria-label',`${names[id]}を${delta<0?'上':'下'}へ移動`);
@@ -2540,6 +2564,7 @@ function paint(){
  });
 }
 reset.addEventListener('click',()=>{order=defaults.slice();save();paint()});
+if(showAll)showAll.addEventListener('click',()=>{visibility=Object.fromEntries(defaults.map(id=>[id,true]));saveVisibility();paint()});
 paint();
 })();
 </script></body></html>
