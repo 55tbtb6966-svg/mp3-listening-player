@@ -728,6 +728,15 @@ body.focus-play-mode .chapter-group .chapter{height:80px;min-height:80px;max-hei
 .control-order-visibility input{width:17px;height:17px;margin:0;accent-color:#3468c2}
 .control-order-row:has(.control-order-visibility input:not(:checked)) .control-order-label{opacity:.55}
 .control-order-row .control-order-visibility{padding:4px 2px}
+
+/* Safari PiP experimental panel: separate from the production playback UI. */
+.pip-trial{margin:14px 0;padding:13px;border:1px solid #8795ad;border-radius:12px;background:#edf3fa;color:#23364b;font-size:13px}
+.pip-trial h2{font-size:16px;margin:0 0 8px}.pip-trial p{line-height:1.5;margin:6px 0}
+.pip-trial button{font-size:14px;padding:9px 12px;margin:4px;border-radius:8px;border:1px solid #7892b6;background:#dbe9ff;color:#183c71}
+.pip-trial .pip-experiment-preview{display:block;width:180px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#24364c;margin:8px 0}
+.pip-trial #pipTrialStatus{font-weight:600;white-space:pre-wrap}
+body.dark-mode .pip-trial{background:#1d3048;color:#e1ecff;border-color:#506583}
+body.dark-mode .pip-trial button{background:#304e73;color:#f0f4fc;border-color:#6587ae}
 </style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
@@ -823,7 +832,15 @@ body.focus-play-mode .chapter-group .chapter{height:80px;min-height:80px;max-hei
 <label class="saver-time">切り替えまで <select aria-label="スクリーンセーバーまでの時間" id="saverDelay"><option value="30">30秒</option><option selected="" value="60">1分</option><option value="120">2分</option><option value="300">5分</option></select></label>
 <div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
-</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
+</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p><section class="pip-trial" id="pipTrialPanel" aria-label="PiP試験機能">
+  <h2>🪟 PiP小窓再生（試験版）</h2>
+  <p>Safariで開いて試してください。ホーム画面から起動したアプリではPiPが利用できない場合があります。小窓のボタンはiOSの標準表示で、3ボタン表示やチャプター移動は保証できません。</p>
+  <video class="pip-experiment-preview" id="pipTrialVideo" playsinline webkit-playsinline preload="metadata" src="pip-preview.mp4" controls loop aria-label="PiPテスト動画"></video>
+  <div><button type="button" id="pipStart">小窓表示を試す</button><button type="button" id="pipStop">小窓を終了</button></div>
+  <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariで小窓表示を試してください。</p>
+  <p>小窓が前後10秒ボタンを表示した場合、試験的にチャプター移動へ変換します。小窓の「戻る／進む」が表示されない場合や音声が止まる場合は、従来のプレーヤーを使用してください。MP3本体や保存済みの☆記録は変更しません。</p>
+</section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
 // Keep only the small theme preference; never store MP3 audio.
 const darkModeToggle=document.getElementById('darkMode');
@@ -2543,7 +2560,7 @@ if('mediaSession' in navigator){
  fileInput.addEventListener('change',()=>queueMicrotask(updateMediaSession));
  updateMediaSession();
 }
-window.addEventListener('pagehide',e=>{if(!e.persisted){audio.pause();tracks.forEach(t=>{if(t)URL.revokeObjectURL(t.url)})}});draw()})();
+window.__elpPipBridge={audio, chapter:(d)=>mediaChapterOrTrack(d), play:()=>mediaPlay(), pause:()=>audio.pause(), ready:()=>ready, track:()=>currentTrack()?.name||'未選択'};window.addEventListener('pagehide',e=>{if(!e.persisted){audio.pause();tracks.forEach(t=>{if(t)URL.revokeObjectURL(t.url)})}});draw()})();
 </script><script>(()=>{
 'use strict';
 const key='elp-control-display-order-v1';
@@ -2595,5 +2612,63 @@ function paint(){
 reset.addEventListener('click',()=>{order=defaults.slice();save();paint()});
 if(showAll)showAll.addEventListener('click',()=>{visibility=Object.fromEntries(defaults.map(id=>[id,true]));saveVisibility();paint()});
 paint();
+})();
+</script>
+<script>
+(()=>{'use strict';
+const video=document.getElementById('pipTrialVideo');
+const status=document.getElementById('pipTrialStatus');
+const bridge=window.__elpPipBridge;
+const say=s=>{status.textContent=s};
+let pipActive=false, pendingStart=false, internalSeek=false, baseline=0, guardAudio=false;
+function isPip(){return document.pictureInPictureElement===video || video.webkitPresentationMode==='picture-in-picture'}
+function syncAudioFromVideo(shouldPlay){
+ if(!pipActive||guardAudio||!bridge?.ready())return;
+ guardAudio=true;
+ try{if(shouldPlay){if(bridge.audio.paused)bridge.play()}else if(!bridge.audio.paused)bridge.pause()}finally{setTimeout(()=>guardAudio=false,150)}
+}
+video.addEventListener('webkitpresentationmodechanged',()=>{pipActive=isPip();say(pipActive?'PiP表示中：小窓の標準操作を試してください。':'PiP終了。MP3再生は通常の操作へ戻ります。')});
+video.addEventListener('enterpictureinpicture',()=>{pipActive=true;say('PiP表示中：小窓の標準操作を試してください。')});
+video.addEventListener('leavepictureinpicture',()=>{pipActive=false;say('PiP終了。')});
+video.addEventListener('play',()=>{if(pipActive)syncAudioFromVideo(true)});
+video.addEventListener('pause',()=>{if(pipActive)syncAudioFromVideo(false)});
+video.addEventListener('timeupdate',()=>{if(!video.seeking)baseline=video.currentTime});
+video.addEventListener('seeked',()=>{
+ if(!pipActive||internalSeek||!bridge?.ready())return;
+ const delta=video.currentTime-baseline;
+ if(Math.abs(delta)<2 || Math.abs(delta)>45)return;
+ bridge.chapter(delta>0?1:-1);
+ say('PiPの'+(delta>0?'進む':'戻る')+'操作を検知 → チャプター移動を指示しました。');
+ baseline=video.currentTime;
+});
+document.getElementById('pipStart').addEventListener('click',()=>{
+ if(!bridge?.ready()){say('先にMP3を読み込んでください。');return}
+ if(isPip()){say('すでにPiP表示中です。');return}
+ if(typeof video.webkitSupportsPresentationMode==='function' && !video.webkitSupportsPresentationMode('picture-in-picture')){
+  say('この環境ではPiPに対応していません。iPhoneならSafari通常タブで試してください。');return;
+ }
+ // Keep all media actions originating in this direct user gesture (iOS requirement).
+ pendingStart=true;
+ try{
+  const attempt=video.play();
+  if(attempt?.catch)attempt.catch(e=>say('動画再生に失敗: '+e.message));
+  if(typeof video.webkitSetPresentationMode==='function'){
+   video.webkitSetPresentationMode('picture-in-picture');
+  }else if(typeof video.requestPictureInPicture==='function'){
+   const attempt2=video.requestPictureInPicture();if(attempt2?.catch)attempt2.catch(e=>say('PiPに入れません: '+e.message));
+  }else say('このブラウザは動画PiP操作に対応していません。');
+ }catch(e){say('PiP起動に失敗: '+e.message)}
+ pendingStart=false;
+});
+document.getElementById('pipStop').addEventListener('click',()=>{
+ try{
+  if(video.webkitPresentationMode==='picture-in-picture'&&video.webkitSetPresentationMode)video.webkitSetPresentationMode('inline');
+  else if(document.pictureInPictureElement===video&&document.exitPictureInPicture)document.exitPictureInPicture().catch(()=>{});
+  video.pause();pipActive=false;say('PiPを終了しました。');
+ }catch(e){say('終了に失敗: '+e.message)}
+});
+document.getElementById('pipTrialPrev').addEventListener('click',()=>{if(bridge?.ready())bridge.chapter(-1);else say('先にMP3を読み込んでください。')});
+document.getElementById('pipTrialNext').addEventListener('click',()=>{if(bridge?.ready())bridge.chapter(1);else say('先にMP3を読み込んでください。')});
+document.getElementById('pipTrialPlay').addEventListener('click',()=>{if(!bridge?.ready()){say('先にMP3を読み込んでください。');return}if(bridge.audio.paused)bridge.play();else bridge.pause()});
 })();
 </script></body></html>
