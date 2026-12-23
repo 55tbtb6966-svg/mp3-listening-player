@@ -745,7 +745,8 @@ body.dark-mode .pip-trial button{background:#304e73;color:#f0f4fc;border-color:#
 body.dark-mode .pip-pdf-guide{background:#263c58;border-color:#597594}
 body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;color:#e9f1fc}
 .pip-trial .pip-experiment-preview{max-height:250px;object-fit:contain}
-</style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
+.pip-safari-entry{padding:10px;margin:10px 0 14px;border-radius:12px;background:#e4edfc;display:flex;flex-direction:column;gap:5px}.pip-safari-entry a{display:block;text-decoration:none;color:#194b98;font-weight:750}.pip-safari-entry small{color:#48617d;font-size:11px}body.dark-mode .pip-safari-entry{background:#233d62}body.dark-mode .pip-safari-entry a{color:#d2e6ff}body.dark-mode .pip-safari-entry small{color:#b3cbed}#pipSafariNotice{font-weight:700;padding:8px;border-radius:8px;background:#dceaf8}.dark-mode #pipSafariNotice{background:#263c58}
+</style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><div class="pip-safari-entry"><a href="#pipTrialPanel">🪟 Safari PiP小窓（16:9）を設定・開始</a><small>PDFを別アプリで読むときはこちら。まずMP3を読み込んでください。</small></div><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
 <input aria-label="前回の教材フォルダを再選択" directory="" id="quickLessonFolder" multiple="" type="file" webkitdirectory=""/>
@@ -843,12 +844,13 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
 </section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p><section class="pip-trial" id="pipTrialPanel" aria-label="PiP試験機能">
   <h2>🪟 PiP小窓再生（試験版）</h2>
   <p><strong>PDFを全画面で読み、音声だけを小窓で操作する試験版です。</strong> まずSafariの通常タブでMP3を読み込み、PiPを起動してから「ファイル」アプリなどでPDFを開きます。ホーム画面版ではPiPが動作しない場合があります。</p>
-  <div class="pip-pdf-guide"><strong>小窓サイズ・形状のテスト</strong><label for="pipAspectSelect">小窓の形を選択（開始前）</label>
-   <select id="pipAspectSelect"><option value="wide">横長 16:9（まずはこちら）</option><option value="square">正方形 1:1（実験用）</option></select>
-   <p>小窓を2本指でつまむ／広げると、iPhone側で拡大・縮小できます。ドラッグで四隅へ移動、左右端へスワイプして一時的に隠せます。<strong>サイズをアプリから数値指定することはできません。</strong></p>
+  <div class="pip-pdf-guide"><strong>Safari用・16:9横長PiP</strong>
+    <p>小窓はiPhone上で2本指でつまむ／広げる操作で縮小・拡大できます。位置はドラッグ、左右端へのスワイプで一時的に隠せます。</p>
+    <p><strong>ホーム画面アプリではなく、Safariのアドレスバーがある通常タブ</strong>で開いてください。</p>
   </div>
-  <video class="pip-experiment-preview" id="pipTrialVideo" playsinline webkit-playsinline preload="metadata" src="pip-wide.mp4" controls loop aria-label="PiPテスト動画"></video>
-  <div><button type="button" id="pipStart">PiP小窓を開始</button><button type="button" id="pipStop">小窓を終了</button></div>
+  <p id="pipSafariNotice" role="status" aria-live="polite">起動環境を確認しています。</p>
+  <video class="pip-experiment-preview" id="pipTrialVideo" playsinline webkit-playsinline preload="auto" src="pip-wide.mp4" controls loop aria-label="PiPテスト動画"></video>
+  <div><button type="button" id="pipStart">SafariでPiP小窓を開始（16:9）</button><button type="button" id="pipStop">小窓を終了</button></div>
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。小窓の前後ボタンがチャプター移動になるかはiOSによって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
@@ -2632,61 +2634,72 @@ paint();
 (()=>{'use strict';
 const video=document.getElementById('pipTrialVideo');
 const status=document.getElementById('pipTrialStatus');
+const safariNotice=document.getElementById('pipSafariNotice');
 const bridge=window.__elpPipBridge;
-const aspect=document.getElementById('pipAspectSelect');
-aspect.addEventListener('change',()=>{
- if(isPip()){say('小窓を終了してから形を変更してください。');return}
- video.pause();video.src=aspect.value==='square'?'pip-square.mp4':'pip-wide.mp4';
- video.load();say('動画の形を切り替えました。PiP小窓を開始してiPhone上で大きさを調整してください。');
-});
-
+const startButton=document.getElementById('pipStart');
+const stopButton=document.getElementById('pipStop');
 const say=s=>{status.textContent=s};
-let pipActive=false, pendingStart=false, internalSeek=false, baseline=0, guardAudio=false;
+const standalone=window.navigator.standalone===true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+const safariIOS=/iPad|iPhone|iPod/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+const supportsWebKit=typeof video.webkitSetPresentationMode==='function';
+let pipActive=false,guardAudio=false,baseline=0,internalSeek=false;
 function isPip(){return document.pictureInPictureElement===video || video.webkitPresentationMode==='picture-in-picture'}
-function syncAudioFromVideo(shouldPlay){
+function showEnvironment(){
+ if(standalone){safariNotice.textContent='⚠ ホーム画面アプリとして起動しています。Safariの通常タブでこのページのURLを直接開いてください。';return}
+ if(safariIOS){safariNotice.textContent='✓ Safari通常タブで起動中です。MP3を選んでから下のPiP開始を押してください。';return}
+ safariNotice.textContent='Safari（iPhone）での操作を推奨します。PCではブラウザによってPiP操作が異なります。';
+}
+showEnvironment();
+function syncAudio(shouldPlay){
  if(!pipActive||guardAudio||!bridge?.ready())return;
  guardAudio=true;
- try{if(shouldPlay){if(bridge.audio.paused)bridge.play()}else if(!bridge.audio.paused)bridge.pause()}finally{setTimeout(()=>guardAudio=false,150)}
+ try{if(shouldPlay){if(bridge.audio.paused)bridge.play()}else if(!bridge.audio.paused)bridge.pause()}
+ finally{setTimeout(()=>{guardAudio=false},180)}
 }
-video.addEventListener('webkitpresentationmodechanged',()=>{pipActive=isPip();aspect.disabled=pipActive;say(pipActive?'PiP表示中：2本指ピンチで拡大・縮小し、PDFアプリを開いてください。':'PiP終了。MP3再生は通常の操作へ戻ります。')});
-video.addEventListener('enterpictureinpicture',()=>{pipActive=true;aspect.disabled=true;say('PiP表示中：2本指ピンチで大きさを変更し、PDFアプリを開いてください。')});
-video.addEventListener('leavepictureinpicture',()=>{pipActive=false;aspect.disabled=false;say('PiP終了。')});
-video.addEventListener('play',()=>{if(pipActive)syncAudioFromVideo(true)});
-video.addEventListener('pause',()=>{if(pipActive)syncAudioFromVideo(false)});
+function pipChanged(){
+ pipActive=isPip();
+ startButton.textContent=pipActive?'PiP表示中（16:9）':'SafariでPiP小窓を開始（16:9）';
+ say(pipActive?'PiP表示中です。PDF教科書をファイルアプリなどで開いてください。2本指で小窓の大きさを調整できます。':'PiPを終了しました。');
+}
+video.addEventListener('webkitpresentationmodechanged',pipChanged);
+video.addEventListener('enterpictureinpicture',pipChanged);
+video.addEventListener('leavepictureinpicture',pipChanged);
+video.addEventListener('play',()=>syncAudio(true));
+video.addEventListener('pause',()=>syncAudio(false));
 video.addEventListener('timeupdate',()=>{if(!video.seeking)baseline=video.currentTime});
 video.addEventListener('seeked',()=>{
  if(!pipActive||internalSeek||!bridge?.ready())return;
  const delta=video.currentTime-baseline;
- if(Math.abs(delta)<2 || Math.abs(delta)>45)return;
+ if(Math.abs(delta)<2||Math.abs(delta)>45)return;
  bridge.chapter(delta>0?1:-1);
- say('PiPの'+(delta>0?'進む':'戻る')+'操作を検知 → チャプター移動を指示しました。');
+ say('PiPの'+(delta>0?'進む':'戻る')+'操作を検知し、チャプター移動を試みました。');
  baseline=video.currentTime;
 });
-document.getElementById('pipStart').addEventListener('click',()=>{
- if(!bridge?.ready()){say('先にMP3を読み込んでください。');return}
+video.addEventListener('error',()=>say('PiP用動画を読み込めません。ZIP内の pip-wide.mp4 をHTMLと同じ場所へ配置してください。'));
+video.addEventListener('loadedmetadata',()=>{if(!pipActive&&bridge?.ready())say('動画読み込み完了。PiP開始を押してください。')});
+startButton.addEventListener('click',()=>{
+ if(standalone){say('ホーム画面アプリではなくSafariの通常タブで開いてください。URLをSafariに貼り付ければ利用できます。');return}
+ if(!bridge?.ready()){say('先に音源フォルダからMP3を読み込んでください。');return}
  if(isPip()){say('すでにPiP表示中です。');return}
- if(typeof video.webkitSupportsPresentationMode==='function' && !video.webkitSupportsPresentationMode('picture-in-picture')){
-  say('この環境ではPiPに対応していません。iPhoneならSafari通常タブで試してください。');return;
+ if(supportsWebKit&&typeof video.webkitSupportsPresentationMode==='function'&&!video.webkitSupportsPresentationMode('picture-in-picture')){
+  say('このSafari環境では動画PiPを開始できません。動画の再生を試し、標準のPiPボタンも確認してください。');return;
  }
- // Keep all media actions originating in this direct user gesture (iOS requirement).
- pendingStart=true;
  try{
-  const attempt=video.play();
-  if(attempt?.catch)attempt.catch(e=>say('動画再生に失敗: '+e.message));
-  if(typeof video.webkitSetPresentationMode==='function'){
-   video.webkitSetPresentationMode('picture-in-picture');
-  }else if(typeof video.requestPictureInPicture==='function'){
-   const attempt2=video.requestPictureInPicture();if(attempt2?.catch)attempt2.catch(e=>say('PiPに入れません: '+e.message));
-  }else say('このブラウザは動画PiP操作に対応していません。');
- }catch(e){say('PiP起動に失敗: '+e.message)}
- pendingStart=false;
+  // On iPhone, invoke both directly inside the tap gesture; do not await video.play().
+  const p=video.play();
+  if(p&&typeof p.catch==='function')p.catch(e=>say('PiP用動画を再生できません: '+e.message));
+  if(supportsWebKit){video.webkitSetPresentationMode('picture-in-picture')}
+  else if(typeof video.requestPictureInPicture==='function'){
+   const q=video.requestPictureInPicture();if(q&&typeof q.catch==='function')q.catch(e=>say('PiPを開始できません: '+e.message));
+  }else say('PiPを使えません。iPhoneのSafari通常タブで開き直してください。');
+ }catch(e){say('PiPを開始できません: '+e.message+'。下の動画コントロールからPiPアイコンを試してください。')}
 });
-document.getElementById('pipStop').addEventListener('click',()=>{
+stopButton.addEventListener('click',()=>{
  try{
-  if(video.webkitPresentationMode==='picture-in-picture'&&video.webkitSetPresentationMode)video.webkitSetPresentationMode('inline');
+  if(video.webkitPresentationMode==='picture-in-picture'&&supportsWebKit)video.webkitSetPresentationMode('inline');
   else if(document.pictureInPictureElement===video&&document.exitPictureInPicture)document.exitPictureInPicture().catch(()=>{});
-  video.pause();pipActive=false;aspect.disabled=false;say('PiPを終了しました。');
- }catch(e){say('終了に失敗: '+e.message)}
+  video.pause();pipChanged();
+ }catch(e){say('PiPを終了できません: '+e.message)}
 });
 document.getElementById('pipTrialPrev').addEventListener('click',()=>{if(bridge?.ready())bridge.chapter(-1);else say('先にMP3を読み込んでください。')});
 document.getElementById('pipTrialNext').addEventListener('click',()=>{if(bridge?.ready())bridge.chapter(1);else say('先にMP3を読み込んでください。')});

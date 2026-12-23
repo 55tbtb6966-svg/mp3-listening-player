@@ -1,9 +1,9 @@
 {
-  "name": "English MP3 PiP Test",
-  "short_name": "MP3 PiP Test",
+  "name": "English MP3 Safari PiP 16:9",
+  "short_name": "MP3 Safari PiP",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#ffffff",
   "theme_color": "#26364b",
   "icons": [
