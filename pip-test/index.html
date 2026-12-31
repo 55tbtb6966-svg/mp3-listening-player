@@ -854,7 +854,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v8では「戻る」が通常の10秒移動になる場合にMediaSessionのseektoを優先して確認します。音源読込中の操作は1件だけ予約します。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticClear" type="button">ログを消去</button></details>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v9では一時停止中にPiP用動画を自動再生しません。再同期と戻る操作の判定を調整しました。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticClear" type="button">ログを消去</button></details>
   <p>PiPの±10秒ボタンは外部リモコンと同じ操作（再生中は前後チャプター、停止中は前後音源）への変換を試みます。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
 </section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
@@ -2656,13 +2656,15 @@ let pendingTrackTimer=0, lastRewindAt=0, lastSeekStart=NaN;
 let seekFromTimeline=NaN;
 let rearmTimer=0,rearming=false;
 let queuedTrackDirection=0, queuedUntil=0, lastNativeHandled=0;
+let videoSyncAnchor=NaN, videoSyncAt=0, alignAfterLoadTimer=0, trackSwitchSerial=0;
+let lastUserSeekAt=0, lastUserSeekDirection=0;
 // Several iOS paths send seekto for ±10s buttons instead of a video seeking event.
 // Avoid converting long slider seeks, and never let identical callbacks double-navigate.
 function nativeTenSecond(delta){return Number.isFinite(delta) && Math.abs(Math.abs(delta)-10)<2.25 ? Math.sign(delta):0}
 function queueOrMove(direction,origin){
  const now=performance.now();
- if(now-lastNativeHandled<570 && direction===lastPipTransportDirection){trace('操作重複防止',origin);return}
- lastNativeHandled=now;
+ if(now-lastNativeHandled<570 && direction===lastUserSeekDirection){trace('操作重複防止',origin);return}
+ lastNativeHandled=now;lastUserSeekDirection=direction;
  if(!bridge?.ready()){
   // Preserve one native command while a selected MP3 is being loaded.
   if(pendingTrackChange){queuedTrackDirection=direction;queuedUntil=now+5500;trace('音源読込中の操作を予約',origin+' '+direction)}
@@ -2678,31 +2680,36 @@ function drainQueue(){
  if(performance.now()<until && bridge?.ready()){
   trace('予約操作を実行',String(d));
   // Let the newly loaded source finish updating its own media state.
-  setTimeout(()=>{if(pipActive && bridge?.ready())moveExternal(d)},320);
+  setTimeout(()=>{if(pipActive && bridge?.ready() && !pendingTrackChange)moveExternal(d)},400);
  }
 }
 // iOS may stop reporting ±10s seeks after a paused source switch. Try a silent
 // play/pause pulse of the PiP-only video, without touching the real audio.
+// Do not pulse the video with play()/pause() while the real MP3 is paused.
+// This previously risked leaving the iOS PiP transport in an inconsistent state.
 function rearmPausedPip(){
- clearTimeout(rearmTimer);
- if(!pipActive||closing||!bridge?.audio?.paused||!ready())return;
- rearmTimer=setTimeout(async()=>{
-  if(!pipActive||closing||!bridge?.audio?.paused||!ready())return;
-  rearming=true;syncingPlayback=true;
-  try{
-   trace('PiP再待機','動画のみ一瞬再生');
-   await video.play();
-   await new Promise(r=>setTimeout(r,210));
-   if(pipActive && bridge.audio.paused) video.pause();
-  }catch(e){trace('PiP再待機失敗',String(e?.message||e))}
-  finally{setTimeout(()=>{rearming=false;syncingPlayback=false},80)}
- },380);
+ if(!pipActive||closing||!ready())return;
+ // Alignment only. Never play a video solely to re-arm the remote controls.
+ setTimeout(()=>{if(pipActive&&!closing&&ready())pushAudioPosition(true)},520);
+}
+function syncToCurrentAudio(reason){
+ clearTimeout(alignAfterLoadTimer);
+ const seq=trackSwitchSerial;
+ alignAfterLoadTimer=setTimeout(()=>{
+  if(!pipActive||closing||!ready()||pendingTrackChange||seq!==trackSwitchSerial)return;
+  if(video.seeking||internalSeek){syncToCurrentAudio(reason);return}
+  trace('PiP位置再同期',reason);
+  pushAudioPosition(true);
+ },680);
 }
 function finishTrackTransition(){
  clearTimeout(pendingTrackTimer);
  pendingTrackTimer=setTimeout(()=>{
   pendingTrackChange=false;
-  if(pipActive&&ready()){pushAudioPosition(true);rearmPausedPip()}
+  if(pipActive&&ready()){
+   // Re-sync after the main audio metadata and the internal seeking guard settle.
+   syncToCurrentAudio('切替後の再同期');
+  }
 },1500);
 }
 const diagnostic=document.getElementById('pipDiagnosticLog');
@@ -2742,11 +2749,12 @@ function pushAudioPosition(force=false){
  if(!force && (now-lastAudioPush<900 || Math.abs(video.currentTime-desired)<1.7))return;
  if(Math.abs(video.currentTime-desired)>0.75){
   internalSeek=true;
-  try{video.currentTime=desired;lastVideoPosition=desired}catch(e){}
+  try{video.currentTime=desired;lastVideoPosition=desired;videoSyncAnchor=desired;videoSyncAt=now}catch(e){}
   clearTimeout(internalSeekTimer);
   internalSeekTimer=setTimeout(()=>{internalSeek=false},450);
  }
  lastAudioPush=now;
+ if(!internalSeek&&!video.seeking){videoSyncAnchor=desired;videoSyncAt=now}
  positionState();
 }
 function updatePlaybackFromAudio(){
@@ -2770,7 +2778,7 @@ function moveExternal(direction){
  const paused=bridge.audio.paused;
  trace('リモコン指示',(direction>0?'進む':'戻る')+' / '+(paused?'停止中：音源':'再生中：チャプター'));
  if(paused){
-  pendingTrackChange=true;
+  pendingTrackChange=true;trackSwitchSerial++;clearTimeout(alignAfterLoadTimer);
   trace('音源切替開始',bridge.track?.()||'');
  }
  bridge.external(direction);
@@ -2812,10 +2820,10 @@ function pipChanged(){
  if(active){
   closing=false;generation++;
   trace('PiP','表示開始');registerPiPActions();pushAudioPosition(true);updatePlaybackFromAudio();
-  say('PiP v8試験中。再生中は前後チャプター、停止中は前後音源を試してください。再生位置にはPiP側の18秒の余白があります。');
+  say('PiP v9安定性試験中。再生中は前後チャプター、停止中は前後音源を試してください。再生位置にはPiP側の18秒の余白があります。');
  }else{
   closing=true;generation++;
-  trace('PiP','表示終了');clearTimeout(rearmTimer);bridge?.restoreMediaActions?.();
+  trace('PiP','表示終了');clearTimeout(rearmTimer);clearTimeout(alignAfterLoadTimer);clearTimeout(pendingTrackTimer);pendingTrackChange=false;queuedTrackDirection=0;bridge?.restoreMediaActions?.();
   // Pausing PiP video must never pause the original MP3 on PiP exit.
   video.pause();
   say('PiPを終了しました。MP3本体の再生には影響しません。');
@@ -2840,7 +2848,7 @@ video.addEventListener('pause',()=>{
 video.addEventListener('seeking',()=>{
  if(!pipActive||closing||internalSeek)return;
  const now=performance.now();
- if(!ready()){
+ if(!ready()||pendingTrackChange){
   trace('動画seeking / 読込中',fmt(video.currentTime));
   return;
  }
@@ -2850,13 +2858,17 @@ video.addEventListener('seeking',()=>{
  const before=bridge.audio.currentTime||0;
  const delta=target-before;
  const videoDelta=rawVideoTime-lastVideoPosition;
+ // The video timeupdate event may already reflect the native seek target.
+ // A programmatically synchronized position is a more stable reference.
+ const anchorDelta=Number.isFinite(videoSyncAnchor)?rawVideoTime-videoSyncAnchor:NaN;
  // Keep v3/v5 forward test, which worked on an actual iPhone.
  const forwardV3=(delta>=8.4&&delta<=11.6);
  // The added video headroom lets rewind seek the full 10s at chapter start.
  const backwardAudio=(delta<=-8.4&&delta>=-11.6);
- const backwardVideo=(videoDelta<=-8.4&&videoDelta>=-11.6);
- const direction=forwardV3?1:(backwardAudio||backwardVideo)?-1:0;
- trace('動画seeking',fmt(before)+'→'+fmt(target)+' audioΔ='+fmt(delta)+' videoΔ='+fmt(videoDelta)+' '+(bridge.audio.paused?'停止':'再生'));
+ const backwardVideo=(videoDelta<=-8.4&&videoDelta>=-11.6)||(anchorDelta<=-8.4&&anchorDelta>=-11.6);
+ const forwardAnchor=anchorDelta>=8.4&&anchorDelta<=11.6;
+ const direction=(forwardV3||forwardAnchor)?1:(backwardAudio||backwardVideo)?-1:0;
+ trace('動画seeking',fmt(before)+'→'+fmt(target)+' audioΔ='+fmt(delta)+' videoΔ='+fmt(videoDelta)+' anchorΔ='+fmt(anchorDelta)+' '+(bridge.audio.paused?'停止':'再生'));
  if(direction){
   const fromMediaAction=now-lastPipTransportCommand<850&&lastPipTransportDirection===direction;
   if(!fromMediaAction)queueOrMove(direction,'動画seeking');
@@ -2864,10 +2876,10 @@ video.addEventListener('seeking',()=>{
   // Reset video to the actual MP3 timeline. Prevent the reset from being
   // misread as another user seek.
   internalSeek=true;clearTimeout(internalSeekTimer);
-  try{video.currentTime=videoTimeFromAudio();lastVideoPosition=video.currentTime}catch(e){}
+  try{video.currentTime=videoTimeFromAudio();lastVideoPosition=video.currentTime;videoSyncAnchor=video.currentTime;videoSyncAt=now}catch(e){}
   internalSeekTimer=setTimeout(()=>{internalSeek=false;if(pipActive)pushAudioPosition(true)},440);
   lastNativeSeekAt=now;latestNativeSeekTarget=target;
-  if(bridge.audio.paused && !pendingTrackChange)rearmPausedPip();
+  if(bridge.audio.paused)syncToCurrentAudio('停止時シーク操作後');
   return;
  }
  // Long drags remain time seeks; +18s offset is stripped here.
@@ -2882,7 +2894,7 @@ video.addEventListener('timeupdate',()=>{if(!pipActive||closing||internalSeek)re
 video.addEventListener('error',()=>say('PiP用動画を読み込めません。ZIP内のpip-○m.mp4をすべて配置してください。'));
 video.addEventListener('loadedmetadata',()=>{if(!pipActive)say('PiP用動画を読み込みました。MP3を選択してPiPを開始してください。')});
 for(const event of ['timeupdate','seeked','durationchange','loadedmetadata']){
- bridge?.audio.addEventListener(event,()=>{if(pipActive){if(event==='loadedmetadata'){trace('MP3','loadedmetadata '+fmt(bridge.audio.duration)+' / '+(bridge.track?.()||''));pendingTrackChange=false;clearTimeout(pendingTrackTimer);chooseVideo();if(bridge.audio.paused)rearmPausedPip();drainQueue();}if(!pendingTrackChange)pushAudioPosition(event!=='timeupdate');if(event==='durationchange')positionState()}else if(event==='loadedmetadata'||event==='durationchange')chooseVideo()});
+ bridge?.audio.addEventListener(event,()=>{if(pipActive){if(event==='loadedmetadata'){trace('MP3','loadedmetadata '+fmt(bridge.audio.duration)+' / '+(bridge.track?.()||''));pendingTrackChange=false;clearTimeout(pendingTrackTimer);chooseVideo();syncToCurrentAudio('MP3読込完了');drainQueue();}if(!pendingTrackChange)pushAudioPosition(event!=='timeupdate');if(event==='durationchange')positionState()}else if(event==='loadedmetadata'||event==='durationchange')chooseVideo()});
 }
 for(const event of ['play','pause','ended'])bridge?.audio.addEventListener(event,()=>{if(pipActive)trace('MP3',event);updatePlaybackFromAudio()});
 bridge?.audio.addEventListener('emptied',()=>{if(pipActive)trace('MP3','emptied / 読み込み開始')});
