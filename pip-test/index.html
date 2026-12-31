@@ -854,7 +854,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v14は停止中の音源切替後にPiP動画を90秒付近へ再配置して操作を検証します。再生中の戻るは前チャプターへ移動します。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v15は停止中の音源切替後にPiP動画の時計を原則そのまま維持し、動画の先頭・末尾に近い場合のみ再配置します。通常プレーヤーへの変更はありません。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
   <p>PiPの±10秒ボタンは外部リモコンと同じ操作（再生中は前後チャプター、停止中は前後音源）への変換を試みます。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
 </section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
@@ -2683,7 +2683,7 @@ let queuedTrackDirection=0, queuedUntil=0, lastNativeHandled=0;
 let videoSyncAnchor=NaN, videoSyncAt=0, alignAfterLoadTimer=0, trackSwitchSerial=0;
 let lastUserSeekAt=0, lastUserSeekDirection=0;
 let piPSeekOrigin=NaN, piPSeekOriginAt=0, lastSeekWasTransport=false;
-let lastObservedVideoTime=NaN, lastAudioSourceName='', pausedNavSettleUntil=0;
+let lastObservedVideoTime=NaN, lastAudioSourceName='', pausedNavSettleUntil=0, lastUnclassifiedPausedSeekAt=0, ignoredPausedSeekCount=0;
 // Keep PiP seekto targets independent from changing MP3 track timelines.
 let previousSeektoTarget=NaN, previousSeektoAt=0;
 let lastVideoSeekTarget=NaN;
@@ -2701,7 +2701,7 @@ function queueOrMove(direction,origin){
   return;
  }
  moveExternal(direction);
- trace('操作受付',origin+' '+direction);
+ ignoredPausedSeekCount=0;trace('操作受付',origin+' '+direction);
 }
 function drainQueue(){
  if(!queuedTrackDirection)return;
@@ -2736,19 +2736,40 @@ function syncToCurrentAudio(reason){
 
 function rebasePausedVideoForNewTrack(){
  if(!pipActive||closing||!ready()||!bridge.audio.paused)return;
- // Force native PiP video away from 0 and stale source positions, leaving
- // generous rewind/forward room. Do not alter the actual MP3 position.
- const target=Math.min(90, Math.max(35,(Number.isFinite(video.duration)?video.duration:300)-30));
+ // v14 diagnosis: setting video.currentTime=90 after every MP3 source switch
+ // sometimes overwrites the iOS PiP controller's actual seek cursor (e.g.
+ // video seeks 0->12.1 after a 90s rebase). Preserve an already valid cursor.
+ const now=performance.now();
+ const pos=video.currentTime;
+ const duration=Number.isFinite(video.duration)?video.duration:14400;
+ const safe=Number.isFinite(pos)&&pos>=25&&pos<=duration-25;
+ if(safe){
+  lastVideoPosition=pos;
+  lastObservedVideoTime=pos;
+  videoSyncAnchor=pos;
+  videoSyncAt=now;
+  trace('停止中PiP時計を保持',fmt(pos)+' / MP3='+fmt(bridge.audio.currentTime));
+  return;
+ }
+ // Only rebase near the video's beginning/end where ±10 controls are clipped.
+ // This branch is experimental and does not change the real MP3 position.
+ const target=Math.min(90,Math.max(35,duration-30));
  internalSeek=true;
  clearTimeout(internalSeekTimer);
  try{
   video.currentTime=target;
-  lastVideoPosition=target;lastObservedVideoTime=target;
-  videoSyncAnchor=target;videoSyncAt=performance.now();
+  lastVideoPosition=target;
+  lastObservedVideoTime=target;
+  videoSyncAnchor=target;
+  videoSyncAt=now;
   previousSeektoTarget=NaN;
-  trace('停止中PiP動画基準位置を再設定',fmt(target)+' / MP3='+fmt(bridge.audio.currentTime));
- }catch(e){trace('PiP動画再設定エラー',e.message||String(e))}
- internalSeekTimer=setTimeout(()=>{internalSeek=false;trace('PiP操作再受付','再設定完了 '+fmt(video.currentTime))},600);
+  trace('停止中PiP時計を端から復帰',fmt(pos)+'→'+fmt(target)+' / MP3='+fmt(bridge.audio.currentTime));
+ }catch(e){trace('PiP時計復帰エラー',e.message||String(e))}
+ internalSeekTimer=setTimeout(()=>{
+  internalSeek=false;
+  // Record whether iOS actually honored the seek; never pretend it succeeded.
+  trace('PiP時計復帰の実測',fmt(video.currentTime)+' / 目標='+fmt(target));
+ },600);
 }
 
 function finishTrackTransition(){
@@ -2897,7 +2918,7 @@ function pipChanged(){
   window.__elpPipActive=true;
   closing=false;generation++;
   trace('PiP','表示開始');previousSeektoTarget=NaN;previousSeektoAt=0;registerPiPActions();pausedNavSettleUntil=0;pushAudioPosition(true);updatePlaybackFromAudio();
-  say('PiP v14試験版：停止中は動画の操作基準を初期化し、戻るは前チャプターに移動します。');
+  say('PiP v15試験版：停止中のPiP時計を可能な限り維持し、連続した音源移動を検証します。');
  }else{
   window.__elpPipActive=false;
   closing=true;generation++;
@@ -2974,7 +2995,11 @@ video.addEventListener('seeking',()=>{
   if(bridge.audio.paused){
    // Native seek events following a source switch can use stale video time
    // coordinates. Do not corrupt the new MP3 seek position on unknown events.
-   trace('停止中の不明シークは無視',fmt(rawVideoTime)+' / audio='+fmt(before));
+   if(now-lastUnclassifiedPausedSeekAt>2500)ignoredPausedSeekCount=0;
+   lastUnclassifiedPausedSeekAt=now;ignoredPausedSeekCount++;
+   if(ignoredPausedSeekCount===1 || ignoredPausedSeekCount%5===0){
+    trace('停止中の不明シークは無視',fmt(rawVideoTime)+' / MP3='+fmt(before)+' / 動画='+fmt(video.currentTime)+' / 連続回数='+ignoredPausedSeekCount);
+   }
    lastVideoPosition=rawVideoTime;lastObservedVideoTime=rawVideoTime;
    return;
   }
