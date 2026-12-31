@@ -854,7 +854,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v10では停止中の音源切替後にPiP用動画へ強制シークしない方式に変更しました。戻る操作はPiP動画自身の10秒移動量も判定します。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticClear" type="button">ログを消去</button></details>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v11では停止中に未判定のPiPシークがMP3音声へ反映されないよう保護し、PiP動画側の前後10秒操作を別に検出します。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticClear" type="button">ログを消去</button></details>
   <p>PiPの±10秒ボタンは外部リモコンと同じ操作（再生中は前後チャプター、停止中は前後音源）への変換を試みます。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
 </section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
@@ -2660,6 +2660,10 @@ let videoSyncAnchor=NaN, videoSyncAt=0, alignAfterLoadTimer=0, trackSwitchSerial
 let lastUserSeekAt=0, lastUserSeekDirection=0;
 let piPSeekOrigin=NaN, piPSeekOriginAt=0, lastSeekWasTransport=false;
 let lastObservedVideoTime=NaN, lastAudioSourceName='', pausedNavSettleUntil=0;
+// Keep independent clocks for native PiP transport: do not overwrite with
+// audio metadata changes, playback timer ticks or a different MP3's duration.
+let lastNativeVideoTarget=NaN, stableVideoTime=NaN, pendingReverseJump=NaN;
+let lastSeekDecisionAt=0, lastSeekDecisionDirection=0;
 // Several iOS paths send seekto for ±10s buttons instead of a video seeking event.
 // Avoid converting long slider seeks, and never let identical callbacks double-navigate.
 function nativeTenSecond(delta){return Number.isFinite(delta) && Math.abs(Math.abs(delta)-10)<2.25 ? Math.sign(delta):0}
@@ -2826,8 +2830,8 @@ function pipChanged(){
  startButton.textContent=active?'PiP表示中（16:9）':'SafariでPiP小窓を開始（16:9）';
  if(active){
   closing=false;generation++;
-  trace('PiP','表示開始');registerPiPActions();pausedNavSettleUntil=0;pushAudioPosition(true);updatePlaybackFromAudio();
-  say('PiP v10検証版：停止中はPiP動画の位置を強制同期せず、前後音源の連続移動を検証します。');
+  trace('PiP','表示開始');registerPiPActions();pausedNavSettleUntil=0;lastNativeVideoTarget=NaN;stableVideoTime=video.currentTime;pendingReverseJump=NaN;pushAudioPosition(true);updatePlaybackFromAudio();
+  say('PiP v11：停止中の誤シークを防ぎ、戻る・連続した音源移動を検証します。');
  }else{
   closing=true;generation++;
   trace('PiP','表示終了');clearTimeout(rearmTimer);clearTimeout(alignAfterLoadTimer);clearTimeout(pendingTrackTimer);pendingTrackChange=false;queuedTrackDirection=0;bridge?.restoreMediaActions?.();
@@ -2868,6 +2872,8 @@ video.addEventListener('seeking',()=>{
  // A paused PiP video can be offset from the newly chosen MP3's timeline.
  // Its own 10-second jumps still reliably encode forward/backward input.
  const observedDelta=Number.isFinite(lastObservedVideoTime)?rawVideoTime-lastObservedVideoTime:NaN;
+ const nativeStep=Number.isFinite(lastNativeVideoTarget)?rawVideoTime-lastNativeVideoTarget:NaN;
+ const stableDelta=Number.isFinite(stableVideoTime)?rawVideoTime-stableVideoTime:NaN;
  // The video timeupdate event may already reflect the native seek target.
  // A programmatically synchronized position is a more stable reference.
  const anchorDelta=Number.isFinite(videoSyncAnchor)?rawVideoTime-videoSyncAnchor:NaN;
@@ -2875,12 +2881,16 @@ video.addEventListener('seeking',()=>{
  const forwardV3=(delta>=8.4&&delta<=11.6);
  // The added video headroom lets rewind seek the full 10s at chapter start.
  const backwardAudio=(delta<=-8.4&&delta>=-11.6);
- const backwardVideo=(videoDelta<=-7.2&&videoDelta>=-12.8)||(anchorDelta<=-7.2&&anchorDelta>=-12.8)||(observedDelta<=-7.2&&observedDelta>=-12.8);
- const forwardAnchor=(anchorDelta>=8.4&&anchorDelta<=11.6)||(observedDelta>=8.4&&observedDelta<=11.6);
+ const backwardVideo=(videoDelta<=-7.2&&videoDelta>=-12.8)||(anchorDelta<=-7.2&&anchorDelta>=-12.8)||(observedDelta<=-7.2&&observedDelta>=-12.8)||(nativeStep<=-7.2&&nativeStep>=-12.8)||(stableDelta<=-7.2&&stableDelta>=-12.8)||(pendingReverseJump<=-7.2&&pendingReverseJump>=-12.8);
+ const forwardAnchor=(anchorDelta>=8.4&&anchorDelta<=11.6)||(observedDelta>=8.4&&observedDelta<=11.6)||(nativeStep>=8.4&&nativeStep<=11.6)||(stableDelta>=8.4&&stableDelta<=11.6);
  const direction=(forwardV3||forwardAnchor)?1:(backwardAudio||backwardVideo)?-1:0;
- trace('動画seeking',fmt(before)+'→'+fmt(target)+' audioΔ='+fmt(delta)+' videoΔ='+fmt(videoDelta)+' observedΔ='+fmt(observedDelta)+' anchorΔ='+fmt(anchorDelta)+' '+(bridge.audio.paused?'停止':'再生'));
+ trace('動画seeking',fmt(before)+'→'+fmt(target)+' audioΔ='+fmt(delta)+' videoΔ='+fmt(videoDelta)+' lastNativeΔ='+fmt(nativeStep)+' stableΔ='+fmt(stableDelta)+' anchorΔ='+fmt(anchorDelta)+' '+(bridge.audio.paused?'停止':'再生'));
  lastObservedVideoTime=rawVideoTime;
+ pendingReverseJump=NaN;
  if(direction){
+  lastNativeVideoTarget=rawVideoTime;
+  lastSeekDecisionAt=now;lastSeekDecisionDirection=direction;
+  stableVideoTime=rawVideoTime;
   const fromMediaAction=now-lastPipTransportCommand<850&&lastPipTransportDirection===direction;
   if(!fromMediaAction)queueOrMove(direction,'動画seeking');
   else trace('重複イベント','処理済み');
@@ -2898,7 +2908,18 @@ video.addEventListener('seeking',()=>{
   lastNativeSeekAt=now;latestNativeSeekTarget=target;
   return;
  }
- // Long drags remain time seeks; +18s offset is stripped here.
+ // IMPORTANT: a paused native PiP 10s press that escapes detection must
+ // never turn into an MP3 seek. On iOS it can stall the next source load.
+ // Stop here and leave a diagnostic instead of changing the MP3 position.
+ if(bridge.audio.paused){
+  trace('停止中の時間シークを保留','音源誤移動・フリーズを防止 '+fmt(rawVideoTime));
+  lastNativeVideoTarget=rawVideoTime;
+  stableVideoTime=rawVideoTime;
+  lastVideoPosition=rawVideoTime;
+  videoSyncAnchor=rawVideoTime;
+  return;
+ }
+ // While playing, preserve deliberate timeline scrubbing.
  if(Math.abs(delta)>0.45){
   bridge.seek(target);lastVideoPosition=rawVideoTime;videoSyncAnchor=rawVideoTime;positionState();
   trace('シークバー','位置 '+fmt(target));
@@ -2906,7 +2927,19 @@ video.addEventListener('seeking',()=>{
  lastNativeSeekAt=now;latestNativeSeekTarget=target;
 });
 video.addEventListener('seeked',()=>{if(internalSeek){clearTimeout(internalSeekTimer);internalSeekTimer=setTimeout(()=>{internalSeek=false},350)}});
-video.addEventListener('timeupdate',()=>{if(!pipActive||closing||internalSeek||video.seeking)return;lastVideoPosition=video.currentTime; if(!Number.isFinite(lastObservedVideoTime))lastObservedVideoTime=video.currentTime});
+video.addEventListener('timeupdate',()=>{
+ if(!pipActive||closing||internalSeek||video.seeking)return;
+ const t=video.currentTime;
+ // Capture rewind that Safari may deliver before the seeking callback.
+ if(Number.isFinite(stableVideoTime)&&t<stableVideoTime-7&&t>stableVideoTime-13){
+  pendingReverseJump=t-stableVideoTime;
+  trace('動画timeupdateで巻戻検出',fmt(pendingReverseJump));
+ } else if(!Number.isFinite(stableVideoTime)||t>=stableVideoTime-0.35){
+  stableVideoTime=t;
+ }
+ lastVideoPosition=t;
+ if(!Number.isFinite(lastObservedVideoTime))lastObservedVideoTime=t;
+});
 video.addEventListener('error',()=>say('PiP用動画を読み込めません。ZIP内のpip-○m.mp4をすべて配置してください。'));
 video.addEventListener('loadedmetadata',()=>{if(!pipActive)say('PiP用動画を読み込みました。MP3を選択してPiPを開始してください。')});
 for(const event of ['timeupdate','seeked','durationchange','loadedmetadata']){
