@@ -854,7 +854,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v16はv15の音源切替動作を維持し、PiPの戻るを「1回で現チャプター先頭／素早く連続で前のチャプター」に変更しました。通常プレーヤーへの変更はありません。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v16は停止中の音源切替後にPiP動画の時計を原則維持し、同じシークが繰り返された場合のみ1回再配置します。通常プレーヤーへの変更はありません。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
   <p>PiPの±10秒ボタンは外部リモコンと同じ操作（再生中は前後チャプター、停止中は前後音源）への変換を試みます。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
 </section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
@@ -2579,43 +2579,22 @@ if('mediaSession' in navigator){
  fileInput.addEventListener('change',()=>queueMicrotask(updateMediaSession));
  updateMediaSession();
 }
-// PiP back button: restart the current chapter on the first press; a quick
-// second (or later) press walks backward by one chapter each time.
-// This is intentionally independent of the PiP video transport clock.
-const PIP_BACK_CHAIN_MS=1800;
 let pipPreviousTarget=-1,pipPreviousAt=0,pipPreviousTrack=null;
 function pipBackwardChapter(){
+ // PiP-only: one press moves to the previous chapter. For consecutive presses,
+ // use the last chosen chapter even if a very short chapter already played past.
  const t=currentTrack(),cs=t?.chapters||[];
  if(!ready||!cs.length)return {ok:false};
- const now=performance.now();
- const pos=audio.currentTime;
- let idx=0;
- for(let j=0;j<cs.length;j++){if(cs[j]<=pos+0.05)idx=j;else break}
- const chained=pipPreviousTrack===t && pipPreviousTarget>=0 &&
-   now-pipPreviousAt<=PIP_BACK_CHAIN_MS;
- // First press = current chapter start; each quick additional press = previous.
- // Use the last chosen target for the chain even if a short chapter has
- // advanced while the user is pressing PiP's native rewind control.
- const previousTarget=pipPreviousTarget;
- const to=chained?Math.max(0,previousTarget-1):idx;
+ if(starOnly){chapterMove(-1);return {ok:true,star:true}}
+ const pos=audio.currentTime, now=performance.now();
+ let idx=0;for(let j=0;j<cs.length;j++){if(cs[j]<=pos+0.05)idx=j;else break}
+ const chained=(pipPreviousTrack===t&&pipPreviousTarget>=0&&now-pipPreviousAt<7000);
+ const from=chained?Math.min(idx,pipPreviousTarget):idx;
+ const to=Math.max(0,from-1);
  pipPreviousTarget=to;pipPreviousTrack=t;pipPreviousAt=now;
- studyReset();
- if(starOnly){
-  // In ☆-only playback, keep the existing starred-chapter movement policy.
-  // Restart the currently active bookmarked chapter on the first press.
-  const starred=savedChapterIndices(t);
-  const earlierOrSame=starred.filter(i=>i<=idx);
-  const base=earlierOrSame.length?earlierOrSame[earlierOrSame.length-1]:(starred[0]??idx);
-  const earlier=starred.filter(i=>i<previousTarget);
-  const target=chained?(earlier.length?earlier[earlier.length-1]:(starred[0]??0)):base;
-  t.selectedChapter=target;chapterFollow=false;audio.currentTime=cs[target];
-  draw();maybeDrawChapters(true);
-  pipPreviousTarget=target;
-  return {ok:true,from:idx+1,to:target+1,at:cs[target],chained};
- }
- t.selectedChapter=to;chapterFollow=false;
+ studyReset();t.selectedChapter=to;chapterFollow=false;
  audio.currentTime=cs[to];draw();maybeDrawChapters(true);
- return {ok:true,from:idx+1,to:to+1,at:cs[to],chained};
+ return {ok:true,from:idx,to:to+1,at:cs[to],chained};
 }
 function pipResetPrevious(){pipPreviousTarget=-1;pipPreviousAt=0;pipPreviousTrack=null;}
 
@@ -2705,6 +2684,11 @@ let videoSyncAnchor=NaN, videoSyncAt=0, alignAfterLoadTimer=0, trackSwitchSerial
 let lastUserSeekAt=0, lastUserSeekDirection=0;
 let piPSeekOrigin=NaN, piPSeekOriginAt=0, lastSeekWasTransport=false;
 let lastObservedVideoTime=NaN, lastAudioSourceName='', pausedNavSettleUntil=0, lastUnclassifiedPausedSeekAt=0, ignoredPausedSeekCount=0;
+// v16: detect a native PiP controller repeating the same stale seek after a
+// paused MP3 source change. Recover at most once per track, only when stalled.
+let pipStallSource='',pipStallSample=NaN,pipStallCount=0,pipStallLastAt=0;
+let pipStallRepairedSource='',pipStallRepairTimer=0,pipStallRepairBusy=false;
+let pipStallSerial=0;
 // Keep PiP seekto targets independent from changing MP3 track timelines.
 let previousSeektoTarget=NaN, previousSeektoAt=0;
 let lastVideoSeekTarget=NaN;
@@ -2791,6 +2775,60 @@ function rebasePausedVideoForNewTrack(){
   // Record whether iOS actually honored the seek; never pretend it succeeded.
   trace('PiP時計復帰の実測',fmt(video.currentTime)+' / 目標='+fmt(target));
  },600);
+}
+
+function observeStalledPausedSeek(rawVideoTime,now){
+ if(!pipActive||closing||pendingTrackChange||!ready()||!bridge.audio.paused)return;
+ const source=bridge.track?.()||'';
+ // Do not conflate new track / native timeline changes with an old stall.
+ if(source!==pipStallSource){pipStallSource=source;pipStallSample=NaN;pipStallCount=0;pipStallLastAt=0}
+ const same=Number.isFinite(pipStallSample)&&Math.abs(rawVideoTime-pipStallSample)<0.4;
+ const interval=now-pipStallLastAt;
+ if(same&&interval>350&&interval<12000)pipStallCount++;
+ else pipStallCount=1;
+ pipStallSample=rawVideoTime;pipStallLastAt=now;
+ if(pipStallCount!==2||pipStallRepairedSource===source||pipStallRepairBusy)return;
+ // The previous code re-seeked on every source change; that broke healthy
+ // controls. Recover only after TWO separate no-movement seek notifications.
+ pipStallRepairedSource=source;
+ pipStallRepairBusy=true;
+ const serial=++pipStallSerial;
+ trace('停止中PiP操作の停滞を検出',source+' 動画='+fmt(rawVideoTime)+' / 1回だけ時計再設定');
+ clearTimeout(pipStallRepairTimer);
+ pipStallRepairTimer=setTimeout(()=>{
+  if(serial!==pipStallSerial||!pipActive||closing||pendingTrackChange||!ready()||!bridge.audio.paused){pipStallRepairBusy=false;return}
+  const duration=Number.isFinite(video.duration)?video.duration:14400;
+  // Native PiP ±10 transport needs room in both directions. Use a nearby
+  // distinct target so Safari is forced to refresh the native clock.
+  const target=Math.max(35,Math.min(90,duration-35));
+  const old=video.currentTime;
+  if(Math.abs(old-target)<12){trace('PiP時計復帰を省略','すでに安全位置 '+fmt(old));pipStallRepairBusy=false;return}
+  internalSeek=true;
+  clearTimeout(internalSeekTimer);
+  try{
+   video.currentTime=target;
+   lastVideoPosition=target;lastObservedVideoTime=target;
+   videoSyncAnchor=target;videoSyncAt=performance.now();
+   previousSeektoTarget=NaN;
+   trace('PiP時計を停滞時のみ復帰',fmt(old)+'→'+fmt(target));
+  }catch(e){trace('PiP時計復帰エラー',String(e))}
+  internalSeekTimer=setTimeout(()=>{
+   internalSeek=false;pipStallRepairBusy=false;
+   const measured=video.currentTime;
+   lastVideoPosition=measured;lastObservedVideoTime=measured;
+   videoSyncAnchor=measured;videoSyncAt=performance.now();
+   trace('PiP時計復帰実測',fmt(measured));
+  },650);
+ },180);
+}
+function resetStallOnTrackChange(){
+ ++pipStallSerial;
+ clearTimeout(pipStallRepairTimer);
+ pipStallRepairBusy=false;pipStallCount=0;pipStallSample=NaN;
+ pipStallLastAt=0;
+ // Preserve the previous track's repaired marker only for that source;
+ // a source seen again later may be retried when truly stalled.
+ pipStallRepairedSource='';pipStallSource=bridge.track?.()||'';
 }
 
 function finishTrackTransition(){
@@ -2880,6 +2918,7 @@ function moveExternal(direction){
  const paused=bridge.audio.paused;
  trace('リモコン指示',(direction>0?'進む':'戻る')+' / '+(paused?'停止中：音源':'再生中：チャプター'));
  if(paused){
+  resetStallOnTrackChange();
   bridge.pipResetPrevious?.();
   pendingTrackChange=true;trackSwitchSerial++;clearTimeout(alignAfterLoadTimer);
   pausedNavSettleUntil=performance.now()+8000;
@@ -2939,11 +2978,11 @@ function pipChanged(){
   window.__elpPipActive=true;
   closing=false;generation++;
   trace('PiP','表示開始');previousSeektoTarget=NaN;previousSeektoAt=0;registerPiPActions();pausedNavSettleUntil=0;pushAudioPosition(true);updatePlaybackFromAudio();
-  say('PiP v16試験版：戻る1回で現在のチャプター先頭、素早く続けて押すと前のチャプターへ移動します。');
+  say('PiP v16試験版：正常な音源移動は維持し、停止中のPiPシーク停滞時のみ1回復旧を試します。');
  }else{
   window.__elpPipActive=false;
   closing=true;generation++;
-  trace('PiP','表示終了');clearTimeout(rearmTimer);clearTimeout(alignAfterLoadTimer);clearTimeout(pendingTrackTimer);pendingTrackChange=false;queuedTrackDirection=0;bridge?.restoreMediaActions?.();
+  trace('PiP','表示終了');clearTimeout(pipStallRepairTimer);pipStallRepairBusy=false;pipStallSerial++;clearTimeout(rearmTimer);clearTimeout(alignAfterLoadTimer);clearTimeout(pendingTrackTimer);pendingTrackChange=false;queuedTrackDirection=0;bridge?.restoreMediaActions?.();
   // Pausing PiP video must never pause the original MP3 on PiP exit.
   video.pause();
   say('PiPを終了しました。MP3本体の再生には影響しません。');
@@ -2994,6 +3033,7 @@ video.addEventListener('seeking',()=>{
  trace('動画seeking',fmt(before)+'→'+fmt(target)+' audioΔ='+fmt(delta)+' videoΔ='+fmt(videoDelta)+' observedΔ='+fmt(observedDelta)+' anchorΔ='+fmt(anchorDelta)+' 判定='+direction+' '+(bridge.audio.paused?'停止':'再生'));
  lastObservedVideoTime=rawVideoTime;
  if(direction){
+  pipStallCount=0;pipStallSample=NaN;
   const fromMediaAction=now-lastPipTransportCommand<850&&lastPipTransportDirection===direction;
   if(!fromMediaAction)queueOrMove(direction,'動画seeking');
   else trace('重複イベント','処理済み');
@@ -3022,6 +3062,7 @@ video.addEventListener('seeking',()=>{
     trace('停止中の不明シークは無視',fmt(rawVideoTime)+' / MP3='+fmt(before)+' / 動画='+fmt(video.currentTime)+' / 連続回数='+ignoredPausedSeekCount);
    }
    lastVideoPosition=rawVideoTime;lastObservedVideoTime=rawVideoTime;
+   if(Math.abs(videoDelta)<0.5&&Math.abs(observedDelta)<0.5)observeStalledPausedSeek(rawVideoTime,now);
    return;
   }
   bridge.seek(target);lastVideoPosition=rawVideoTime;videoSyncAnchor=rawVideoTime;positionState();
