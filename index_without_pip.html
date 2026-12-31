@@ -797,7 +797,7 @@ body.focus-play-mode .chapter-group .chapter{height:80px;min-height:80px;max-hei
 <div class="navigation-buttons"><button aria-label="前の音源、または現在の音源の先頭へ" id="prevTrack" type="button">⏮ <span>前の音源</span></button><button aria-label="次の音源へ" id="nextTrack" type="button">⏭ <span>次の音源</span></button></div></div></details></section><section class="section control-config-item" data-control-id="jump"><details class="control-disclosure"><summary class="control-disclosure-title">細かい巻き戻し・早送り</summary><div class="control-disclosure-body"><div class="grid"><button data-jump="-0.5" disabled="">−0.5秒</button><button data-jump="-1" disabled="">−1秒</button><button data-jump="-2" disabled="">−2秒</button><button data-jump="-3" disabled="">−3秒</button><button data-jump="-5" disabled="">−5秒</button><button data-jump="1" disabled="">＋1秒</button></div></div></details></section></div>
 
 <details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section settings-card chapter-records-settings"><h2>チャプター登録・バックアップ</h2>
-<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button id="exportChapterStars" type="button">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option selected="" value="0.5">0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
+<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button id="exportChapterStars" type="button">保存先を選択してバックアップ</button><button id="downloadChapterStars" type="button">通常ダウンロード</button><span class="record-hint" id="starRecordStatus" aria-live="polite">☆とチャプター位置はこの端末に自動保存。日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。iPhoneでは共有メニューの「ファイルに保存」を選択してください。</span></div></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option selected="" value="0.5">0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
 <section class="section controlprefs settings-card"><h2>再生ボタン左右2個ずつの設定</h2><div class="prefrow four-prefs"><label>左端 <select aria-label="左端ボタンの動作" id="trackLeftAction"></select></label><label>再生の左 <select aria-label="再生ボタン左の動作" id="leftJump"></select></label><label>再生の右 <select aria-label="再生ボタン右の動作" id="rightJump"></select></label><label>右端 <select aria-label="右端ボタンの動作" id="trackRightAction"></select></label></div><div class="chapterhelp">音源切り替えは一時停止、チャプター移動はその位置から再生します。</div></section>
 <section class="section pitchsettings settings-card"><h2>ピッチ補正</h2><label class="pitchoption"><input checked="" id="preservePitch" type="checkbox"/> 声の高さを維持（ピッチ補正）</label><div aria-live="polite" class="pitchhint" id="pitchHint"></div></section>
 <section class="section settings-card">
@@ -1187,17 +1187,63 @@ async function importChapterStarFile(files){
   '学習記録のJSONが読み取れませんでした。';
  updateChapterStarCount();
 }
-$('#exportChapterStars').addEventListener('click',()=>{
+// JSON backup v25: keep the original snapshot format and timestamped filename.
+function createChapterBackup(){
  const entries=Object.values(chapterStarDatabase).filter(e=>e&&(Array.isArray(e.starts)||e.chapters?.length));
  const date=new Date();
  const stamp=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')+'_'+
   [date.getHours(),date.getMinutes(),date.getSeconds()].map(n=>String(n).padStart(2,'0')).join('-');
  const payload={format:'elp-chapter-bookmarks-v2',version:2,exportedAt:date.toISOString(),entries,history:chapterRecordHistory};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),link=document.createElement('a');
- link.href=url;link.download=`chapter-records-${stamp}.json`;document.body.append(link);link.click();link.remove();
+ return {blob,name:`chapter-records-${stamp}.json`};
+}
+function downloadChapterBackup(backup){
+ const url=URL.createObjectURL(backup.blob),link=document.createElement('a');
+ link.href=url;link.download=backup.name;document.body.append(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),60000);
- $('#starRecordStatus').textContent=`日付付きJSONの保存操作を開始しました。ファイルアプリで English MP3／学習記録／ に保存してください（元のJSONは自動更新されません）。`;
+ $('#starRecordStatus').textContent='日付付きJSONのダウンロードを開始しました。English MP3／学習記録／ に保存または移動してください。';
+}
+let chapterBackupBusy=false;
+$('#exportChapterStars').addEventListener('click',async()=>{
+ if(chapterBackupBusy)return;
+ chapterBackupBusy=true;
+ const status=$('#starRecordStatus');
+ try{
+  const backup=createChapterBackup();
+  if(typeof window.showSaveFilePicker==='function'){
+   // Call from the click itself, before any asynchronous operation.
+   const handle=await window.showSaveFilePicker({
+    id:'elp-chapter-backup',
+    suggestedName:backup.name,
+    types:[{description:'学習記録 JSON',accept:{'application/json':['.json']}}]
+   });
+   const writable=await handle.createWritable();
+   try{await writable.write(backup.blob);await writable.close()}
+   catch(e){try{await writable.abort()}catch(_){}throw e}
+   status.textContent=`${handle.name||backup.name} を保存しました。English MP3／学習記録／ に保存した場合は次回フォルダ選択時に読み込めます。`;
+   return;
+  }
+  if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&typeof File==='function'){
+   const file=new File([backup.blob],backup.name,{type:'application/json'});
+   const shareData={files:[file]};
+   let canShare=false;
+   try{canShare=navigator.canShare(shareData)}catch(e){}
+   if(canShare){
+    await navigator.share(shareData);
+    status.textContent='共有操作が終了しました。「ファイルに保存」を選択した場合は、選択先にJSONがあることを確認してください。';
+    return;
+   }
+  }
+  downloadChapterBackup(backup);
+  status.textContent='このブラウザでは保存先選択が利用できないため、通常ダウンロードを開始しました。ファイルアプリ等で English MP3／学習記録／ に移動してください。';
+ }catch(e){
+  status.textContent=e?.name==='AbortError'?'バックアップ操作をキャンセルしました。':'保存先選択または保存に失敗しました。もう一度試すか、通常ダウンロードをご利用ください。';
+ }finally{chapterBackupBusy=false}
+});
+$('#downloadChapterStars').addEventListener('click',()=>{
+ if(chapterBackupBusy)return;
+ try{downloadChapterBackup(createChapterBackup())}
+ catch(e){$('#starRecordStatus').textContent='ダウンロードを開始できませんでした。もう一度お試しください。'}
 });
 // Compare the on-device chapter analysis with the saved record per MP3.
 // A mismatch never mutates the authoritative saved starts, ends or stars.
