@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
-<!-- PiP v22: chapter-only PiP transport, ordinary external remote kept. --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
+<!-- PiP v23: re-arm native PiP timeline after paused chapter navigation. --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}main{max-width:650px;margin:10px auto 40px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px #152c4b12}h1{font-size:21px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}button,input,select{font:inherit}button{border:0;border-radius:13px;min-height:49px;padding:10px 8px;background:#e8eef8;color:#18345b;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(.9)}button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid #88aaf6;outline-offset:2px}.top{background:#fff;padding:12px 0;border-bottom:1px solid #e4eaf4}.playrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:9px;align-items:center}.play{background:#2059d4;color:#fff;min-height:104px;font-size:24px;border-radius:22px;box-shadow:0 5px 14px #2059d43b}.rew{min-height:82px;font-size:16px}.smallhint{font-size:12px;color:#536680;text-align:center;margin:7px 0 0}.now{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}.times{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#2059d4;margin:9px 0;min-height:25px}.section{margin-top:16px}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot{min-height:61px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;font-size:14px}.slot span{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}.slot small{font-size:10px;font-weight:500;color:#64748b}.slot.active{background:#dce8ff;outline:2px solid #2157cb;color:#153d92}.pick{position:relative;display:block;overflow:hidden;text-align:center;background:#245dce;color:#fff;border-radius:13px;padding:15px 8px;font-weight:700;margin-top:9px;min-height:52px}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:100px;cursor:pointer}.clearall{display:block;width:auto;min-height:40px;margin:8px 0 0 auto;padding:8px 12px;font-size:12px;font-weight:600;background:#fff0ef;color:#a42617;border:1px solid #f2c8c4}.status{font-size:13px;color:#52617a;line-height:1.5;padding:9px;background:#f4f6fa;border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a42617}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:14px}.speedrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.speedrow select{padding:11px;border:1px solid #c0cce0;border-radius:10px;background:white}.ab{background:#f3f7ff;border:1px solid #d1def5;padding:13px;border-radius:15px}.ab .grid{margin:8px 0}.abstate{font-size:13px;line-height:1.6;color:#425677;margin-top:8px}.activeAB{background:#2059d4;color:white}.note{font-size:12px;color:#64748b;line-height:1.7;margin:16px 0 0}@media(max-width:370px){main{padding:12px}.play{font-size:21px}.rew{font-size:14px}.grid button{font-size:12px;padding:8px 3px}}
 .prefrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prefrow label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.prefrow select{min-width:0;padding:10px;border:1px solid #bac8de;border-radius:10px;background:white;font-size:16px}.controlprefs{margin-top:14px}.play{min-height:116px;font-size:26px}.rew{min-height:88px}.slots .slot{font-size:11px}
 .chapters{margin-top:12px}.chapterbar{display:flex;gap:3px;overflow-x:auto;padding:5px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}.chapter{flex:0 0 54px;min-width:54px;min-height:46px;background:#edf2fa;border:1px solid #d4e0f2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;scroll-snap-align:start}.chapter strong{font-size:12px}.chapter small{font-size:10px;font-variant-numeric:tabular-nums}.chapter.selected{background:linear-gradient(90deg,var(--chapter-fill,#6f9df3) 0 calc(var(--chapter-progress,0) * 100%),var(--chapter-base,#dce8ff) calc(var(--chapter-progress,0) * 100%) 100%);border:2px solid #2059d4}.chapteropts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}.chapteropts select{font-size:16px;padding:7px;border:1px solid #c4d1e4;border-radius:8px}.chapteractions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterrepeat{display:flex;align-items:center;gap:10px;margin:9px 0}.chapterrepeat button{flex:1}.chapterrepeat button.on{background:#2059d4;color:white}.chapterhelp{font-size:12px;color:#5b6a7d;margin:6px 0}
@@ -843,7 +843,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
 <div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
 </section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p><section class="pip-trial" id="pipTrialPanel" aria-label="PiP試験機能">
-  <h2>🪟 PiP小窓再生（Safari・16:9・チャプター専用 v22）</h2>
+  <h2>🪟 PiP小窓再生（Safari・16:9・チャプター専用 v23）</h2>
   <p><strong>PDFを全画面で読みながら、PiPの小窓で音声操作を試せます。</strong> まずSafariの通常タブでMP3を読み込み、PiPを起動してから「ファイル」アプリなどでPDFを開きます。ホーム画面版ではPiPが動作しない場合があります。</p>
   <div class="pip-pdf-guide"><strong>Safari用・16:9横長PiP</strong>
     <p>小窓はiPhone上で2本指でつまむ／広げる操作で縮小・拡大できます。位置はドラッグ、左右端へのスワイプで一時的に隠せます。</p>
@@ -855,7 +855,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v22：PiPの前後10秒は再生中・停止中ともチャプター移動専用です。方向不明の通知は無視します。シークバーはMP3の位置と一致しない場合があります。外部リモコンの音源送りは従来の処理を維持します。チャプター保存先は通常版と分離済みです。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v23：PiPの前後10秒は再生中・停止中ともチャプター移動専用です。方向不明の通知は無視します。シークバーはMP3の位置と一致しない場合があります。外部リモコンの音源送りは従来の処理を維持します。チャプター保存先は通常版と分離済みです。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
   <p>PiPの±10秒ボタンは再生中・停止中とも前後チャプター移動として扱います。音源は切り替えません。外部リモコンの音源操作は従来の処理を維持します。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
 </section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
@@ -2948,6 +2948,43 @@ function updatePlaybackFromAudio(){
 // It must never call the audio-source-switching bridge.external() handler.
 // Native Bluetooth nexttrack/previoustrack remain mapped to the original
 // player actions in registerPiPActions(), not this PiP-only function.
+// v23: after a chapter jump with MP3 paused, re-prime the native PiP clock
+// to the chapter's actual playback time. This never starts the MP3 or changes
+// its source. In v22 the native PiP cursor could remain stuck after one jump.
+let pausedChapterRearmTimer=0, pausedChapterRearmSerial=0;
+function rearmPausedChapterClock(origin){
+ const seq=++pausedChapterRearmSerial;
+ clearTimeout(pausedChapterRearmTimer);
+ pausedChapterRearmTimer=setTimeout(()=>{
+  if(seq!==pausedChapterRearmSerial||!pipActive||closing||!ready()||!bridge.audio.paused)return;
+  if(internalSeek||video.seeking){rearmPausedChapterClock(origin+' / シーク完了待ち');return}
+  const duration=Number.isFinite(video.duration)?video.duration:14400;
+  const target=Math.max(12,Math.min((bridge.audio.currentTime||0)+PIP_HEADROOM,duration-12));
+  const old=video.currentTime;
+  if(Math.abs(target-old)<0.6){
+   lastVideoPosition=old;lastObservedVideoTime=old;
+   videoSyncAnchor=old;videoSyncAt=performance.now();
+   trace('停止中PiP位置を維持',origin+' '+fmt(old));
+   return;
+  }
+  internalSeek=true;
+  clearTimeout(internalSeekTimer);
+  try{
+   video.currentTime=target;
+   lastVideoPosition=target;lastObservedVideoTime=target;
+   videoSyncAnchor=target;videoSyncAt=performance.now();
+   previousSeektoTarget=NaN;
+   trace('停止中チャプター位置へPiP再設定',origin+' '+fmt(old)+'→'+fmt(target));
+  }catch(e){trace('停止中PiP再設定エラー',String(e))}
+  internalSeekTimer=setTimeout(()=>{
+   internalSeek=false;
+   const actual=video.currentTime;
+   lastVideoPosition=actual;lastObservedVideoTime=actual;
+   videoSyncAnchor=actual;videoSyncAt=performance.now();
+   trace('停止中PiP再設定実測',fmt(actual)+' / 目標='+fmt(target));
+  },500);
+ },520);
+}
 function moveExternal(direction){
  if(!bridge?.ready())return;
  const now=performance.now();
@@ -2962,12 +2999,10 @@ function moveExternal(direction){
   bridge.pipResetPrevious?.();
   bridge.chapter?.(1);
  }
- // At pause, keep the iOS-controlled video clock untouched after the native
- // seek; seeking the dummy video again here caused spurious/blocked gestures.
- // During playback align after the native seek finishes, in the seeking handler.
- if(!wasPaused){
-  setTimeout(()=>{if(pipActive&&!closing&&ready()&&!bridge.audio.paused&&!video.seeking)pushAudioPosition(true)},650);
- }
+ // v23 trials restoring the PiP control clock after a paused chapter jump.
+ // Do not touch source switching or native Bluetooth remote handlers.
+ if(wasPaused){rearmPausedChapterClock('チャプター操作後')}
+ else setTimeout(()=>{if(pipActive&&!closing&&ready()&&!bridge.audio.paused&&!video.seeking)pushAudioPosition(true)},650);
  trace('PiPチャプター受付','音源は変更しない');
 }
 function registerPiPActions(){
@@ -3016,11 +3051,11 @@ function pipChanged(){
   window.__elpPipActive=true;
   closing=false;generation++;
   resetFrozenForward();trace('PiP','表示開始');previousSeektoTarget=NaN;previousSeektoAt=0;registerPiPActions();pausedNavSettleUntil=0;pushAudioPosition(true);updatePlaybackFromAudio();
-  say('PiP v22：再生中・停止中とも前後10秒ボタンはチャプター操作です。音源切替はプレーヤー本体または外部リモコンで行ってください。');
+  say('PiP v23：停止中のチャプター移動後にPiP時計を再設定します。音源切替はプレーヤー本体または外部リモコンで行ってください。');
  }else{
   window.__elpPipActive=false;
   closing=true;generation++;
-  resetFrozenForward();trace('PiP','表示終了');clearTimeout(pipStallRepairTimer);pipStallRepairBusy=false;pipStallSerial++;clearTimeout(rearmTimer);clearTimeout(alignAfterLoadTimer);clearTimeout(pendingTrackTimer);pendingTrackChange=false;queuedTrackDirection=0;bridge?.restoreMediaActions?.();
+  ++pausedChapterRearmSerial;clearTimeout(pausedChapterRearmTimer);resetFrozenForward();trace('PiP','表示終了');clearTimeout(pipStallRepairTimer);pipStallRepairBusy=false;pipStallSerial++;clearTimeout(rearmTimer);clearTimeout(alignAfterLoadTimer);clearTimeout(pendingTrackTimer);pendingTrackChange=false;queuedTrackDirection=0;bridge?.restoreMediaActions?.();
   // Pausing PiP video must never pause the original MP3 on PiP exit.
   video.pause();
   say('PiPを終了しました。MP3本体の再生には影響しません。');
@@ -3125,7 +3160,7 @@ video.addEventListener('loadedmetadata',()=>{if(!pipActive)say('PiP用動画を�
 for(const event of ['timeupdate','seeked','durationchange','loadedmetadata']){
  bridge?.audio.addEventListener(event,()=>{if(pipActive){if(event==='loadedmetadata'){trace('MP3','loadedmetadata '+fmt(bridge.audio.duration)+' / '+(bridge.track?.()||''));pendingTrackChange=false;clearTimeout(pendingTrackTimer);chooseVideo();if(!bridge.audio.paused)syncToCurrentAudio('MP3読込完了');else setTimeout(rebasePausedVideoForNewTrack,160);drainQueue();}if(!pendingTrackChange && !bridge.audio.paused)pushAudioPosition(event!=='timeupdate');if(event==='durationchange')positionState()}else if(event==='loadedmetadata'||event==='durationchange')chooseVideo()});
 }
-for(const event of ['play','pause','ended'])bridge?.audio.addEventListener(event,()=>{if(pipActive)trace('MP3',event);updatePlaybackFromAudio();if(event==='play'&&pipActive){resetFrozenForward();pausedNavSettleUntil=0;setTimeout(()=>pushAudioPosition(true),1100)}});
+for(const event of ['play','pause','ended'])bridge?.audio.addEventListener(event,()=>{if(pipActive)trace('MP3',event);updatePlaybackFromAudio();if(event==='play'&&pipActive){++pausedChapterRearmSerial;clearTimeout(pausedChapterRearmTimer);resetFrozenForward();pausedNavSettleUntil=0;setTimeout(()=>pushAudioPosition(true),1100)}});
 bridge?.audio.addEventListener('emptied',()=>{if(pipActive)trace('MP3','emptied / 読み込み開始')});
 startButton.addEventListener('click',()=>{
  if(standalone){say('Safariの通常タブから開いてください。');return}
