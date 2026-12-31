@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
-<!-- English MP3 Player: optional detachable PiP addon v24 --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
+<!-- English MP3 Player: optional detachable PiP addon v25 --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}main{max-width:650px;margin:10px auto 40px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px #152c4b12}h1{font-size:21px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}button,input,select{font:inherit}button{border:0;border-radius:13px;min-height:49px;padding:10px 8px;background:#e8eef8;color:#18345b;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(.9)}button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid #88aaf6;outline-offset:2px}.top{background:#fff;padding:12px 0;border-bottom:1px solid #e4eaf4}.playrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:9px;align-items:center}.play{background:#2059d4;color:#fff;min-height:104px;font-size:24px;border-radius:22px;box-shadow:0 5px 14px #2059d43b}.rew{min-height:82px;font-size:16px}.smallhint{font-size:12px;color:#536680;text-align:center;margin:7px 0 0}.now{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}.times{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#2059d4;margin:9px 0;min-height:25px}.section{margin-top:16px}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot{min-height:61px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;font-size:14px}.slot span{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}.slot small{font-size:10px;font-weight:500;color:#64748b}.slot.active{background:#dce8ff;outline:2px solid #2157cb;color:#153d92}.pick{position:relative;display:block;overflow:hidden;text-align:center;background:#245dce;color:#fff;border-radius:13px;padding:15px 8px;font-weight:700;margin-top:9px;min-height:52px}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:100px;cursor:pointer}.clearall{display:block;width:auto;min-height:40px;margin:8px 0 0 auto;padding:8px 12px;font-size:12px;font-weight:600;background:#fff0ef;color:#a42617;border:1px solid #f2c8c4}.status{font-size:13px;color:#52617a;line-height:1.5;padding:9px;background:#f4f6fa;border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a42617}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:14px}.speedrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.speedrow select{padding:11px;border:1px solid #c0cce0;border-radius:10px;background:white}.ab{background:#f3f7ff;border:1px solid #d1def5;padding:13px;border-radius:15px}.ab .grid{margin:8px 0}.abstate{font-size:13px;line-height:1.6;color:#425677;margin-top:8px}.activeAB{background:#2059d4;color:white}.note{font-size:12px;color:#64748b;line-height:1.7;margin:16px 0 0}@media(max-width:370px){main{padding:12px}.play{font-size:21px}.rew{font-size:14px}.grid button{font-size:12px;padding:8px 3px}}
 .prefrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prefrow label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.prefrow select{min-width:0;padding:10px;border:1px solid #bac8de;border-radius:10px;background:white;font-size:16px}.controlprefs{margin-top:14px}.play{min-height:116px;font-size:26px}.rew{min-height:88px}.slots .slot{font-size:11px}
 .chapters{margin-top:12px}.chapterbar{display:flex;gap:3px;overflow-x:auto;padding:5px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}.chapter{flex:0 0 54px;min-width:54px;min-height:46px;background:#edf2fa;border:1px solid #d4e0f2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;scroll-snap-align:start}.chapter strong{font-size:12px}.chapter small{font-size:10px;font-variant-numeric:tabular-nums}.chapter.selected{background:linear-gradient(90deg,var(--chapter-fill,#6f9df3) 0 calc(var(--chapter-progress,0) * 100%),var(--chapter-base,#dce8ff) calc(var(--chapter-progress,0) * 100%) 100%);border:2px solid #2059d4}.chapteropts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}.chapteropts select{font-size:16px;padding:7px;border:1px solid #c4d1e4;border-radius:8px}.chapteractions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterrepeat{display:flex;align-items:center;gap:10px;margin:9px 0}.chapterrepeat button{flex:1}.chapterrepeat button.on{background:#2059d4;color:white}.chapterhelp{font-size:12px;color:#5b6a7d;margin:6px 0}
@@ -828,7 +828,14 @@ body.focus-play-mode .chapter-group .chapter{height:80px;min-height:80px;max-hei
 <label class="saver-time">切り替えまで <select aria-label="スクリーンセーバーまでの時間" id="saverDelay"><option value="30">30秒</option><option selected="" value="60">1分</option><option value="120">2分</option><option value="300">5分</option></select></label>
 <div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
-</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
+</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p><!-- PIP_OPTION_CONTROL_START -->
+<section id="pipOptionalControl" style="margin:16px 0;padding:12px;border:1px solid #8896a6;border-radius:12px">
+  <strong>🪟 PiP補助機能（独立・取り外し可能）</strong>
+  <p id="pipOptionalStatus" aria-live="polite" style="margin:8px 0"></p>
+  <button id="pipOptionalToggle" type="button">PiPを無効化</button>
+  <p style="font-size:.8rem;opacity:.85;margin:8px 0 0">無効化するとPiPの制御プログラムは読み込まれません。メインプレーヤーとチャプター・☆記録はそのままです。再有効化もできます。GitHub上のファイル自体は削除しません。</p>
+</section>
+<!-- PIP_OPTION_CONTROL_END --></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
 // Keep only the small theme preference; never store MP3 audio.
 const darkModeToggle=document.getElementById('darkMode');
@@ -2646,6 +2653,41 @@ paint();
 })();
 </script>
 <!-- PIP_ADDON_SCRIPT_START -->
-<script src="pip-addon/pip.js" defer></script>
+<script>
+/* OPTIONAL PIP LOADER: separate from core player and removable. */
+(function(){
+  'use strict';
+  var key='elp-pip-addon-disabled-v1';
+  var off=false;
+  try{off=localStorage.getItem(key)==='1';}catch(e){}
+  var control=document.getElementById('pipOptionalToggle');
+  var status=document.getElementById('pipOptionalStatus');
+  function draw(){
+    status.textContent=off?'PiPは無効です。通常プレーヤーだけ動作します。':'PiPは有効です。下部のPiP補助機能から起動できます。';
+    control.textContent=off?'PiPを再有効化':'PiPを無効化（機能パージ）';
+  }
+  draw();
+  control.addEventListener('click',function(){
+    var next=!off;
+    if(next){
+      var panel=document.getElementById('pipTrialPanel');
+      var video=panel&&panel.querySelector('video');
+      if(video && (document.pictureInPictureElement===video || video.webkitPresentationMode==='picture-in-picture')){
+        status.textContent='先にPiP小窓を終了してください。';
+        return;
+      }
+    }
+    try{localStorage.setItem(key,next?'1':'0');}catch(e){
+      status.textContent='設定を保存できませんでした。Safariの保存設定を確認してください。';return;
+    }
+    location.reload();
+  });
+  if(off)return;
+  var script=document.createElement('script');
+  script.src='pip-addon/pip.js';
+  script.onerror=function(){status.textContent='PiPを読み込めません。pip-addonフォルダの配置を確認してください。';};
+  document.body.appendChild(script);
+})();
+</script>
 <!-- PIP_ADDON_SCRIPT_END -->
 </body></html>
