@@ -752,6 +752,10 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
 .pip-safari-entry{padding:10px;margin:10px 0 14px;border-radius:12px;background:#e4edfc;display:flex;flex-direction:column;gap:5px}.pip-safari-entry a{display:block;text-decoration:none;color:#194b98;font-weight:750}.pip-safari-entry small{color:#48617d;font-size:11px}body.dark-mode .pip-safari-entry{background:#233d62}body.dark-mode .pip-safari-entry a{color:#d2e6ff}body.dark-mode .pip-safari-entry small{color:#b3cbed}#pipSafariNotice{font-weight:700;padding:8px;border-radius:8px;background:#dceaf8}.dark-mode #pipSafariNotice{background:#263c58}
 
 /* Production PiP: compact secondary accordion, outside the core player controls. */
+#pipOptionsShell>.pip-addon-body{margin:8px 0 0}
+#pipOptionsShell #pipOptionalToggle{min-height:40px;font-size:13px}
+.backup-restore-panel select{background:#fff;color:#17243b;border:1px solid #afc2de;border-radius:8px}
+body.dark-mode .backup-restore-panel select{background:#203653;color:#fff}
 .pip-addon-shell{margin:18px 0 4px;border:1px solid #8ea6be;border-radius:12px;padding:8px 12px;background:transparent}
 .pip-addon-shell>summary{cursor:pointer;font-weight:650;padding:6px 2px}
 .pip-addon-shell .pip-trial{margin:8px 0 0}
@@ -772,7 +776,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
     <input aria-label="教材フォルダを選択" directory="" id="lessonFolder" multiple="" type="file" webkitdirectory=""/>
 </label>
 <p class="lesson-help">「English MP3」を選んだ後は、画面上部の「教材フォルダ」プルダウンで教材A・教材Bなどを切り替えられます。教材Aだけを直接選ぶこともできます。各教材の直下のMP3だけを読み込み、「未使用」などの下位フォルダは除外します。保存するのは並び順だけで、MP3本体は保存しません。</p>
-</div><div aria-live="polite" class="status" id="status" role="status">教材ごとの最大音源数は3〜99件（3件刻み）。音源のタップは切り替えのみで、自動再生しません。</div><div class="trackendsettings"><div class="trackendtitle">音源全体の再生モード</div><div class="trackmode-row"><button aria-label="音源全体の再生モードを切り替え" class="trackmodebtn" id="trackEndMode" title="再生モードを切り替え" type="button">🔂 1音源リピート</button><p aria-live="polite" class="trackendhint" id="trackModeHint">現在のMP3を先頭から繰り返します。</p></div><p class="trackendhint trackmode-priority">A-B・チャプターリピートが有効ならそちらを優先。</p></div><section class="section settings-card chapter-record-manager-settings"><h2>チャプター記録の確認</h2>
+</div><div aria-live="polite" class="status" id="status" role="status">選択した教材の音源はすべて表示します。音源のタップは切り替えのみで、自動再生しません。</div><div class="trackendsettings"><div class="trackendtitle">音源全体の再生モード</div><div class="trackmode-row"><button aria-label="音源全体の再生モードを切り替え" class="trackmodebtn" id="trackEndMode" title="再生モードを切り替え" type="button">🔂 1音源リピート</button><p aria-live="polite" class="trackendhint" id="trackModeHint">現在のMP3を先頭から繰り返します。</p></div><p class="trackendhint trackmode-priority">A-B・チャプターリピートが有効ならそちらを優先。</p></div><section class="section settings-card chapter-record-manager-settings"><h2>チャプター記録の確認</h2>
 <div aria-label="チャプター記録の個別管理" class="record-manager">
 <div class="record-manager-title">チャプター記録の確認 <span class="record-count" id="recordIssueCount">未確認</span></div>
 <p class="lesson-help">選択・解析したMP3のみ照合します。未解析の音源は「未確認」です。不一致の際は自動上書きしません。</p>
@@ -794,8 +798,8 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
 <p class="lesson-help">教材ごとの音源名・配置順を端末に記憶します。同じ教材内の1ファイル入れ替えも自動保存します。MP3本体やiCloud上のファイルは変更しません。</p>
 <div class="memory-reset-row"><button id="resetCurrentLesson" type="button">現在の教材の記憶をリセット</button><button class="reset-all" id="resetAllLessons" type="button">全教材の記憶をリセット</button></div>
 <p class="lesson-help">確認後に記憶情報を削除します。現在読み込んでいる音声は再生を継続できます。</p>
-</section><section class="section lesson-capacity-settings settings-card">
-<h2>教材フォルダごとの最大音源数</h2>
+</section><section class="section lesson-capacity-settings settings-card" hidden>
+<h2>（旧版互換）教材フォルダごとの最大音源数</h2>
 <label class="advanced-lesson-label" for="advancedLessonChoice">教材フォルダを選択</label>
 <select aria-label="詳細設定で教材フォルダを選択" disabled="" id="advancedLessonChoice"><option value="">先に English MP3 を選択してください</option></select>
 <div class="lesson-limit-row"><label for="lessonCapacity">この教材の最大音源数</label>
@@ -823,7 +827,17 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
 <div class="navigation-buttons"><button aria-label="前の音源、または現在の音源の先頭へ" id="prevTrack" type="button">⏮ <span>前の音源</span></button><button aria-label="次の音源へ" id="nextTrack" type="button">⏭ <span>次の音源</span></button></div></div></details></section><section class="section control-config-item" data-control-id="jump"><details class="control-disclosure"><summary class="control-disclosure-title">細かい巻き戻し・早送り</summary><div class="control-disclosure-body"><div class="grid"><button data-jump="-0.5" disabled="">−0.5秒</button><button data-jump="-1" disabled="">−1秒</button><button data-jump="-2" disabled="">−2秒</button><button data-jump="-3" disabled="">−3秒</button><button data-jump="-5" disabled="">−5秒</button><button data-jump="1" disabled="">＋1秒</button></div></div></details></section></div>
 
 <details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section settings-card chapter-records-settings"><h2>チャプター登録・バックアップ</h2>
-<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button id="exportChapterStars" type="button">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">☆とチャプター位置はこの端末に自動保存。必要なときだけ日付付きJSONを English MP3／学習記録／ に保存すると、次回フォルダ選択時に読み込めます。</span></div></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option selected="" value="0.5">0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
+<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button id="exportChapterStars" type="button">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">チャプター・☆登録は端末内に自動保存します。上のボタンで全音源分を日付付きJSONに書き出せます。以前のJSONは上書きせず残してください。</span></div>
+<details class="backup-restore-panel" style="margin-top:12px;padding:10px;border:1px solid #c6d5ea;border-radius:12px">
+<summary style="font-weight:700;cursor:pointer">過去のJSONを選んで復元</summary>
+<p class="lesson-help">複数の日時付きJSONをまとめて選択し、復元したい日付を選べます。JSONに含まれない音源の記録は保持します。</p>
+<label class="pick" style="position:relative">📂 JSONファイルを選択（複数可）<input id="backupJsonFiles" type="file" accept=".json,application/json" multiple></label>
+<label style="display:block;margin-top:8px;font-size:13px">復元するバックアップ日時
+<select id="backupJsonDate" style="display:block;width:100%;min-height:42px;margin-top:4px" disabled><option value="">先にJSONを選択</option></select></label>
+<p id="backupJsonPreview" class="lesson-help" aria-live="polite">読み込み前です。</p>
+<button id="backupJsonRestore" type="button" disabled>選んだ日時の記録を復元</button>
+<p class="lesson-help">復元前に現在の全記録を安全用JSONとして書き出します。確認後、選択したJSONに含まれる音源だけを置き換えます。音源の読み込みは必要に応じてやり直してください。</p>
+</details></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option selected="" value="0.5">0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
 <section class="section controlprefs settings-card"><h2>再生ボタン左右2個ずつの設定</h2><div class="prefrow four-prefs"><label>左端 <select aria-label="左端ボタンの動作" id="trackLeftAction"></select></label><label>再生の左 <select aria-label="再生ボタン左の動作" id="leftJump"></select></label><label>再生の右 <select aria-label="再生ボタン右の動作" id="rightJump"></select></label><label>右端 <select aria-label="右端ボタンの動作" id="trackRightAction"></select></label></div><div class="chapterhelp">音源切り替えは一時停止、チャプター移動はその位置から再生します。</div></section>
 <section class="section pitchsettings settings-card"><h2>ピッチ補正</h2><label class="pitchoption"><input checked="" id="preservePitch" type="checkbox"/> 声の高さを維持（ピッチ補正）</label><div aria-live="polite" class="pitchhint" id="pitchHint"></div></section>
 <section class="section settings-card">
@@ -853,12 +867,13 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
 <div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
 </section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p><!-- PIP_OPTION_CONTROL_START -->
-<section id="pipOptionalControl" style="margin:16px 0;padding:12px;border:1px solid #8896a6;border-radius:12px">
-  <strong>🪟 PiP補助機能（v26・内蔵型）</strong>
-  <p id="pipOptionalStatus" aria-live="polite" style="margin:8px 0"></p>
-  <button id="pipOptionalToggle" type="button">PiPを無効化</button>
-  <p style="font-size:.8rem;opacity:.85;margin:8px 0 0">無効化するとPiPの制御プログラムは起動しません。メインプレーヤーとチャプター・☆記録はそのままです。再有効化もできます。GitHub上のファイル自体は削除しません。</p>
-</section>
+<details id="pipOptionsShell" class="pip-addon-shell" style="margin-top:16px">
+  <summary>🪟 PiP補助機能</summary>
+  <div id="pipOptionalControl" style="padding:8px 0">
+    <button id="pipOptionalToggle" type="button">PiPを無効化</button>
+    <p id="pipOptionalStatus" aria-live="polite" style="font-size:12px;margin:8px 0"></p>
+  </div>
+</details>
 <!-- PIP_OPTION_CONTROL_END --></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
 // Keep only the small theme preference; never store MP3 audio.
@@ -918,9 +933,8 @@ const ALLOWED_LESSON_CAPACITIES=Array.from({length:33},(_,i)=>(i+1)*3);
 function readLessonCapacities(){try{const obj=JSON.parse(localStorage.getItem(LESSON_CAPACITY_KEY)||'{}');return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{}}catch(e){return {}}}
 let lessonCapacities=readLessonCapacities();
 function lessonCapacity(name){
- const value=Number(lessonCapacities[name]);
- if(!Number.isFinite(value)||value<=0)return 12;
- return Math.max(3,Math.min(99,Math.round(value/3)*3));
+ // No artificial limit: load all MP3 files directly inside the chosen lesson.
+ return lessonFiles.get(name)?.length||0;
 }
 function saveLessonCapacity(name,limit){
  lessonCapacities[name]=limit;
@@ -1232,6 +1246,85 @@ $('#exportChapterStars').addEventListener('click',()=>{
  setTimeout(()=>URL.revokeObjectURL(url),60000);
  $('#starRecordStatus').textContent=`日付付きJSONの保存操作を開始しました。ファイルアプリで English MP3／学習記録／ に保存してください（元のJSONは自動更新されません）。`;
 });
+// Restore from a manually selected dated JSON snapshot (never auto-select the newest).
+// LocalStorage remains primary; JSON provides explicit, date-selectable safety backups.
+let backupJsonCandidates=[];
+function chapterBackupSnapshot(){
+ const entries=Object.values(chapterStarDatabase).filter(e=>e&&(Array.isArray(e.starts)||e.chapters?.length));
+ return {format:'elp-chapter-bookmarks-v2',version:2,exportedAt:new Date().toISOString(),entries,history:chapterRecordHistory};
+}
+function downloadBackupSnapshot(payload,prefix){
+ const d=new Date();
+ const stamp=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')+'_'+
+  [d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join('-');
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=prefix+stamp+'.json';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function describeBackup(){
+ const idx=Number($('#backupJsonDate').value),item=backupJsonCandidates[idx];
+ $('#backupJsonRestore').disabled=!item;
+ if(!item){$('#backupJsonPreview').textContent='日付付きJSONを選択してください。';return}
+ const n=item.data.entries.length;
+ const valid=item.data.entries.filter(e=>typeof e?.name==='string'&&Number.isFinite(e.size)&&Array.isArray(e.chapters)).length;
+ $('#backupJsonPreview').textContent=`${item.file.name} / 保存日 ${item.dateLabel} / 全${n}件（復元可能 ${valid}件）。現在の記録は安全用に書き出してから復元します。`;
+}
+$('#backupJsonFiles').addEventListener('change',async event=>{
+ const picked=[...(event.target.files||[])];backupJsonCandidates=[];
+ const picker=$('#backupJsonDate');picker.replaceChildren();
+ for(const file of picked){
+  try{
+   const data=JSON.parse(await file.text());
+   if(!data||!['elp-chapter-bookmarks-v2','elp-chapter-stars-v1'].includes(data.format)||!Array.isArray(data.entries))continue;
+   const parsed=Date.parse(data.exportedAt||'');
+   const dateLabel=Number.isFinite(parsed)?new Date(parsed).toLocaleString('ja-JP'):file.name;
+   backupJsonCandidates.push({file,data,dateLabel,sortAt:Number.isFinite(parsed)?parsed:0});
+  }catch(e){}
+ }
+ backupJsonCandidates.sort((a,b)=>b.sortAt-a.sortAt||b.file.name.localeCompare(a.file.name));
+ backupJsonCandidates.forEach((item,i)=>{
+  const option=document.createElement('option');option.value=String(i);
+  option.textContent=`${item.dateLabel}（${item.data.entries.length}音源）`;
+  picker.append(option);
+ });
+ picker.disabled=!backupJsonCandidates.length;
+ if(backupJsonCandidates.length)picker.value='0';
+ describeBackup();
+ if(picked.length&&!backupJsonCandidates.length)$('#backupJsonPreview').textContent='有効なチャプターバックアップJSONを読み込めませんでした。';
+});
+$('#backupJsonDate').addEventListener('change',describeBackup);
+$('#backupJsonRestore').addEventListener('click',()=>{
+ const item=backupJsonCandidates[Number($('#backupJsonDate').value)];if(!item)return;
+ const incoming=item.data.entries.filter(e=>typeof e?.name==='string'&&Number.isFinite(e.size)&&Array.isArray(e.chapters)
+  &&(!Array.isArray(e.starts)||validChapterSnapshot(e,e.duration)));
+ if(!incoming.length){$('#backupJsonPreview').textContent='復元できる記録がありません。';return}
+ const existingCount=Object.keys(chapterStarDatabase).length;
+ if(!confirm(`「${item.dateLabel}」のバックアップを復元しますか？\n対象：${incoming.length}音源\n現在：${existingCount}音源\n対象外の音源は残します。\n続行すると、現在の記録を日付付きJSONに書き出します。`))return;
+ // Always create a download of the pre-restore data first. Never wipe all entries.
+ downloadBackupSnapshot(chapterBackupSnapshot(),'chapter-records-BEFORE-RESTORE-');
+ const next={...chapterStarDatabase};
+ const now=new Date().toISOString();
+ for(const entry of incoming){
+  const key=JSON.stringify([entry.name,entry.size]);
+  if(next[key]){
+   const rows=Array.isArray(chapterRecordHistory[key])?chapterRecordHistory[key]:[];
+   rows.unshift({at:now,reason:'JSON復元前の退避',record:JSON.parse(JSON.stringify(next[key]))});
+   chapterRecordHistory[key]=rows.slice(0,5);
+  }
+  next[key]=JSON.parse(JSON.stringify(entry));
+ }
+ try{
+  localStorage.setItem(CHAPTER_STAR_KEY,JSON.stringify(next));
+ }catch(e){
+  $('#backupJsonPreview').textContent='端末内の保存容量が不足しています。復元は中止しました。安全用JSONを保管してください。';
+  return;
+ }
+ chapterStarDatabase=next;
+ saveChapterHistory();updateChapterStarCount();
+ $('#backupJsonPreview').textContent=`${item.dateLabel} から${incoming.length}音源分を復元しました。対象外の記録は保持しました。教材フォルダを再選択すると反映されます。`;
+ msg(`バックアップから${incoming.length}音源分を復元しました。現在の設定は安全用JSONとして書き出しました。`);
+});
 // Compare the on-device chapter analysis with the saved record per MP3.
 // A mismatch never mutates the authoritative saved starts, ends or stars.
 function compareChapterRecords(saved,detected,duration,silence){
@@ -1452,12 +1545,11 @@ function loadLesson(name){
   return ai-bi||a.name.localeCompare(b.name,'ja',{numeric:true});
  });
  clearLoadedTracks();
- const limit=lessonCapacity(name);
+ const limit=sorted.length;
  tracks.length=limit;tracks.fill(null);
  rebuildSlots(limit);
- $('#lessonCapacity').disabled=false;
- $('#lessonCapacity').value=String(limit);
- const chosen=sorted.slice(0,limit);
+ $('#lessonCapacity').disabled=true;
+ const chosen=sorted;
  chosen.forEach((f,i)=>{
   tracks[i]={name:f.name,url:URL.createObjectURL(f),position:0,A:null,B:null,repeat:false,chapterRepeat:false,selectedChapter:0,chapters:null,chapterEnds:[],file:f,lesson:name,fileKey:lessonFileKey(f)};
  });
@@ -1465,13 +1557,13 @@ function loadLesson(name){
  $('#advancedLessonChoice').value=name;
  if(chosen.length)loadSlot(0,true,false);else draw();updateChapterRecordManager();
  rememberCurrentLesson();
- msg(`${name}：${chosen.length}音源を読み込みました${sorted.length>tracks.length?`（先頭${tracks.length}件／全${sorted.length}件）`:''}。未使用フォルダ内は除外しています。`);
+ msg(`${name}：${chosen.length}音源をすべて読み込みました。未使用フォルダ内は除外しています。`);
 }
 async function onLessonFolderSelected(event){
  const list=[...(event.target.files||[])];event.target.value='';
  if(!list.length)return;
  // Read optional user-maintained star bookmark JSON found in the selected folder tree.
- await importChapterStarFile(list);
+ // Date-selectable JSON restore is manual; folder selection must not silently replace stored chapter records.
  const grouped=new Map();
  for(const f of list){
   if(!/\.mp3$/i.test(f.name))continue;
@@ -2685,8 +2777,8 @@ paint();
  'use strict';
  const container=document.querySelector('main');
  if(!container || !window.__elpPipBridge)return;
- const pipMarkup = '<details class="pip-addon-shell" id="pipAddonShell"><summary>🪟 PiP補助機能（Safari・チャプター移動）</summary><section class="pip-trial" id="pipTrialPanel" aria-label="PiP補助機能">\n  <h2>🪟 PiP小窓再生（Safari・16:9・チャプター専用）</h2>\n  <p><strong>PDFを全画面で読みながら、PiPの小窓で音声操作を試せます。</strong> まずSafariの通常タブでMP3を読み込み、PiPを起動してから「ファイル」アプリなどでPDFを開きます。ホーム画面版ではPiPが動作しない場合があります。</p>\n  <div class="pip-pdf-guide"><strong>Safari用・16:9横長PiP</strong>\n    <p>小窓はiPhone上で2本指でつまむ／広げる操作で縮小・拡大できます。位置はドラッグ、左右端へのスワイプで一時的に隠せます。</p>\n    <p><strong>ホーム画面アプリではなく、Safariのアドレスバーがある通常タブ</strong>で開いてください。</p>\n  </div>\n  <p id="pipSafariNotice" role="status" aria-live="polite">起動環境を確認しています。</p>\n  <video class="pip-experiment-preview" id="pipTrialVideo" playsinline webkit-playsinline preload="metadata" src="pip-240m.mp4" controls aria-label="PiP小窓用動画"></video>\n  <div><button type="button" id="pipStart">SafariでPiP小窓を開始（16:9）</button><button type="button" id="pipStop">小窓を終了</button></div>\n  <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>\n  <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>\n  <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>\n  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">PiPの前後10秒は再生中・停止中ともチャプター移動専用です。方向不明の通知は無視します。シークバーはMP3の位置と一致しない場合があります。外部リモコンの音源送りは従来の処理を維持します。チャプター記録は通常版の保存先を使用します。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>\n  <p>PiPの±10秒ボタンは再生中・停止中とも前後チャプター移動として扱います。音源は切り替えません。外部リモコンの音源操作は従来の処理を維持します。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。PiPの操作によって音源を変更しません。</p>\n</section></details>';
- container.insertAdjacentHTML('beforeend',pipMarkup);
+ const pipMarkup = '<section class="pip-addon-body" id="pipAddonShell"><section class="pip-trial" id="pipTrialPanel" aria-label="PiP補助機能">\n  <h2>🪟 PiP小窓再生（Safari・16:9・チャプター専用）</h2>\n  <p><strong>PDFを全画面で読みながら、PiPの小窓で音声操作を試せます。</strong> まずSafariの通常タブでMP3を読み込み、PiPを起動してから「ファイル」アプリなどでPDFを開きます。ホーム画面版ではPiPが動作しない場合があります。</p>\n  <div class="pip-pdf-guide"><strong>Safari用・16:9横長PiP</strong>\n    <p>小窓はiPhone上で2本指でつまむ／広げる操作で縮小・拡大できます。位置はドラッグ、左右端へのスワイプで一時的に隠せます。</p>\n    <p><strong>ホーム画面アプリではなく、Safariのアドレスバーがある通常タブ</strong>で開いてください。</p>\n  </div>\n  <p id="pipSafariNotice" role="status" aria-live="polite">起動環境を確認しています。</p>\n  <video class="pip-experiment-preview" id="pipTrialVideo" playsinline webkit-playsinline preload="metadata" src="pip-240m.mp4" controls aria-label="PiP小窓用動画"></video>\n  <div><button type="button" id="pipStart">SafariでPiP小窓を開始（16:9）</button><button type="button" id="pipStop">小窓を終了</button></div>\n  <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>\n  <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>\n  <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>\n  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">PiPの前後10秒は再生中・停止中ともチャプター移動専用です。方向不明の通知は無視します。シークバーはMP3の位置と一致しない場合があります。外部リモコンの音源送りは従来の処理を維持します。チャプター記録は通常版の保存先を使用します。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>\n  <p>PiPの±10秒ボタンは再生中・停止中とも前後チャプター移動として扱います。音源は切り替えません。外部リモコンの音源操作は従来の処理を維持します。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。PiPの操作によって音源を変更しません。</p>\n</section></section>';
+ document.getElementById('pipOptionalControl').insertAdjacentHTML('beforeend',pipMarkup);
 })();
 
 (()=>{'use strict';
@@ -3221,8 +3313,8 @@ document.getElementById('pipTrialPlay').addEventListener('click',()=>{if(!bridge
   var code=document.getElementById('elpPipEmbeddedSource');
   var mounted=false;
   function draw(){
-    status.textContent=off?'PiPは無効です。通常プレーヤーだけ動作します。':'PiPは有効です。起動欄を確認しています…';
-    control.textContent=off?'PiPを再有効化':'PiPを無効化（機能パージ）';
+    status.textContent=off?'OFF：通常プレーヤーだけ動作します。':'ON：PiPを利用できます。';
+    control.textContent=off?'PiPを有効にする':'PiPを無効にする';
   }
   function mount(){
     if(mounted)return;
@@ -3238,8 +3330,8 @@ document.getElementById('pipTrialPlay').addEventListener('click',()=>{if(!bridge
       document.body.appendChild(script);
       mounted=!!document.getElementById('pipTrialPanel');
       if(!mounted){status.textContent='PiP起動欄を作成できませんでした。ページの更新を確認してください。';return;}
-      status.textContent='PiPを有効にしました。すぐ下の「PiP補助機能（Safari・チャプター移動）」を開いてください。';
-      var panel=document.getElementById('pipAddonShell');
+      status.textContent='PiPが有効です。下の起動ボタンを使ってください。';
+      var panel=document.getElementById('pipOptionsShell');
       if(panel)panel.open=true;
     }catch(e){status.textContent='PiP起動エラー: '+String(e&&e.message||e);}
   }
