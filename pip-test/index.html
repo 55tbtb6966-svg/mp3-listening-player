@@ -854,7 +854,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v16は停止中の音源切替後にPiP動画の時計を原則維持し、同じシークが繰り返された場合のみ1回再配置します。通常プレーヤーへの変更はありません。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v17はv16の停止中音源切替を維持し、再生中の戻るのみ「1回で現在チャプター先頭、素早い2回目で前チャプター」に変更しています。通常プレーヤーへの変更はありません。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
   <p>PiPの±10秒ボタンは外部リモコンと同じ操作（再生中は前後チャプター、停止中は前後音源）への変換を試みます。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
 </section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
@@ -2579,22 +2579,33 @@ if('mediaSession' in navigator){
  fileInput.addEventListener('change',()=>queueMicrotask(updateMediaSession));
  updateMediaSession();
 }
+// PiP only: first back press restarts the current chapter; additional quick
+// presses walk back one chapter per press.  Native PiP events can arrive later
+// than a normal in-page tap, so a slightly longer window is required.
+const PIP_PREVIOUS_REPEAT_MS=1800;
 let pipPreviousTarget=-1,pipPreviousAt=0,pipPreviousTrack=null;
 function pipBackwardChapter(){
- // PiP-only: one press moves to the previous chapter. For consecutive presses,
- // use the last chosen chapter even if a very short chapter already played past.
  const t=currentTrack(),cs=t?.chapters||[];
  if(!ready||!cs.length)return {ok:false};
- if(starOnly){chapterMove(-1);return {ok:true,star:true}}
- const pos=audio.currentTime, now=performance.now();
- let idx=0;for(let j=0;j<cs.length;j++){if(cs[j]<=pos+0.05)idx=j;else break}
- const chained=(pipPreviousTrack===t&&pipPreviousTarget>=0&&now-pipPreviousAt<7000);
- const from=chained?Math.min(idx,pipPreviousTarget):idx;
- const to=Math.max(0,from-1);
- pipPreviousTarget=to;pipPreviousTrack=t;pipPreviousAt=now;
- studyReset();t.selectedChapter=to;chapterFollow=false;
- audio.currentTime=cs[to];draw();maybeDrawChapters(true);
- return {ok:true,from:idx,to:to+1,at:cs[to],chained};
+ const now=performance.now(),pos=audio.currentTime;
+ let idx=0;
+ for(let j=0;j<cs.length;j++){if(cs[j]<=pos+0.05)idx=j;else break}
+ const chained=(pipPreviousTrack===t&&pipPreviousTarget>=0&&now-pipPreviousAt<=PIP_PREVIOUS_REPEAT_MS);
+ let target=idx;
+ if(starOnly){
+  // Maintain bookmarked-chapter ordering in ☆-only mode.
+  const starred=savedChapterIndices(t);
+  if(!starred.length)return {ok:false,reason:'no-stars'};
+  const candidates=starred.filter(i=>i<=idx);
+  target=candidates.length?candidates[candidates.length-1]:starred[0];
+  if(chained){const previous=starred.filter(i=>i<pipPreviousTarget);target=previous.length?previous[previous.length-1]:starred[0]}
+ }else if(chained){
+  target=Math.max(0,pipPreviousTarget-1);
+ }
+ pipPreviousTarget=target;pipPreviousTrack=t;pipPreviousAt=now;
+ studyReset();t.selectedChapter=target;chapterFollow=false;
+ audio.currentTime=cs[target];draw();maybeDrawChapters(true);
+ return {ok:true,from:idx+1,to:target+1,at:cs[target],chained};
 }
 function pipResetPrevious(){pipPreviousTarget=-1;pipPreviousAt=0;pipPreviousTrack=null;}
 
@@ -2978,7 +2989,7 @@ function pipChanged(){
   window.__elpPipActive=true;
   closing=false;generation++;
   trace('PiP','表示開始');previousSeektoTarget=NaN;previousSeektoAt=0;registerPiPActions();pausedNavSettleUntil=0;pushAudioPosition(true);updatePlaybackFromAudio();
-  say('PiP v16試験版：正常な音源移動は維持し、停止中のPiPシーク停滞時のみ1回復旧を試します。');
+  say('PiP v17試験版：戻る1回で現チャプター先頭、素早い2回目で前チャプターに移動します。');
  }else{
   window.__elpPipActive=false;
   closing=true;generation++;
