@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
-<!-- English MP3 Player: optional detachable PiP addon v25 --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
+<!-- English MP3 Player v28: PiP collapsed, page top, backup in source details --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}main{max-width:650px;margin:10px auto 40px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px #152c4b12}h1{font-size:21px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}button,input,select{font:inherit}button{border:0;border-radius:13px;min-height:49px;padding:10px 8px;background:#e8eef8;color:#18345b;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(.9)}button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid #88aaf6;outline-offset:2px}.top{background:#fff;padding:12px 0;border-bottom:1px solid #e4eaf4}.playrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:9px;align-items:center}.play{background:#2059d4;color:#fff;min-height:104px;font-size:24px;border-radius:22px;box-shadow:0 5px 14px #2059d43b}.rew{min-height:82px;font-size:16px}.smallhint{font-size:12px;color:#536680;text-align:center;margin:7px 0 0}.now{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}.times{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#2059d4;margin:9px 0;min-height:25px}.section{margin-top:16px}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot{min-height:61px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;font-size:14px}.slot span{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}.slot small{font-size:10px;font-weight:500;color:#64748b}.slot.active{background:#dce8ff;outline:2px solid #2157cb;color:#153d92}.pick{position:relative;display:block;overflow:hidden;text-align:center;background:#245dce;color:#fff;border-radius:13px;padding:15px 8px;font-weight:700;margin-top:9px;min-height:52px}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:100px;cursor:pointer}.clearall{display:block;width:auto;min-height:40px;margin:8px 0 0 auto;padding:8px 12px;font-size:12px;font-weight:600;background:#fff0ef;color:#a42617;border:1px solid #f2c8c4}.status{font-size:13px;color:#52617a;line-height:1.5;padding:9px;background:#f4f6fa;border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a42617}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:14px}.speedrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.speedrow select{padding:11px;border:1px solid #c0cce0;border-radius:10px;background:white}.ab{background:#f3f7ff;border:1px solid #d1def5;padding:13px;border-radius:15px}.ab .grid{margin:8px 0}.abstate{font-size:13px;line-height:1.6;color:#425677;margin-top:8px}.activeAB{background:#2059d4;color:white}.note{font-size:12px;color:#64748b;line-height:1.7;margin:16px 0 0}@media(max-width:370px){main{padding:12px}.play{font-size:21px}.rew{font-size:14px}.grid button{font-size:12px;padding:8px 3px}}
 .prefrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prefrow label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.prefrow select{min-width:0;padding:10px;border:1px solid #bac8de;border-radius:10px;background:white;font-size:16px}.controlprefs{margin-top:14px}.play{min-height:116px;font-size:26px}.rew{min-height:88px}.slots .slot{font-size:11px}
 .chapters{margin-top:12px}.chapterbar{display:flex;gap:3px;overflow-x:auto;padding:5px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}.chapter{flex:0 0 54px;min-width:54px;min-height:46px;background:#edf2fa;border:1px solid #d4e0f2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;scroll-snap-align:start}.chapter strong{font-size:12px}.chapter small{font-size:10px;font-variant-numeric:tabular-nums}.chapter.selected{background:linear-gradient(90deg,var(--chapter-fill,#6f9df3) 0 calc(var(--chapter-progress,0) * 100%),var(--chapter-base,#dce8ff) calc(var(--chapter-progress,0) * 100%) 100%);border:2px solid #2059d4}.chapteropts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}.chapteropts select{font-size:16px;padding:7px;border:1px solid #c4d1e4;border-radius:8px}.chapteractions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterrepeat{display:flex;align-items:center;gap:10px;margin:9px 0}.chapterrepeat button{flex:1}.chapterrepeat button.on{background:#2059d4;color:white}.chapterhelp{font-size:12px;color:#5b6a7d;margin:6px 0}
@@ -761,7 +761,21 @@ body.dark-mode .backup-restore-panel select{background:#203653;color:#fff}
 .pip-addon-shell .pip-trial{margin:8px 0 0}
 
 </style>
-<!-- PIP_ADDON_CSS_END --><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
+<!-- PIP_ADDON_CSS_END --><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/><script>
+// Page reloads always start at the player header, never at the PiP controls.
+(function(){
+  try { if ('scrollRestoration' in history) history.scrollRestoration='manual'; } catch(e) {}
+  function goTop(){ try{window.scrollTo(0,0);}catch(e){} }
+  window.addEventListener('pageshow',function(){
+    var pip=document.getElementById('pipOptionsShell');
+    if(pip) pip.open=false;
+    goTop();
+    requestAnimationFrame(goTop);
+  });
+  window.addEventListener('load',goTop);
+  window.addEventListener('beforeunload',goTop);
+})();
+</script></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
 <input aria-label="前回の教材フォルダを再選択" directory="" id="quickLessonFolder" multiple="" type="file" webkitdirectory=""/>
@@ -776,7 +790,18 @@ body.dark-mode .backup-restore-panel select{background:#203653;color:#fff}
     <input aria-label="教材フォルダを選択" directory="" id="lessonFolder" multiple="" type="file" webkitdirectory=""/>
 </label>
 <p class="lesson-help">「English MP3」を選んだ後は、画面上部の「教材フォルダ」プルダウンで教材A・教材Bなどを切り替えられます。教材Aだけを直接選ぶこともできます。各教材の直下のMP3だけを読み込み、「未使用」などの下位フォルダは除外します。保存するのは並び順だけで、MP3本体は保存しません。</p>
-</div><div aria-live="polite" class="status" id="status" role="status">選択した教材の音源はすべて表示します。音源のタップは切り替えのみで、自動再生しません。</div><div class="trackendsettings"><div class="trackendtitle">音源全体の再生モード</div><div class="trackmode-row"><button aria-label="音源全体の再生モードを切り替え" class="trackmodebtn" id="trackEndMode" title="再生モードを切り替え" type="button">🔂 1音源リピート</button><p aria-live="polite" class="trackendhint" id="trackModeHint">現在のMP3を先頭から繰り返します。</p></div><p class="trackendhint trackmode-priority">A-B・チャプターリピートが有効ならそちらを優先。</p></div><section class="section settings-card chapter-record-manager-settings"><h2>チャプター記録の確認</h2>
+</div><div aria-live="polite" class="status" id="status" role="status">選択した教材の音源はすべて表示します。音源のタップは切り替えのみで、自動再生しません。</div><div class="trackendsettings"><div class="trackendtitle">音源全体の再生モード</div><div class="trackmode-row"><button aria-label="音源全体の再生モードを切り替え" class="trackmodebtn" id="trackEndMode" title="再生モードを切り替え" type="button">🔂 1音源リピート</button><p aria-live="polite" class="trackendhint" id="trackModeHint">現在のMP3を先頭から繰り返します。</p></div><p class="trackendhint trackmode-priority">A-B・チャプターリピートが有効ならそちらを優先。</p></div><section class="section settings-card chapter-records-settings"><h2>チャプター記録・JSONバックアップ</h2>
+<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button id="exportChapterStars" type="button">現在の全チャプター・☆をJSON保存</button><span class="record-hint" id="starRecordStatus">編集内容は端末内へ自動保存されます。必要なときにボタンを押すと、全音源の記録を日時付きJSONとして書き出します。過去のJSONは上書きせず保管してください。</span></div>
+<details class="backup-restore-panel" style="margin-top:12px;padding:10px;border:1px solid #c6d5ea;border-radius:12px">
+<summary style="font-weight:700;cursor:pointer">過去のJSONを選んで復元</summary>
+<p class="lesson-help">複数の日時付きJSONをまとめて選択し、復元したい日付を選べます。JSONに含まれない音源の記録は保持します。</p>
+<label class="pick" style="position:relative">📂 JSONファイルを選択（複数可）<input id="backupJsonFiles" type="file" accept=".json,application/json" multiple></label>
+<label style="display:block;margin-top:8px;font-size:13px">復元するバックアップ日時
+<select id="backupJsonDate" style="display:block;width:100%;min-height:42px;margin-top:4px" disabled><option value="">先にJSONを選択</option></select></label>
+<p id="backupJsonPreview" class="lesson-help" aria-live="polite">読み込み前です。</p>
+<button id="backupJsonRestore" type="button" disabled>選んだ日時の記録を復元</button>
+<p class="lesson-help">復元前に現在の全記録を安全用JSONとして書き出します。確認後、選択したJSONに含まれる音源だけを置き換えます。音源の読み込みは必要に応じてやり直してください。</p>
+</details></section><section class="section settings-card chapter-record-manager-settings"><h2>チャプター記録の確認</h2>
 <div aria-label="チャプター記録の個別管理" class="record-manager">
 <div class="record-manager-title">チャプター記録の確認 <span class="record-count" id="recordIssueCount">未確認</span></div>
 <p class="lesson-help">選択・解析したMP3のみ照合します。未解析の音源は「未確認」です。不一致の際は自動上書きしません。</p>
@@ -793,12 +818,12 @@ body.dark-mode .backup-restore-panel select{background:#203653;color:#fff}
 <div class="record-history-actions"><button disabled="" id="recordUndo" type="button">このMP3の直前の記録に戻す</button><span class="lesson-help" id="recordHistoryInfo">変更履歴はMP3ごとに保存します。</span></div>
 </div>
 </section>
-<section class="section lesson-memory-settings settings-card">
-<h2>音源の記憶管理</h2>
+<details class="lesson-memory-maintenance" style="margin-top:12px;padding:12px;border:1px solid #c6d5ea;border-radius:12px"><summary style="font-weight:650;cursor:pointer">音源の記憶をリセット（不具合時のみ）</summary><section class="section lesson-memory-settings settings-card">
+<h2>音源の並び順の記憶</h2>
 <p class="lesson-help">教材ごとの音源名・配置順を端末に記憶します。同じ教材内の1ファイル入れ替えも自動保存します。MP3本体やiCloud上のファイルは変更しません。</p>
 <div class="memory-reset-row"><button id="resetCurrentLesson" type="button">現在の教材の記憶をリセット</button><button class="reset-all" id="resetAllLessons" type="button">全教材の記憶をリセット</button></div>
 <p class="lesson-help">確認後に記憶情報を削除します。現在読み込んでいる音声は再生を継続できます。</p>
-</section><section class="section lesson-capacity-settings settings-card" hidden>
+</section></details><section class="section lesson-capacity-settings settings-card" hidden>
 <h2>（旧版互換）教材フォルダごとの最大音源数</h2>
 <label class="advanced-lesson-label" for="advancedLessonChoice">教材フォルダを選択</label>
 <select aria-label="詳細設定で教材フォルダを選択" disabled="" id="advancedLessonChoice"><option value="">先に English MP3 を選択してください</option></select>
@@ -826,18 +851,7 @@ body.dark-mode .backup-restore-panel select{background:#203653;color:#fff}
 <div class="navigation-buttons chapteractions"><button aria-label="1回で現在のチャプターの先頭、素早く2回で前のチャプター" disabled="" id="prevChapter" type="button">◀ <span>前のチャプター</span></button><button aria-label="次のチャプターへ移動して再生" disabled="" id="nextChapter" type="button"><span>次のチャプター</span> ▶</button></div></div></details></section><section class="section control-config-item" data-control-id="track"><details class="control-disclosure"><summary class="control-disclosure-title">音源を切り替え</summary><div class="control-disclosure-body">
 <div class="navigation-buttons"><button aria-label="前の音源、または現在の音源の先頭へ" id="prevTrack" type="button">⏮ <span>前の音源</span></button><button aria-label="次の音源へ" id="nextTrack" type="button">⏭ <span>次の音源</span></button></div></div></details></section><section class="section control-config-item" data-control-id="jump"><details class="control-disclosure"><summary class="control-disclosure-title">細かい巻き戻し・早送り</summary><div class="control-disclosure-body"><div class="grid"><button data-jump="-0.5" disabled="">−0.5秒</button><button data-jump="-1" disabled="">−1秒</button><button data-jump="-2" disabled="">−2秒</button><button data-jump="-3" disabled="">−3秒</button><button data-jump="-5" disabled="">−5秒</button><button data-jump="1" disabled="">＋1秒</button></div></div></details></section></div>
 
-<details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section settings-card chapter-records-settings"><h2>チャプター登録・バックアップ</h2>
-<div class="chapter-records"><span id="chapterStarCount">☆ 登録0件</span><button id="exportChapterStars" type="button">☆とチャプターを日付付きでバックアップ</button><span class="record-hint" id="starRecordStatus">チャプター・☆登録は端末内に自動保存します。上のボタンで全音源分を日付付きJSONに書き出せます。以前のJSONは上書きせず残してください。</span></div>
-<details class="backup-restore-panel" style="margin-top:12px;padding:10px;border:1px solid #c6d5ea;border-radius:12px">
-<summary style="font-weight:700;cursor:pointer">過去のJSONを選んで復元</summary>
-<p class="lesson-help">複数の日時付きJSONをまとめて選択し、復元したい日付を選べます。JSONに含まれない音源の記録は保持します。</p>
-<label class="pick" style="position:relative">📂 JSONファイルを選択（複数可）<input id="backupJsonFiles" type="file" accept=".json,application/json" multiple></label>
-<label style="display:block;margin-top:8px;font-size:13px">復元するバックアップ日時
-<select id="backupJsonDate" style="display:block;width:100%;min-height:42px;margin-top:4px" disabled><option value="">先にJSONを選択</option></select></label>
-<p id="backupJsonPreview" class="lesson-help" aria-live="polite">読み込み前です。</p>
-<button id="backupJsonRestore" type="button" disabled>選んだ日時の記録を復元</button>
-<p class="lesson-help">復元前に現在の全記録を安全用JSONとして書き出します。確認後、選択したJSONに含まれる音源だけを置き換えます。音源の読み込みは必要に応じてやり直してください。</p>
-</details></section><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option selected="" value="0.5">0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
+<details class="advanced-settings"><summary>⚙ 詳細設定 <span class="advanced-caption">タップして開く</span></summary><div class="advanced-content"><section class="section chaptersettings settings-card"><div class="chapteropts"><strong>チャプター</strong><label>無音判定 <select id="silence"><option value="0.35">0.35秒</option><option selected="" value="0.5">0.5秒</option><option value="0.8">0.8秒</option><option value="1.2">1.2秒</option></select></label><button id="analyze" type="button">再解析</button></div></section>
 <section class="section controlprefs settings-card"><h2>再生ボタン左右2個ずつの設定</h2><div class="prefrow four-prefs"><label>左端 <select aria-label="左端ボタンの動作" id="trackLeftAction"></select></label><label>再生の左 <select aria-label="再生ボタン左の動作" id="leftJump"></select></label><label>再生の右 <select aria-label="再生ボタン右の動作" id="rightJump"></select></label><label>右端 <select aria-label="右端ボタンの動作" id="trackRightAction"></select></label></div><div class="chapterhelp">音源切り替えは一時停止、チャプター移動はその位置から再生します。</div></section>
 <section class="section pitchsettings settings-card"><h2>ピッチ補正</h2><label class="pitchoption"><input checked="" id="preservePitch" type="checkbox"/> 声の高さを維持（ピッチ補正）</label><div aria-live="polite" class="pitchhint" id="pitchHint"></div></section>
 <section class="section settings-card">
@@ -3332,7 +3346,8 @@ document.getElementById('pipTrialPlay').addEventListener('click',()=>{if(!bridge
       if(!mounted){status.textContent='PiP起動欄を作成できませんでした。ページの更新を確認してください。';return;}
       status.textContent='PiPが有効です。下の起動ボタンを使ってください。';
       var panel=document.getElementById('pipOptionsShell');
-      if(panel)panel.open=true;
+      // Keep the PiP controls folded on page load; user opens them explicitly.
+      if(panel)panel.open=false;
     }catch(e){status.textContent='PiP起動エラー: '+String(e&&e.message||e);}
   }
   draw();
