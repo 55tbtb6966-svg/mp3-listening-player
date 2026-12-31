@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
-<!-- PiP v20: frozen paused forward seek fallback; no video rebase on stall. --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
+<!-- PiP v21: no guessed forward direction on frozen paused seek events. --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}main{max-width:650px;margin:10px auto 40px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px #152c4b12}h1{font-size:21px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}button,input,select{font:inherit}button{border:0;border-radius:13px;min-height:49px;padding:10px 8px;background:#e8eef8;color:#18345b;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(.9)}button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid #88aaf6;outline-offset:2px}.top{background:#fff;padding:12px 0;border-bottom:1px solid #e4eaf4}.playrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:9px;align-items:center}.play{background:#2059d4;color:#fff;min-height:104px;font-size:24px;border-radius:22px;box-shadow:0 5px 14px #2059d43b}.rew{min-height:82px;font-size:16px}.smallhint{font-size:12px;color:#536680;text-align:center;margin:7px 0 0}.now{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}.times{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#2059d4;margin:9px 0;min-height:25px}.section{margin-top:16px}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot{min-height:61px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;font-size:14px}.slot span{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}.slot small{font-size:10px;font-weight:500;color:#64748b}.slot.active{background:#dce8ff;outline:2px solid #2157cb;color:#153d92}.pick{position:relative;display:block;overflow:hidden;text-align:center;background:#245dce;color:#fff;border-radius:13px;padding:15px 8px;font-weight:700;margin-top:9px;min-height:52px}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:100px;cursor:pointer}.clearall{display:block;width:auto;min-height:40px;margin:8px 0 0 auto;padding:8px 12px;font-size:12px;font-weight:600;background:#fff0ef;color:#a42617;border:1px solid #f2c8c4}.status{font-size:13px;color:#52617a;line-height:1.5;padding:9px;background:#f4f6fa;border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a42617}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:14px}.speedrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.speedrow select{padding:11px;border:1px solid #c0cce0;border-radius:10px;background:white}.ab{background:#f3f7ff;border:1px solid #d1def5;padding:13px;border-radius:15px}.ab .grid{margin:8px 0}.abstate{font-size:13px;line-height:1.6;color:#425677;margin-top:8px}.activeAB{background:#2059d4;color:white}.note{font-size:12px;color:#64748b;line-height:1.7;margin:16px 0 0}@media(max-width:370px){main{padding:12px}.play{font-size:21px}.rew{font-size:14px}.grid button{font-size:12px;padding:8px 3px}}
 .prefrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prefrow label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.prefrow select{min-width:0;padding:10px;border:1px solid #bac8de;border-radius:10px;background:white;font-size:16px}.controlprefs{margin-top:14px}.play{min-height:116px;font-size:26px}.rew{min-height:88px}.slots .slot{font-size:11px}
 .chapters{margin-top:12px}.chapterbar{display:flex;gap:3px;overflow-x:auto;padding:5px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}.chapter{flex:0 0 54px;min-width:54px;min-height:46px;background:#edf2fa;border:1px solid #d4e0f2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;scroll-snap-align:start}.chapter strong{font-size:12px}.chapter small{font-size:10px;font-variant-numeric:tabular-nums}.chapter.selected{background:linear-gradient(90deg,var(--chapter-fill,#6f9df3) 0 calc(var(--chapter-progress,0) * 100%),var(--chapter-base,#dce8ff) calc(var(--chapter-progress,0) * 100%) 100%);border:2px solid #2059d4}.chapteropts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}.chapteropts select{font-size:16px;padding:7px;border:1px solid #c4d1e4;border-radius:8px}.chapteractions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterrepeat{display:flex;align-items:center;gap:10px;margin:9px 0}.chapterrepeat button{flex:1}.chapterrepeat button.on{background:#2059d4;color:white}.chapterhelp{font-size:12px;color:#5b6a7d;margin:6px 0}
@@ -855,7 +855,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v20は停止中の音源「進む」の連続操作を優先します。PiPのシークバーはMP3再生位置と一致しない場合があります。チャプター保存先は通常版と分離済みです。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">v21では停止中の方向不明通知から音源を移動させません。シークバーはMP3位置と一致しない場合があります。チャプター保存先は通常版と分離済みです。ログをコピーして解析できます。ログの「動画seeking」「MediaSession seekto」「操作受付」「音源切替開始」を確認してください。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticCopy" type="button">操作ログをコピー</button> <button id="pipDiagnosticClear" type="button">ログを消去</button></details>
   <p>PiPの±10秒ボタンは外部リモコンと同じ操作（再生中は前後チャプター、停止中は前後音源）への変換を試みます。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
 </section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
@@ -2707,25 +2707,21 @@ let pipStallSerial=0;
 // Keep PiP seekto targets independent from changing MP3 track timelines.
 let previousSeektoTarget=NaN, previousSeektoAt=0;
 let lastVideoSeekTarget=NaN;
-// iOS can replay the same video seek target for repeated forward presses after
-// a paused MP3 source switch. Count such events instead of seeking the dummy
-// video: iOS did not honor the rebase attempts in v19 on the tested device.
-let pipFrozenForwardTarget=NaN, pipFrozenForwardCount=0, pipFrozenForwardAt=0;
-function resetFrozenForward(){pipFrozenForwardTarget=NaN;pipFrozenForwardCount=0;pipFrozenForwardAt=0}
-function receiveFrozenForward(rawVideoTime,now){
- if(!bridge?.audio?.paused||pendingTrackChange||!ready())return false;
- const priorForward=lastUserSeekDirection===1 && lastPipTransportDirection===1;
- const elapsed=now-lastNativeHandled;
- if(!priorForward||elapsed<650||elapsed>14000)return false;
- const same=Number.isFinite(pipFrozenForwardTarget)&&Math.abs(rawVideoTime-pipFrozenForwardTarget)<0.5;
- const spacing=now-pipFrozenForwardAt;
- if(!same||spacing<320||spacing>14000){pipFrozenForwardCount=1}
- else pipFrozenForwardCount++;
- pipFrozenForwardTarget=rawVideoTime;pipFrozenForwardAt=now;
- if(pipFrozenForwardCount<2){trace('停止中の同位置通知を確認中','進む連続操作の可能性 / '+fmt(rawVideoTime));return true}
- trace('停止中の進むを補完','動画時刻が固定 / 確認='+pipFrozenForwardCount+'回 / '+fmt(rawVideoTime));
- queueOrMove(1,'固定シーク時刻の連続通知');
- return true;
+// v21: a repeated seeking event at the exact same video time does not
+// identify a direction. Never infer a forward press from previous inputs.
+// In particular, this protects an actual Back press from being misrouted.
+function resetFrozenForward(){} // compatibility for earlier lifecycle hooks
+function pausedVideoDirection(videoDelta, observedDelta, anchorDelta){
+ const step=n=>Number.isFinite(n)&&Math.abs(n)>=7.2&&Math.abs(n)<=12.8?Math.sign(n):0;
+ // Use real movement of the video cursor ahead of a potentially stale anchor.
+ const direct=step(videoDelta);
+ if(direct)return direct;
+ // v20 often reported videoDelta=0 and repeated the same seek target after
+ // switching audio. This contains no verifiable direction: ignore safely.
+ if(Number.isFinite(videoDelta)&&Math.abs(videoDelta)<0.5)return 0;
+ // Fall back only when the independent readings agree.
+ const obs=step(observedDelta),anch=step(anchorDelta);
+ return obs&&anch&&obs===anch?obs:0;
 }
 
 // Several iOS paths send seekto for ±10s buttons instead of a video seeking event.
@@ -3019,7 +3015,7 @@ function pipChanged(){
   window.__elpPipActive=true;
   closing=false;generation++;
   resetFrozenForward();trace('PiP','表示開始');previousSeektoTarget=NaN;previousSeektoAt=0;registerPiPActions();pausedNavSettleUntil=0;pushAudioPosition(true);updatePlaybackFromAudio();
-  say('PiP v20試験版：停止中の音源送りが止まる場合の連続操作補完を試験します。');
+  say('PiP v21試験版：停止中の進む・戻るの誤判定防止を優先します。');
  }else{
   window.__elpPipActive=false;
   closing=true;generation++;
@@ -3075,7 +3071,8 @@ video.addEventListener('seeking',()=>{
  const backwardAudio=!bridge.audio.paused&&delta<=-8.4&&delta>=-11.6;
  const backwardVideo=(videoDelta<=-7.2&&videoDelta>=-12.8)||(anchorDelta<=-7.2&&anchorDelta>=-12.8)||(observedDelta<=-7.2&&observedDelta>=-12.8);
  const forwardAnchor=(anchorDelta>=8.4&&anchorDelta<=11.6)||(observedDelta>=8.4&&observedDelta<=11.6);
- const direction=(bridge.audio.paused&&!videoMoved)?0:
+ const direction=bridge.audio.paused?
+   pausedVideoDirection(videoDelta,observedDelta,anchorDelta):
    (forwardV3||forwardAnchor)?1:(backwardAudio||backwardVideo)?-1:0;
  trace('動画seeking',fmt(before)+'→'+fmt(target)+' audioΔ='+fmt(delta)+' videoΔ='+fmt(videoDelta)+' observedΔ='+fmt(observedDelta)+' anchorΔ='+fmt(anchorDelta)+' 判定='+direction+' '+(bridge.audio.paused?'停止':'再生'));
  lastObservedVideoTime=rawVideoTime;
@@ -3111,12 +3108,8 @@ video.addEventListener('seeking',()=>{
    if(!videoMoved&&Math.abs(delta)>=8.4&&Math.abs(delta)<=11.6){trace('誤判定防止','動画が動いていないため音源切替をしない')}
    lastVideoPosition=rawVideoTime;lastObservedVideoTime=rawVideoTime;
    if(Math.abs(videoDelta)<0.5&&Math.abs(observedDelta)<0.5){
-    // No video delta: this cannot establish direction on its own. After an
-    // independently verified forward button, two separated same-target
-    // notifications may be additional forward presses. Do not repeatedly
-    // force the paused dummy video to seek: v19 actual seek remained 28.7s.
-    if(!receiveFrozenForward(rawVideoTime,now))trace('停止中の方向不明','動画時刻が動かないため操作せず');
-   }else resetFrozenForward();
+    trace('停止中の方向不明','同位置の通知なので音源を切り替えない');
+   }
    return;
   }
   bridge.seek(target);lastVideoPosition=rawVideoTime;videoSyncAnchor=rawVideoTime;positionState();
