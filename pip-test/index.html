@@ -842,7 +842,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
 <div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
 </section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p><section class="pip-trial" id="pipTrialPanel" aria-label="PiP試験機能">
-  <h2>🪟 PiP小窓再生（Safari・16:9・操作修正版）</h2>
+  <h2>🪟 PiP小窓再生（Safari・16:9・前後操作検証 v5）</h2>
   <p><strong>PDFを全画面で読みながら、PiPの小窓で音声操作を試せます。</strong> まずSafariの通常タブでMP3を読み込み、PiPを起動してから「ファイル」アプリなどでPDFを開きます。ホーム画面版ではPiPが動作しない場合があります。</p>
   <div class="pip-pdf-guide"><strong>Safari用・16:9横長PiP</strong>
     <p>小窓はiPhone上で2本指でつまむ／広げる操作で縮小・拡大できます。位置はドラッグ、左右端へのスワイプで一時的に隠せます。</p>
@@ -854,8 +854,8 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
   <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
   <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。前後操作とシーク操作の反映はiOSの対応状況によって異なります。</p>
   <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p>
-  <p>PiPのシークバーが表示された場合はMP3の再生位置へ反映し、前後ボタンはチャプター移動を試みます。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
+  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p><details class="settings-card" style="margin-top:10px;padding:10px"><summary>PiP操作ログ（Safariに戻って確認）</summary><p style="font-size:.86rem">PiPから届いた操作を確認できます。教材や個人情報は記録しません。画面内のログはこのページを閉じると消えます。</p><pre id="pipDiagnosticLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;font-size:.73rem;line-height:1.5"></pre><button id="pipDiagnosticClear" type="button">ログを消去</button></details>
+  <p>PiPの±10秒ボタンは外部リモコンと同じ操作（再生中は前後チャプター、停止中は前後音源）への変換を試みます。シークバーは通常の時間移動を試みます。ただし正確に10秒ドラッグした場合は区別できません。動画の長さはMP3に近いものへ自動選択します（シークバーの末端は必ずしもMP3の末端と一致しません）。iOSが操作を提供しない場合は利用できません。MP3本体や保存済みの☆記録は変更しません。</p>
 </section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
 // Keep only the small theme preference; never store MP3 audio.
@@ -2577,7 +2577,7 @@ if('mediaSession' in navigator){
  updateMediaSession();
 }
 window.__elpPipBridge={audio,
- chapter:(d)=>chapterMove(d), play:()=>mediaPlay(), pause:()=>audio.pause(),
+ chapter:(d)=>chapterMove(d), external:(d)=>mediaChapterOrTrack(d), play:()=>mediaPlay(), pause:()=>audio.pause(),
  seek:(seconds)=>{if(!ready||!Number.isFinite(audio.duration))return;studyReset();audio.currentTime=Math.max(0,Math.min(seconds,Math.max(0,audio.duration-0.1)));draw()},
  ready:()=>ready, track:()=>currentTrack()?.name||'未選択',
  restoreMediaActions:()=>{if(!('mediaSession' in navigator))return;const original={play:()=>mediaPlay(),pause:()=>audio.pause(),nexttrack:()=>mediaChapterOrTrack(1),previoustrack:()=>mediaChapterOrTrack(-1),seekforward:()=>mediaChapterOrTrack(1),seekbackward:()=>mediaChapterOrTrack(-1)};for(const [name,handler] of Object.entries(original)){try{navigator.mediaSession.setActionHandler(name,handler)}catch(e){}}try{navigator.mediaSession.setActionHandler('seekto',null)}catch(e){}}
@@ -2650,6 +2650,18 @@ const standalone=window.navigator.standalone===true || (window.matchMedia && win
 const safariIOS=/iPad|iPhone|iPod/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
 const supportsWebKit=typeof video.webkitSetPresentationMode==='function';
 let pipActive=false, closing=false, internalSeek=false, internalSeekTimer=0, lastAudioPush=0, lastVideoPosition=0, syncingPlayback=false, generation=0;
+let lastPipTransportCommand=0, lastPipTransportDirection=0;
+let lastNativeSeekAt=0, latestNativeSeekTarget=NaN, pendingTrackChange=false;
+const diagnostic=document.getElementById('pipDiagnosticLog');
+const diagnosticRows=[];
+function trace(what,detail=''){
+ const line=new Date().toLocaleTimeString('ja-JP',{hour12:false})+' '+what+(detail?' '+detail:'');
+ diagnosticRows.push(line);
+ if(diagnosticRows.length>40)diagnosticRows.shift();
+ if(diagnostic)diagnostic.textContent=diagnosticRows.join('\n');
+}
+function fmt(t){return Number.isFinite(t)?t.toFixed(1):'?'}
+document.getElementById('pipDiagnosticClear')?.addEventListener('click',()=>{diagnosticRows.length=0;if(diagnostic)diagnostic.textContent=''})
 const videoLengths=[5,15,30,60,120,240];
 function chooseVideo(){
  if(!ready()||isPip())return;
@@ -2696,20 +2708,35 @@ function updatePlaybackFromAudio(){
  }
  positionState();
 }
-function moveChapter(direction){
+function moveExternal(direction){
  if(!bridge?.ready())return;
- bridge.chapter(direction);
- pushAudioPosition(true);
+ // The same handler as Bluetooth, lock screen and media keys:
+ // playing -> chapter, paused -> adjacent source, no autoplay.
+ lastPipTransportCommand=performance.now();lastPipTransportDirection=direction;
+ const paused=bridge.audio.paused;
+ trace('リモコン指示',(direction>0?'進む':'戻る')+' / '+(paused?'停止中：音源':'再生中：チャプター'));
+ if(paused)pendingTrackChange=true;
+ bridge.external(direction);
+ if(!paused)pushAudioPosition(true);
+ // Audio source switching happens asynchronously. Do not force an old seek
+ // while the replacement source is loading.
+ else setTimeout(()=>{pendingTrackChange=false;if(pipActive)pushAudioPosition(true)},1300);
  positionState();
 }
 function registerPiPActions(){
  if(!('mediaSession' in navigator))return;
  const actions={
-  play:()=>{if(bridge?.ready())bridge.play()},
-  pause:()=>{if(bridge?.ready())bridge.pause()},
-  nexttrack:()=>moveChapter(1),previoustrack:()=>moveChapter(-1),
-  seekforward:()=>moveChapter(1),seekbackward:()=>moveChapter(-1),
-  seekto:(details)=>{if(!ready()||!Number.isFinite(details.seekTime))return;bridge.seek(details.seekTime);pushAudioPosition(true)}
+  play:()=>{trace('MediaSession','play');if(bridge?.ready())bridge.play()},
+  pause:()=>{trace('MediaSession','pause');if(bridge?.ready())bridge.pause()},
+  nexttrack:()=>{trace('MediaSession','nexttrack');moveExternal(1)},
+  previoustrack:()=>{trace('MediaSession','previoustrack');moveExternal(-1)},
+  seekforward:()=>{trace('MediaSession','seekforward');moveExternal(1)},
+  seekbackward:()=>{trace('MediaSession','seekbackward');moveExternal(-1)},
+  seekto:(details)=>{
+   trace('MediaSession','seekto '+fmt(details?.seekTime));
+   if(!ready()||!Number.isFinite(details.seekTime))return;
+   bridge.seek(details.seekTime);pushAudioPosition(true)
+  }
  };
  for(const [action,fn] of Object.entries(actions)){try{navigator.mediaSession.setActionHandler(action,fn)}catch(e){}}
  positionState();
@@ -2721,11 +2748,11 @@ function pipChanged(){
  startButton.textContent=active?'PiP表示中（16:9）':'SafariでPiP小窓を開始（16:9）';
  if(active){
   closing=false;generation++;
-  registerPiPActions();pushAudioPosition(true);updatePlaybackFromAudio();
-  say('PiP表示中です。再生・停止、前後移動とシーク位置の連動を試してください。PDFを別アプリで開けます。');
+  trace('PiP','表示開始');registerPiPActions();pushAudioPosition(true);updatePlaybackFromAudio();
+  say('PiP表示中です。±10秒ボタンで、再生中はチャプター・停止中は音源の移動を試してください。PDFを別アプリで開けます。');
  }else{
   closing=true;generation++;
-  bridge?.restoreMediaActions?.();
+  trace('PiP','表示終了');bridge?.restoreMediaActions?.();
   // Pausing PiP video must never pause the original MP3 on PiP exit.
   video.pause();
   say('PiPを終了しました。MP3本体の再生には影響しません。');
@@ -2744,19 +2771,50 @@ video.addEventListener('pause',()=>{
 });
 // Capture the native video timeline seek. Do not overwrite the seek target
 // with a timeupdate snapshot: that was the reason v1 lost the seek command.
+// v5: retain the proven v3 forward-step detection (target minus audio time)
+// and add video-time fallback ONLY for the backward command. Using a wider
+// heuristic for both directions regressed forward movement in v4.
 video.addEventListener('seeking',()=>{
  if(!pipActive||closing||internalSeek||!ready())return;
+ const now=performance.now();
  const target=Math.min(video.currentTime,bridge.audio.duration);
- if(Math.abs(target-(bridge.audio.currentTime||0))>0.45){bridge.seek(target);lastVideoPosition=target;positionState()}
+ const before=bridge.audio.currentTime||0;
+ const delta=target-before;
+ const videoDelta=target-lastVideoPosition;
+ // v3 detection first: this successfully mapped +10 sec to next chapter.
+ const forwardV3=(delta>=8.4&&delta<=11.6);
+ const backwardV3=(delta<=-8.4&&delta>=-11.6);
+ // If PiP was slightly out of sync with the audio, use the timeline of the
+ // video itself as an alternative reference for the BACK button only.
+ const backwardVideo=(videoDelta<=-8.0&&videoDelta>=-12.0);
+ // iOS may clamp a backward seek at the beginning of the dummy video.
+ const backwardAtStart=(target<=0.35&&lastVideoPosition>=1.0&&lastVideoPosition<=11.6&&delta<0);
+ const direction=forwardV3?1:(backwardV3||backwardVideo||backwardAtStart)?-1:0;
+ trace('動画seeking',fmt(before)+'→'+fmt(target)+' audioΔ='+fmt(delta)+' videoΔ='+fmt(videoDelta)+' '+(bridge.audio.paused?'停止':'再生'));
+ if(direction){
+  const fromMediaAction=now-lastPipTransportCommand<1000&&lastPipTransportDirection===direction;
+  if(!fromMediaAction)moveExternal(direction);
+  else trace('重複イベント','処理済み');
+  // Synchronize the dummy movie after the action, not the MP3 to the dummy.
+  internalSeek=true;
+  clearTimeout(internalSeekTimer);
+  try{video.currentTime=videoTimeFromAudio();lastVideoPosition=video.currentTime}catch(e){}
+  internalSeekTimer=setTimeout(()=>{internalSeek=false;pushAudioPosition(true)},310);
+  lastNativeSeekAt=now;latestNativeSeekTarget=target;
+  return;
+ }
+ // Plain seek bar movement keeps its time-seek behavior.
+ if(Math.abs(delta)>0.45){bridge.seek(target);lastVideoPosition=target;positionState();trace('シークバー','位置 '+fmt(target))}
+ lastNativeSeekAt=now;latestNativeSeekTarget=target;
 });
-video.addEventListener('seeked',()=>{if(internalSeek){clearTimeout(internalSeekTimer);internalSeekTimer=setTimeout(()=>{internalSeek=false},130)}});
+video.addEventListener('seeked',()=>{if(internalSeek){clearTimeout(internalSeekTimer);internalSeekTimer=setTimeout(()=>{internalSeek=false},150)}});
 video.addEventListener('timeupdate',()=>{if(!pipActive||closing||internalSeek)return;lastVideoPosition=video.currentTime});
 video.addEventListener('error',()=>say('PiP用動画を読み込めません。ZIP内のpip-○m.mp4をすべて配置してください。'));
 video.addEventListener('loadedmetadata',()=>{if(!pipActive)say('PiP用動画を読み込みました。MP3を選択してPiPを開始してください。')});
 for(const event of ['timeupdate','seeked','durationchange','loadedmetadata']){
- bridge?.audio.addEventListener(event,()=>{if(pipActive){pushAudioPosition(event!=='timeupdate');if(event==='durationchange')positionState()}else if(event==='loadedmetadata'||event==='durationchange')chooseVideo()});
+ bridge?.audio.addEventListener(event,()=>{if(pipActive){if(event==='loadedmetadata'){trace('MP3','loadedmetadata '+fmt(bridge.audio.duration));pendingTrackChange=false;}if(!pendingTrackChange)pushAudioPosition(event!=='timeupdate');if(event==='durationchange')positionState()}else if(event==='loadedmetadata'||event==='durationchange')chooseVideo()});
 }
-for(const event of ['play','pause','ended'])bridge?.audio.addEventListener(event,updatePlaybackFromAudio);
+for(const event of ['play','pause','ended'])bridge?.audio.addEventListener(event,()=>{if(pipActive)trace('MP3',event);updatePlaybackFromAudio()});
 startButton.addEventListener('click',()=>{
  if(standalone){say('Safariの通常タブから開いてください。');return}
  if(!ready()){say('先にMP3を読み込み、再生時間が表示されたことを確認してください。');return}
@@ -2784,8 +2842,8 @@ stopButton.addEventListener('click',()=>{
   pipChanged();
  }catch(e){say('PiP終了エラー: '+e.message)}
 });
-document.getElementById('pipTrialPrev').addEventListener('click',()=>{if(bridge?.ready())moveChapter(-1);else say('先にMP3を読み込んでください。')});
-document.getElementById('pipTrialNext').addEventListener('click',()=>{if(bridge?.ready())moveChapter(1);else say('先にMP3を読み込んでください。')});
+document.getElementById('pipTrialPrev').addEventListener('click',()=>{if(bridge?.ready())moveExternal(-1);else say('先にMP3を読み込んでください。')});
+document.getElementById('pipTrialNext').addEventListener('click',()=>{if(bridge?.ready())moveExternal(1);else say('先にMP3を読み込んでください。')});
 document.getElementById('pipTrialPlay').addEventListener('click',()=>{if(!bridge?.ready()){say('先にMP3を読み込んでください。');return}if(bridge.audio.paused)bridge.play();else bridge.pause()});
 })();
 </script></body></html>
