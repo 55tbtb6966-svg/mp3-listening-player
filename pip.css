@@ -1,0 +1,22 @@
+/* Safari PiP experimental panel: separate from the production playback UI. */
+.pip-trial{margin:14px 0;padding:13px;border:1px solid #8795ad;border-radius:12px;background:#edf3fa;color:#23364b;font-size:13px}
+.pip-trial h2{font-size:16px;margin:0 0 8px}.pip-trial p{line-height:1.5;margin:6px 0}
+.pip-trial button{font-size:14px;padding:9px 12px;margin:4px;border-radius:8px;border:1px solid #7892b6;background:#dbe9ff;color:#183c71}
+.pip-trial .pip-experiment-preview{display:block;width:180px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#24364c;margin:8px 0}
+.pip-trial #pipTrialStatus{font-weight:600;white-space:pre-wrap}
+body.dark-mode .pip-trial{background:#1d3048;color:#e1ecff;border-color:#506583}
+body.dark-mode .pip-trial button{background:#304e73;color:#f0f4fc;border-color:#6587ae}
+
+.pip-pdf-guide{border:1px solid #9eb6d1;border-radius:10px;padding:10px;margin:10px 0;background:#e6edf8}
+.pip-pdf-guide label{display:block;margin-top:8px;margin-bottom:5px;font-weight:600}
+.pip-pdf-guide select{font:inherit;width:100%;max-width:350px;padding:9px;border:1px solid #8197b1;border-radius:8px;background:white;color:#23364b}
+.pip-pdf-guide p{font-size:12px}
+body.dark-mode .pip-pdf-guide{background:#263c58;border-color:#597594}
+body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;color:#e9f1fc}
+.pip-trial .pip-experiment-preview{max-height:250px;object-fit:contain}
+.pip-safari-entry{padding:10px;margin:10px 0 14px;border-radius:12px;background:#e4edfc;display:flex;flex-direction:column;gap:5px}.pip-safari-entry a{display:block;text-decoration:none;color:#194b98;font-weight:750}.pip-safari-entry small{color:#48617d;font-size:11px}body.dark-mode .pip-safari-entry{background:#233d62}body.dark-mode .pip-safari-entry a{color:#d2e6ff}body.dark-mode .pip-safari-entry small{color:#b3cbed}#pipSafariNotice{font-weight:700;padding:8px;border-radius:8px;background:#dceaf8}.dark-mode #pipSafariNotice{background:#263c58}
+
+/* Production PiP: compact secondary accordion, outside the core player controls. */
+.pip-addon-shell{margin:18px 0 4px;border:1px solid #8ea6be;border-radius:12px;padding:8px 12px;background:transparent}
+.pip-addon-shell>summary{cursor:pointer;font-weight:650;padding:6px 2px}
+.pip-addon-shell .pip-trial{margin:8px 0 0}

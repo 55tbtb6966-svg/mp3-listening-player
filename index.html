@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
+<html lang="ja"><head>
+<!-- English MP3 Player: optional detachable PiP addon v24 --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}main{max-width:650px;margin:10px auto 40px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px #152c4b12}h1{font-size:21px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}button,input,select{font:inherit}button{border:0;border-radius:13px;min-height:49px;padding:10px 8px;background:#e8eef8;color:#18345b;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(.9)}button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid #88aaf6;outline-offset:2px}.top{background:#fff;padding:12px 0;border-bottom:1px solid #e4eaf4}.playrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:9px;align-items:center}.play{background:#2059d4;color:#fff;min-height:104px;font-size:24px;border-radius:22px;box-shadow:0 5px 14px #2059d43b}.rew{min-height:82px;font-size:16px}.smallhint{font-size:12px;color:#536680;text-align:center;margin:7px 0 0}.now{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}.times{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#2059d4;margin:9px 0;min-height:25px}.section{margin-top:16px}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot{min-height:61px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;font-size:14px}.slot span{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}.slot small{font-size:10px;font-weight:500;color:#64748b}.slot.active{background:#dce8ff;outline:2px solid #2157cb;color:#153d92}.pick{position:relative;display:block;overflow:hidden;text-align:center;background:#245dce;color:#fff;border-radius:13px;padding:15px 8px;font-weight:700;margin-top:9px;min-height:52px}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:100px;cursor:pointer}.clearall{display:block;width:auto;min-height:40px;margin:8px 0 0 auto;padding:8px 12px;font-size:12px;font-weight:600;background:#fff0ef;color:#a42617;border:1px solid #f2c8c4}.status{font-size:13px;color:#52617a;line-height:1.5;padding:9px;background:#f4f6fa;border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a42617}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:14px}.speedrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.speedrow select{padding:11px;border:1px solid #c0cce0;border-radius:10px;background:white}.ab{background:#f3f7ff;border:1px solid #d1def5;padding:13px;border-radius:15px}.ab .grid{margin:8px 0}.abstate{font-size:13px;line-height:1.6;color:#425677;margin-top:8px}.activeAB{background:#2059d4;color:white}.note{font-size:12px;color:#64748b;line-height:1.7;margin:16px 0 0}@media(max-width:370px){main{padding:12px}.play{font-size:21px}.rew{font-size:14px}.grid button{font-size:12px;padding:8px 3px}}
 .prefrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prefrow label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.prefrow select{min-width:0;padding:10px;border:1px solid #bac8de;border-radius:10px;background:white;font-size:16px}.controlprefs{margin-top:14px}.play{min-height:116px;font-size:26px}.rew{min-height:88px}.slots .slot{font-size:11px}
 .chapters{margin-top:12px}.chapterbar{display:flex;gap:3px;overflow-x:auto;padding:5px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}.chapter{flex:0 0 54px;min-width:54px;min-height:46px;background:#edf2fa;border:1px solid #d4e0f2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;scroll-snap-align:start}.chapter strong{font-size:12px}.chapter small{font-size:10px;font-variant-numeric:tabular-nums}.chapter.selected{background:linear-gradient(90deg,var(--chapter-fill,#6f9df3) 0 calc(var(--chapter-progress,0) * 100%),var(--chapter-base,#dce8ff) calc(var(--chapter-progress,0) * 100%) 100%);border:2px solid #2059d4}.chapteropts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}.chapteropts select{font-size:16px;padding:7px;border:1px solid #c4d1e4;border-radius:8px}.chapteractions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterrepeat{display:flex;align-items:center;gap:10px;margin:9px 0}.chapterrepeat button{flex:1}.chapterrepeat button.on{background:#2059d4;color:white}.chapterhelp{font-size:12px;color:#5b6a7d;margin:6px 0}
@@ -729,24 +730,10 @@ body.focus-play-mode .chapter-group .chapter{height:80px;min-height:80px;max-hei
 .control-order-row:has(.control-order-visibility input:not(:checked)) .control-order-label{opacity:.55}
 .control-order-row .control-order-visibility{padding:4px 2px}
 
-/* Safari PiP experimental panel: separate from the production playback UI. */
-.pip-trial{margin:14px 0;padding:13px;border:1px solid #8795ad;border-radius:12px;background:#edf3fa;color:#23364b;font-size:13px}
-.pip-trial h2{font-size:16px;margin:0 0 8px}.pip-trial p{line-height:1.5;margin:6px 0}
-.pip-trial button{font-size:14px;padding:9px 12px;margin:4px;border-radius:8px;border:1px solid #7892b6;background:#dbe9ff;color:#183c71}
-.pip-trial .pip-experiment-preview{display:block;width:180px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#24364c;margin:8px 0}
-.pip-trial #pipTrialStatus{font-weight:600;white-space:pre-wrap}
-body.dark-mode .pip-trial{background:#1d3048;color:#e1ecff;border-color:#506583}
-body.dark-mode .pip-trial button{background:#304e73;color:#f0f4fc;border-color:#6587ae}
-
-.pip-pdf-guide{border:1px solid #9eb6d1;border-radius:10px;padding:10px;margin:10px 0;background:#e6edf8}
-.pip-pdf-guide label{display:block;margin-top:8px;margin-bottom:5px;font-weight:600}
-.pip-pdf-guide select{font:inherit;width:100%;max-width:350px;padding:9px;border:1px solid #8197b1;border-radius:8px;background:white;color:#23364b}
-.pip-pdf-guide p{font-size:12px}
-body.dark-mode .pip-pdf-guide{background:#263c58;border-color:#597594}
-body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;color:#e9f1fc}
-.pip-trial .pip-experiment-preview{max-height:250px;object-fit:contain}
-.pip-safari-entry{padding:10px;margin:10px 0 14px;border-radius:12px;background:#e4edfc;display:flex;flex-direction:column;gap:5px}.pip-safari-entry a{display:block;text-decoration:none;color:#194b98;font-weight:750}.pip-safari-entry small{color:#48617d;font-size:11px}body.dark-mode .pip-safari-entry{background:#233d62}body.dark-mode .pip-safari-entry a{color:#d2e6ff}body.dark-mode .pip-safari-entry small{color:#b3cbed}#pipSafariNotice{font-weight:700;padding:8px;border-radius:8px;background:#dceaf8}.dark-mode #pipSafariNotice{background:#263c58}
-</style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><div class="pip-safari-entry"><a href="#pipTrialPanel">🪟 PiP小窓でPDFを見ながら聴く</a><small>PDFを別アプリで読むときはこちら。まずMP3を読み込んでください。</small></div><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
+</style>
+<!-- PIP_ADDON_CSS_START -->
+<link rel="stylesheet" href="pip-addon/pip.css">
+<!-- PIP_ADDON_CSS_END --><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="English MP3" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="manifest.webmanifest" rel="manifest"/><link href="app-icon-180.png" rel="apple-touch-icon"/></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
 <input aria-label="前回の教材フォルダを再選択" directory="" id="quickLessonFolder" multiple="" type="file" webkitdirectory=""/>
@@ -841,22 +828,7 @@ body.dark-mode .pip-pdf-guide select{background:#172c47;border-color:#6f87a5;col
 <label class="saver-time">切り替えまで <select aria-label="スクリーンセーバーまでの時間" id="saverDelay"><option value="30">30秒</option><option selected="" value="60">1分</option><option value="120">2分</option><option value="300">5分</option></select></label>
 <div class="saver-buttons"><button id="saverNow" type="button">今すぐ暗い画面にする</button></div>
 <p class="saver-hint">再生中だけ動作します。タップすると元の画面に戻り、音声はそのまま続きます。自動ロックを防ぐには上の「再生中は画面を消さない」もONにしてください（ブラウザ対応時）。画面の明るさは自動変更しません。Safariのアドレスバーを消すには、ホーム画面に追加し「Webアプリとして開く」をONにして、ホーム画面のアイコンから起動してください。</p>
-</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p><section class="pip-trial" id="pipTrialPanel" aria-label="PiP試験機能">
-  <h2>🪟 PiP小窓再生（Safari・16:9）</h2>
-  <p><strong>PDFを全画面で読みながら、PiPの小窓で音声操作できます。</strong> まずSafariの通常タブでMP3を読み込み、PiPを起動してから「ファイル」アプリなどでPDFを開きます。ホーム画面版ではPiPが動作しない場合があります。</p>
-  <div class="pip-pdf-guide"><strong>Safari用・16:9横長PiP</strong>
-    <p>小窓はiPhone上で2本指でつまむ／広げる操作で縮小・拡大できます。位置はドラッグ、左右端へのスワイプで一時的に隠せます。</p>
-    <p><strong>ホーム画面アプリではなく、Safariのアドレスバーがある通常タブ</strong>で開いてください。</p>
-  </div>
-  <p id="pipSafariNotice" role="status" aria-live="polite">起動環境を確認しています。</p>
-  <video class="pip-experiment-preview" id="pipTrialVideo" playsinline webkit-playsinline preload="metadata" src="pip-wide.mp4" controls loop aria-label="PiP小窓用動画"></video>
-  <div><button type="button" id="pipStart">SafariでPiP小窓を開始（16:9）</button><button type="button" id="pipStop">小窓を終了</button></div>
-  <p><strong>PDF閲覧：</strong>小窓が表示されたら、ホーム画面から「ファイル」やPDF閲覧アプリを開き、教材を全画面表示してください。PiPが消えたらSafariに戻ってください。</p>
-  <p>小窓内の操作ボタンはiOSが自動で隠します。タップして再表示してください。小窓の前後ボタンがチャプター移動になるかはiOSによって異なります。</p>
-  <div><button type="button" id="pipTrialPrev">◀ 前のチャプター</button><button type="button" id="pipTrialPlay">▶ / Ⅱ</button><button type="button" id="pipTrialNext">次のチャプター ▶</button></div>
-  <p id="pipTrialStatus" role="status">MP3を読み込んだ後、Safariから小窓表示を開始してください。</p>
-  <p>小窓が前後10秒ボタンを表示した場合、チャプター移動への変換を試みます。小窓の「戻る／進む」が表示されない場合や音声が止まる場合は、従来のプレーヤーを使用してください。MP3本体や保存済みの☆記録は変更しません。</p>
-</section></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
+</section><section class="section theme-settings settings-card"><label class="themeoption"><input id="darkMode" type="checkbox"/> ダークモード</label><div class="themehint">OFF：ノーマル ／ ON：ダーク（表示設定のみ記憶）</div></section><section class="section settings-card control-order-settings"><h2>操作項目の表示・並び順</h2><p class="control-order-help">チェックで表示／非表示を切り替え、↑ ↓で順番を変更します。設定は自動保存されます。非表示でも機能の設定値は保持します。</p><div aria-label="並び順を変更" class="control-order-list" id="controlOrderList"></div><button class="control-order-reset" id="resetControlOrder" type="button">初期の並び順に戻す</button><button class="control-order-reset" id="showAllControls" type="button">すべて表示</button></section></div></details><p class="note">音源はこのページ内でのみ読み込み、サーバーへ送信しません。ブラウザを閉じると音源は保持されません。iPhoneでは「ファイル」アプリから選択してください。複数選択できない場合は1つずつ追加できます。左右のボタンは初期設定で前後の英文へ移動します。設定から秒数指定にも変更できます。Windows: Space＝再生/停止、←＝1秒戻る、Shift＋←＝0.5秒戻る、A/B＝区間指定。</p></main><div aria-label="スクリーンセーバー。画面をタップして戻る" class="screen-saver" hidden="" id="screenSaver" role="button" tabindex="0"><div aria-hidden="true" class="saver-orb"></div></div><audio id="audio" playsinline="" preload="metadata"></audio><script>
 (()=>{'use strict';
 // Keep only the small theme preference; never store MP3 audio.
 const darkModeToggle=document.getElementById('darkMode');
@@ -2222,13 +2194,13 @@ function changeTrackFromButton(direction){
   if(direction<0&&wasPlaying&&ready){audio.currentTime=0;const t=currentTrack();if(t){t.position=0;t.selectedChapter=0}draw()}
   return;
  }
- // Playback navigation starts the target at its beginning; paused navigation
- // changes the active source without starting it, preserving its saved position.
+ // All track changes start the target at time zero. Chapter boundaries, joins,
+ // stars and other study records remain untouched. Paused navigation stays paused.
  if(wasPlaying)tracks[target].position=0;
  loadSlot(target,false,wasPlaying);
 }
 function draw(){updateStarOnlyUI();document.querySelector('#moveUp').disabled=active===0||!tracks[active];document.querySelector('#moveDown').disabled=active===tracks.length-1||!tracks[active];slots.forEach((b,i)=>{b.classList.toggle('active',i===active);b.querySelector('span').textContent=tracks[i]?.name||'未選択';b.title=tracks[i]?.name||'音源 '+(i+1)});$('#now').textContent=currentTrack()?`音源 ${active+1}：${currentTrack().name}`:`音源 ${active+1}：未選択`;$('#current').textContent=fmt(audio.currentTime);$('#duration').textContent=fmt(audio.duration);seek.max=Number.isFinite(audio.duration)?String(audio.duration):'0';if(document.activeElement!==seek)seek.value=String(audio.currentTime||0);play.textContent=studyPhase==='gap'?'▶ ポーズを終了':audio.paused?'▶ 再生':'Ⅱ 停止';studyRender();buttons();updateTrackSwitches();maybeDrawChapters();updateMergeControls();drawWaveform()}
-function storePosition(){const t=currentTrack();if(t&&ready&&Number.isFinite(audio.currentTime))t.position=audio.currentTime}function loadSlot(i,skipStore=false,autoPlay=false){if(i<0||i>=tracks.length)return;starCurrentIndex=-1;starFinished=false;starSeekGuard=false;if(!skipStore)storePosition();studyReset();audio.pause();if(pendingLoaded)audio.removeEventListener('loadedmetadata',pendingLoaded);if(pendingError)audio.removeEventListener('error',pendingError);pendingLoaded=null;pendingError=null;active=i;ready=false;lastChapterDraw=-1;lastFollowedChapter=-1;chapterFollow=true;analysisId++;const token=++loadId;audio.removeAttribute('src');audio.load();const t=currentTrack();draw();updateMediaSession();updateChapterRecordManager();if(!t){maybeDrawChapters(true);msg(`音源 ${i+1} は未選択です。下の「MP3を追加・入れ替え」から選んでください。`);return}maybeDrawChapters(true);$('#chapterstatus').textContent=t.chapters?'チャプターを復元しました':'無音区間を解析します';msg('読み込み中: '+t.name);audio.src=t.url;audio.defaultPlaybackRate=Number(speed.value);audio.playbackRate=Number(speed.value);applyPitchSetting();audio.load();const loaded=()=>{if(token!==loadId)return;audio.playbackRate=Number(speed.value);applyPitchSetting();ready=true;t.duration=audio.duration;starCurrentIndex=-1;updateChapterRecordManager();try{audio.currentTime=Math.min(t.position||0,Number.isFinite(audio.duration)?audio.duration:0)}catch(e){}draw();maybeDrawChapters(true);msg((autoPlay?'読み込み完了（自動再生）: ':'読み込み完了（一時停止中）: ')+t.name);if(!t.chapters)analyzeTrack(t,token);if(autoPlay){audio.play().catch(e=>msg('次の音源を自動再生できません: '+e.message,true))}};const failed=()=>{if(token!==loadId)return;ready=false;draw();msg('読み込みに失敗しました。音源が端末にダウンロードされているか確認してください。',true)};pendingLoaded=loaded;pendingError=failed;audio.addEventListener('loadedmetadata',loaded,{once:true});audio.addEventListener('error',failed,{once:true});}function moveTrack(direction){
+function storePosition(){/* 音源を切り替えた際の再生位置は保存しない。チャプター・学習記録は別管理。 */}function loadSlot(i,skipStore=false,autoPlay=false){if(i<0||i>=tracks.length)return;starCurrentIndex=-1;starFinished=false;starSeekGuard=false;if(!skipStore)storePosition();studyReset();audio.pause();if(pendingLoaded)audio.removeEventListener('loadedmetadata',pendingLoaded);if(pendingError)audio.removeEventListener('error',pendingError);pendingLoaded=null;pendingError=null;active=i;ready=false;if(tracks[i])tracks[i].position=0;lastChapterDraw=-1;lastFollowedChapter=-1;chapterFollow=true;analysisId++;const token=++loadId;audio.removeAttribute('src');audio.load();const t=currentTrack();draw();updateMediaSession();updateChapterRecordManager();if(!t){maybeDrawChapters(true);msg(`音源 ${i+1} は未選択です。下の「MP3を追加・入れ替え」から選んでください。`);return}maybeDrawChapters(true);$('#chapterstatus').textContent=t.chapters?'チャプターを復元しました':'無音区間を解析します';msg('読み込み中: '+t.name);audio.src=t.url;audio.defaultPlaybackRate=Number(speed.value);audio.playbackRate=Number(speed.value);applyPitchSetting();audio.load();const loaded=()=>{if(token!==loadId)return;audio.playbackRate=Number(speed.value);applyPitchSetting();ready=true;t.duration=audio.duration;starCurrentIndex=-1;updateChapterRecordManager();try{t.position=0;audio.currentTime=0}catch(e){}draw();maybeDrawChapters(true);msg((autoPlay?'読み込み完了（自動再生）: ':'読み込み完了（一時停止中）: ')+t.name);if(!t.chapters)analyzeTrack(t,token);if(autoPlay){audio.play().catch(e=>msg('次の音源を自動再生できません: '+e.message,true))}};const failed=()=>{if(token!==loadId)return;ready=false;draw();msg('読み込みに失敗しました。音源が端末にダウンロードされているか確認してください。',true)};pendingLoaded=loaded;pendingError=failed;audio.addEventListener('loadedmetadata',loaded,{once:true});audio.addEventListener('error',failed,{once:true});}function moveTrack(direction){
  const target=active+direction;
  if(target<0||target>=tracks.length||!tracks[active])return;
  storePosition();
@@ -2239,7 +2211,7 @@ function storePosition(){const t=currentTrack();if(t&&ready&&Number.isFinite(aud
  draw();maybeDrawChapters(true);
  updateMediaSession();
  rememberCurrentLesson();
- msg(`音源を${target+1}番に移動しました。再生位置とチャプター設定は保持しています。`);
+ msg(`音源を${target+1}番に移動しました。チャプター設定は保持しています。`);
 }
 $('#moveUp').onclick=()=>moveTrack(-1);
 $('#moveDown').onclick=()=>moveTrack(1);
@@ -2547,6 +2519,9 @@ function mediaChapterOrTrack(direction){
 }
 function updateMediaSession(){
  if(!('mediaSession' in navigator))return;
+ /* PIP_ADDON_MEDIA_START */
+ if(window.__elpPipActive && audio.paused)return;
+ /* PIP_ADDON_MEDIA_END */
  const t=currentTrack();
  try{
   // Display the currently selected local file name on iOS lock screen and external media displays.
@@ -2576,7 +2551,47 @@ if('mediaSession' in navigator){
  fileInput.addEventListener('change',()=>queueMicrotask(updateMediaSession));
  updateMediaSession();
 }
-window.__elpPipBridge={audio, chapter:(d)=>mediaChapterOrTrack(d), play:()=>mediaPlay(), pause:()=>audio.pause(), ready:()=>ready, track:()=>currentTrack()?.name||'未選択'};window.addEventListener('pagehide',e=>{if(!e.persisted){audio.pause();tracks.forEach(t=>{if(t)URL.revokeObjectURL(t.url)})}});draw()})();
+/* PIP_ADDON_BRIDGE_START: optional bridge, safe to delete. */
+// PiP only: first back press restarts the current chapter; additional quick
+// presses walk back one chapter per press.  Native PiP events can arrive later
+// than a normal in-page tap, so a slightly longer window is required.
+const PIP_PREVIOUS_REPEAT_MS=1800;
+let pipPreviousTarget=-1,pipPreviousAt=0,pipPreviousTrack=null;
+function pipBackwardChapter(){
+ const t=currentTrack(),cs=t?.chapters||[];
+ if(!ready||!cs.length)return {ok:false};
+ const now=performance.now(),pos=audio.currentTime;
+ let idx=0;
+ for(let j=0;j<cs.length;j++){if(cs[j]<=pos+0.05)idx=j;else break}
+ const chained=(pipPreviousTrack===t&&pipPreviousTarget>=0&&now-pipPreviousAt<=PIP_PREVIOUS_REPEAT_MS);
+ let target=idx;
+ if(starOnly){
+  // Maintain bookmarked-chapter ordering in ☆-only mode.
+  const starred=savedChapterIndices(t);
+  if(!starred.length)return {ok:false,reason:'no-stars'};
+  const candidates=starred.filter(i=>i<=idx);
+  target=candidates.length?candidates[candidates.length-1]:starred[0];
+  if(chained){const previous=starred.filter(i=>i<pipPreviousTarget);target=previous.length?previous[previous.length-1]:starred[0]}
+ }else if(chained){
+  target=Math.max(0,pipPreviousTarget-1);
+ }
+ pipPreviousTarget=target;pipPreviousTrack=t;pipPreviousAt=now;
+ studyReset();t.selectedChapter=target;chapterFollow=false;
+ audio.currentTime=cs[target];draw();maybeDrawChapters(true);
+ return {ok:true,from:idx+1,to:target+1,at:cs[target],chained};
+}
+function pipResetPrevious(){pipPreviousTarget=-1;pipPreviousAt=0;pipPreviousTrack=null;}
+
+window.__elpPipBridge={audio,
+ chapter:(d)=>chapterMove(d), pipBackward:()=>pipBackwardChapter(), pipResetPrevious:()=>pipResetPrevious(),
+ pipChapterInfo:()=>{const t=currentTrack(),cs=t?.chapters||[];let i=0;for(let j=0;j<cs.length;j++){if(cs[j]<=audio.currentTime+0.05)i=j;else break}return {index:i+1,total:cs.length,at:cs[i]||0}},
+ external:(d)=>mediaChapterOrTrack(d), play:()=>mediaPlay(), pause:()=>audio.pause(),
+ seek:(seconds)=>{if(!ready||!Number.isFinite(audio.duration))return;studyReset();audio.currentTime=Math.max(0,Math.min(seconds,Math.max(0,audio.duration-0.1)));draw()},
+ ready:()=>ready, track:()=>currentTrack()?.name||'未選択',
+ restoreMediaActions:()=>{if(!('mediaSession' in navigator))return;const original={play:()=>mediaPlay(),pause:()=>audio.pause(),nexttrack:()=>mediaChapterOrTrack(1),previoustrack:()=>mediaChapterOrTrack(-1),seekforward:()=>mediaChapterOrTrack(1),seekbackward:()=>mediaChapterOrTrack(-1)};for(const [name,handler] of Object.entries(original)){try{navigator.mediaSession.setActionHandler(name,handler)}catch(e){}}try{navigator.mediaSession.setActionHandler('seekto',null)}catch(e){}}
+};
+/* PIP_ADDON_BRIDGE_END */
+window.addEventListener('pagehide',e=>{if(!e.persisted){audio.pause();tracks.forEach(t=>{if(t)URL.revokeObjectURL(t.url)})}});draw()})();
 </script><script>(()=>{
 'use strict';
 const key='elp-control-display-order-v1';
@@ -2630,81 +2645,7 @@ if(showAll)showAll.addEventListener('click',()=>{visibility=Object.fromEntries(d
 paint();
 })();
 </script>
-<script>
-(()=>{'use strict';
-const video=document.getElementById('pipTrialVideo');
-const status=document.getElementById('pipTrialStatus');
-const safariNotice=document.getElementById('pipSafariNotice');
-const bridge=window.__elpPipBridge;
-const startButton=document.getElementById('pipStart');
-const stopButton=document.getElementById('pipStop');
-const say=s=>{status.textContent=s};
-const standalone=window.navigator.standalone===true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-const safariIOS=/iPad|iPhone|iPod/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
-const supportsWebKit=typeof video.webkitSetPresentationMode==='function';
-let pipActive=false,guardAudio=false,baseline=0,internalSeek=false,closingPiP=false;
-function isPip(){return document.pictureInPictureElement===video || video.webkitPresentationMode==='picture-in-picture'}
-function showEnvironment(){
- if(standalone){safariNotice.textContent='⚠ ホーム画面アプリとして起動しています。Safariの通常タブでこのページのURLを直接開いてください。';return}
- if(safariIOS){safariNotice.textContent='✓ Safari通常タブで起動中です。MP3を選んでから下のPiP開始を押してください。';return}
- safariNotice.textContent='Safari（iPhone）での操作を推奨します。PCではブラウザによってPiP操作が異なります。';
-}
-showEnvironment();
-function syncAudio(shouldPlay){
- if(!pipActive||closingPiP||guardAudio||!bridge?.ready())return;
- guardAudio=true;
- try{if(shouldPlay){if(bridge.audio.paused)bridge.play()}else if(!bridge.audio.paused)bridge.pause()}
- finally{setTimeout(()=>{guardAudio=false},180)}
-}
-function pipChanged(){
- pipActive=isPip();
- if(!pipActive){closingPiP=true;video.pause();setTimeout(()=>{closingPiP=false},600)}
- startButton.textContent=pipActive?'PiP表示中（16:9）':'SafariでPiP小窓を開始（16:9）';
- say(pipActive?'PiP表示中です。PDF教科書をファイルアプリなどで開いてください。2本指で小窓の大きさを調整できます。':'PiPを終了しました。');
-}
-video.addEventListener('webkitpresentationmodechanged',pipChanged);
-video.addEventListener('enterpictureinpicture',pipChanged);
-video.addEventListener('leavepictureinpicture',pipChanged);
-video.addEventListener('play',()=>{if(isPip())syncAudio(true)});
-video.addEventListener('pause',()=>{if(isPip())syncAudio(false)});
-video.addEventListener('timeupdate',()=>{if(!video.seeking)baseline=video.currentTime});
-video.addEventListener('seeked',()=>{
- if(!pipActive||closingPiP||internalSeek||!bridge?.ready())return;
- const delta=video.currentTime-baseline;
- if(Math.abs(delta)<2||Math.abs(delta)>45)return;
- bridge.chapter(delta>0?1:-1);
- say('PiPの'+(delta>0?'進む':'戻る')+'操作を検知し、チャプター移動を試みました。');
- baseline=video.currentTime;
-});
-video.addEventListener('error',()=>say('PiP用動画を読み込めません。ZIP内の pip-wide.mp4 をHTMLと同じ場所へ配置してください。'));
-video.addEventListener('loadedmetadata',()=>{if(!pipActive&&bridge?.ready())say('動画読み込み完了。PiP開始を押してください。')});
-startButton.addEventListener('click',()=>{
- if(standalone){say('ホーム画面アプリではなくSafariの通常タブで開いてください。URLをSafariに貼り付ければ利用できます。');return}
- if(!bridge?.ready()){say('先に音源フォルダからMP3を読み込んでください。');return}
- if(isPip()){say('すでにPiP表示中です。');return}
- if(supportsWebKit&&typeof video.webkitSupportsPresentationMode==='function'&&!video.webkitSupportsPresentationMode('picture-in-picture')){
-  say('このSafari環境では動画PiPを開始できません。動画の再生を試し、標準のPiPボタンも確認してください。');return;
- }
- try{
-  // On iPhone, invoke both directly inside the tap gesture; do not await video.play().
-  const p=video.play();
-  if(p&&typeof p.catch==='function')p.catch(e=>say('PiP用動画を再生できません: '+e.message));
-  if(supportsWebKit){video.webkitSetPresentationMode('picture-in-picture')}
-  else if(typeof video.requestPictureInPicture==='function'){
-   const q=video.requestPictureInPicture();if(q&&typeof q.catch==='function')q.catch(e=>say('PiPを開始できません: '+e.message));
-  }else say('PiPを使えません。iPhoneのSafari通常タブで開き直してください。');
- }catch(e){say('PiPを開始できません: '+e.message+'。下の動画コントロールからPiPアイコンを試してください。')}
-});
-stopButton.addEventListener('click',()=>{
- closingPiP=true;pipActive=false;
- try{
-  if(video.webkitPresentationMode==='picture-in-picture'&&supportsWebKit)video.webkitSetPresentationMode('inline');
-  else if(document.pictureInPictureElement===video&&document.exitPictureInPicture)document.exitPictureInPicture().catch(()=>{});
-  video.pause();pipChanged();
- }catch(e){say('PiPを終了できません: '+e.message)}
-});
-document.getElementById('pipTrialPrev').addEventListener('click',()=>{if(bridge?.ready())bridge.chapter(-1);else say('先にMP3を読み込んでください。')});
-document.getElementById('pipTrialNext').addEventListener('click',()=>{if(bridge?.ready())bridge.chapter(1);else say('先にMP3を読み込んでください。')});
-document.getElementById('pipTrialPlay').addEventListener('click',()=>{if(!bridge?.ready()){say('先にMP3を読み込んでください。');return}if(bridge.audio.paused)bridge.play();else bridge.pause()});
-})();
-</script></body></html>
+<!-- PIP_ADDON_SCRIPT_START -->
+<script src="pip-addon/pip.js" defer></script>
+<!-- PIP_ADDON_SCRIPT_END -->
+</body></html>
