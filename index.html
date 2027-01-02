@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
-<!-- English MP3 Player v32: compact chapter registration and focus mode editing --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
+<!-- English MP3 Player v33: viewport-compact playback mode and shared mode switch --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f5f7fb" name="theme-color"/><title>English Listening Player</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}main{max-width:650px;margin:10px auto 40px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 18px #152c4b12}h1{font-size:21px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}button,input,select{font:inherit}button{border:0;border-radius:13px;min-height:49px;padding:10px 8px;background:#e8eef8;color:#18345b;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{filter:brightness(.9)}button:disabled{opacity:.4}button:focus-visible,input:focus-visible{outline:3px solid #88aaf6;outline-offset:2px}.top{background:#fff;padding:12px 0;border-bottom:1px solid #e4eaf4}.playrow{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:9px;align-items:center}.play{background:#2059d4;color:#fff;min-height:104px;font-size:24px;border-radius:22px;box-shadow:0 5px 14px #2059d43b}.rew{min-height:82px;font-size:16px}.smallhint{font-size:12px;color:#536680;text-align:center;margin:7px 0 0}.now{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}.times{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#2059d4;margin:9px 0;min-height:25px}.section{margin-top:16px}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slot{min-height:61px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;font-size:14px}.slot span{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}.slot small{font-size:10px;font-weight:500;color:#64748b}.slot.active{background:#dce8ff;outline:2px solid #2157cb;color:#153d92}.pick{position:relative;display:block;overflow:hidden;text-align:center;background:#245dce;color:#fff;border-radius:13px;padding:15px 8px;font-weight:700;margin-top:9px;min-height:52px}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:100px;cursor:pointer}.clearall{display:block;width:auto;min-height:40px;margin:8px 0 0 auto;padding:8px 12px;font-size:12px;font-weight:600;background:#fff0ef;color:#a42617;border:1px solid #f2c8c4}.status{font-size:13px;color:#52617a;line-height:1.5;padding:9px;background:#f4f6fa;border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a42617}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:14px}.speedrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.speedrow select{padding:11px;border:1px solid #c0cce0;border-radius:10px;background:white}.ab{background:#f3f7ff;border:1px solid #d1def5;padding:13px;border-radius:15px}.ab .grid{margin:8px 0}.abstate{font-size:13px;line-height:1.6;color:#425677;margin-top:8px}.activeAB{background:#2059d4;color:white}.note{font-size:12px;color:#64748b;line-height:1.7;margin:16px 0 0}@media(max-width:370px){main{padding:12px}.play{font-size:21px}.rew{font-size:14px}.grid button{font-size:12px;padding:8px 3px}}
 .prefrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prefrow label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.prefrow select{min-width:0;padding:10px;border:1px solid #bac8de;border-radius:10px;background:white;font-size:16px}.controlprefs{margin-top:14px}.play{min-height:116px;font-size:26px}.rew{min-height:88px}.slots .slot{font-size:11px}
 .chapters{margin-top:12px}.chapterbar{display:flex;gap:3px;overflow-x:auto;padding:5px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}.chapter{flex:0 0 54px;min-width:54px;min-height:46px;background:#edf2fa;border:1px solid #d4e0f2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;scroll-snap-align:start}.chapter strong{font-size:12px}.chapter small{font-size:10px;font-variant-numeric:tabular-nums}.chapter.selected{background:linear-gradient(90deg,var(--chapter-fill,#6f9df3) 0 calc(var(--chapter-progress,0) * 100%),var(--chapter-base,#dce8ff) calc(var(--chapter-progress,0) * 100%) 100%);border:2px solid #2059d4}.chapteropts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}.chapteropts select{font-size:16px;padding:7px;border:1px solid #c4d1e4;border-radius:8px}.chapteractions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chapterrepeat{display:flex;align-items:center;gap:10px;margin:9px 0}.chapterrepeat button{flex:1}.chapterrepeat button.on{background:#2059d4;color:white}.chapterhelp{font-size:12px;color:#5b6a7d;margin:6px 0}
@@ -733,6 +733,81 @@ body.focus-play-mode .chapter-group,
 body.focus-play-mode .chapter-group .chapter{height:80px;min-height:80px;max-height:80px}
 
 
+
+/* v33: The shared header keeps the mode selector at one consistent viewport position.
+   The normal page can scroll below it; the playback page uses a small vertical footprint. */
+.player-mode-header{position:sticky;top:calc(env(safe-area-inset-top) + 26px);z-index:20;background:#fff;padding-bottom:1px}
+body.dark-mode .player-mode-header{background:#172233}
+.player-mode-header .player-title{min-height:32px;height:32px;margin:0 0 4px;white-space:nowrap}
+.player-mode-header .focus-mode-switchbar{margin:0 0 7px}
+@media(max-width:370px){
+ .player-mode-header{top:calc(env(safe-area-inset-top) + 22px)}
+ .player-mode-header .player-title{font-size:19px}
+}
+body.focus-play-mode main{
+ /* Leave vertical scrolling available only as a fallback on exceptionally short screens. */
+ margin-bottom:0;padding-bottom:8px;
+ --focus-row-height:54px;
+ --focus-row-height:clamp(50px,calc((100vh - 455px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 3),68px);
+ --focus-row-height:clamp(50px,calc((100dvh - 455px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 3),68px);
+}
+body.focus-play-mode .player-mode-header .player-title{font-size:15px;gap:6px}
+body.focus-play-mode .player-mode-header .player-title-icon{width:22px;height:22px;border-radius:6px}
+body.focus-play-mode .top{padding:3px 0 0;border-bottom:0}
+body.focus-play-mode .now{font-size:12px;line-height:16px;margin:0 0 4px}
+body.focus-play-mode .five-controls{gap:4px;align-items:stretch}
+body.focus-play-mode .five-controls .rew{height:50px;min-height:50px;padding:3px 1px;gap:2px;font-size:18px;border-radius:9px}
+body.focus-play-mode .five-controls .rew span{font-size:9px;line-height:11px}
+body.focus-play-mode .five-controls .play{height:50px;min-height:50px;padding:3px 2px;font-size:15px;border-radius:10px}
+body.focus-play-mode .chapters{margin-top:5px}
+body.focus-play-mode .focus-chapter-toolbar{margin:0 0 2px;font-size:11px;gap:4px}
+body.focus-play-mode #focusGoCurrent{min-height:27px;padding:3px 8px;font-size:11px}
+body.focus-play-mode .chapterbar{
+ min-height:calc(var(--focus-row-height) * 3 + 12px);
+ max-height:calc(var(--focus-row-height) * 3 + 12px);
+ padding:2px 2px 4px;scrollbar-width:none;
+}
+body.focus-play-mode .chapterbar::-webkit-scrollbar{display:none}
+body.focus-play-mode .focus-chapter-page{height:calc(var(--focus-row-height) * 3 + 6px);gap:3px}
+body.focus-play-mode .focus-chapter-row{
+ height:var(--focus-row-height);min-height:var(--focus-row-height);flex-basis:var(--focus-row-height)
+}
+body.focus-play-mode .focus-chapter-row>.chapter,
+body.focus-play-mode .chapter-group,
+body.focus-play-mode .chapter-group .chapter,
+body.focus-play-mode .chapter{
+ height:var(--focus-row-height);min-height:var(--focus-row-height);max-height:var(--focus-row-height)
+}
+body.focus-play-mode .chapter .chapter-play{
+ height:calc(100% - 24px);min-height:0;padding:0;gap:0
+}
+body.focus-play-mode .chapter .chapter-play strong{font-size:12px;line-height:13px}
+body.focus-play-mode .chapter .chapter-play small{font-size:10px;line-height:11px}
+body.focus-play-mode .chapter .chapter-star{height:24px;min-height:0}
+body.focus-play-mode .chapter .chapter-star .star-visible{font-size:14px;line-height:18px}
+body.focus-play-mode .star-playback-controls{margin:3px 0 3px;gap:5px}
+body.focus-play-mode .star-playback-controls button{min-height:30px;padding:4px 8px;font-size:12px;border-radius:7px}
+body.focus-play-mode #chapterMergePanel{padding:5px;margin:0 0 3px;border-radius:8px}
+body.focus-play-mode #chapterMergePanel>.chapter-star-editor{padding:3px 5px;margin:0 0 4px;gap:4px;border-radius:7px}
+body.focus-play-mode .chapter-star-editor>strong{font-size:12px}
+body.focus-play-mode .chapter-star-editor #detailChapterStar{min-height:28px;padding:3px 6px;font-size:11px}
+body.focus-play-mode #chapterMergePanel>strong,
+body.focus-play-mode #chapterMergePanel>p.lesson-help,
+body.focus-play-mode #detailChapterStarInfo.is-standard-help{display:none}
+body.focus-play-mode .chapter-merge-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0}
+body.focus-play-mode .chapter-merge-actions button{min-width:0;min-height:30px;padding:4px 2px;font-size:11px;line-height:1.2;border-radius:7px}
+body.focus-play-mode #chapterMergePanel .lesson-help{font-size:10px;line-height:1.25;margin:3px 0 0}
+body.focus-play-mode #detailChapterStarInfo.is-standard-help{display:none}
+body.focus-play-mode .seekwrap{padding-top:10px}
+body.focus-play-mode .chapterticks{top:0;height:8px}
+body.focus-play-mode .chaptertick{height:6px}
+body.focus-play-mode .chaptertick.current{height:8px}
+body.focus-play-mode #seek{margin:2px 0;min-height:22px}
+body.focus-play-mode .times{font-size:11px;line-height:14px}
+body.focus-play-mode .repeatsettings{margin-top:5px}
+body.focus-play-mode .repeatsettings .chapterrepeat{margin:0}
+body.focus-play-mode #repeatChapter{min-height:34px;padding:4px 8px;font-size:12px;border-radius:8px}
+
 /* Per-section visibility controls; retain each section in the DOM and its state. */
 .reorderable-controls .control-config-item.control-is-hidden{display:none!important}
 .control-order-visibility{display:flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap;font-size:12px;cursor:pointer}
@@ -785,7 +860,7 @@ body.dark-mode .backup-restore-panel select{background:#203653;color:#fff}
   window.addEventListener('load',goTop);
   window.addEventListener('beforeunload',goTop);
 })();
-</script></head><body><main><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
+</script></head><body><main><header class="player-mode-header"><h1 class="player-title"><img alt="" class="player-title-icon" src="app-icon-180.png"/>English Listening Player</h1><div class="focus-mode-switchbar"><span class="focus-mode-label">画面表示</span><div class="focus-mode-segments" role="group" aria-label="画面表示モード"><button id="focusModeNormal" type="button" aria-pressed="true">通常</button><button id="focusModePlay" type="button" aria-pressed="false">▶ 再生</button></div></div></header><section class="section"><h2 id="trackListHeading">音源</h2><div aria-label="教材フォルダの再選択" class="quick-folder">
 <p aria-live="polite" class="quick-folder-name" id="lastFolderName">前回のフォルダ：未登録</p>
 <label class="quick-folder-btn" id="quickFolderLabel"><span id="quickFolderButtonText">📂 教材フォルダを選択</span>
 <input aria-label="前回の教材フォルダを再選択" directory="" id="quickLessonFolder" multiple="" type="file" webkitdirectory=""/>
@@ -841,7 +916,7 @@ body.dark-mode .backup-restore-panel select{background:#203653;color:#fff}
 <div class="lesson-limit-row"><label for="lessonCapacity">この教材の最大音源数</label>
 <select aria-label="選択した教材の最大音源数" disabled="" id="lessonCapacity"><option value="3">3音源</option><option value="6">6音源</option><option value="9">9音源</option><option selected="" value="12">12音源</option><option value="15">15音源</option><option value="18">18音源</option><option value="21">21音源</option><option value="24">24音源</option><option value="27">27音源</option><option value="30">30音源</option><option value="33">33音源</option><option value="36">36音源</option><option value="39">39音源</option><option value="42">42音源</option><option value="45">45音源</option><option value="48">48音源</option><option value="51">51音源</option><option value="54">54音源</option><option value="57">57音源</option><option value="60">60音源</option><option value="63">63音源</option><option value="66">66音源</option><option value="69">69音源</option><option value="72">72音源</option><option value="75">75音源</option><option value="78">78音源</option><option value="81">81音源</option><option value="84">84音源</option><option value="87">87音源</option><option value="90">90音源</option><option value="93">93音源</option><option value="96">96音源</option><option value="99">99音源</option></select></div>
 <p class="lesson-help">3・6・9…99音源から選択できます。教材ごとに設定を記憶します。音源数を変更すると選択中の教材を読み直し、再生位置はリセットされます。</p>
-</section></div></details></section><div class="top"><div class="focus-mode-switchbar"><span class="focus-mode-label">画面表示</span><div class="focus-mode-segments" role="group" aria-label="画面表示モード"><button id="focusModeNormal" type="button" aria-pressed="true">通常</button><button id="focusModePlay" type="button" aria-pressed="false">▶ 再生</button></div></div><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div class="focus-chapter-toolbar"><span>チャプター一覧</span><button id="focusGoCurrent" type="button">現在位置へ</button></div><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
+</section></div></details></section><div class="top"><div class="now" id="now">MP3を選択してください</div><div aria-label="再生と移動の操作" class="playrow five-controls"><button aria-label="前の音源" class="rew track-side" disabled="" id="trackBack">⏮<span>前の音源</span></button><button aria-label="前のチャプター" class="rew" disabled="" id="back">◀<span>前のチャプター</span></button><button aria-label="再生または一時停止" class="play" disabled="" id="play">▶ 再生</button><button aria-label="次のチャプター" class="rew" disabled="" id="half">▶<span>次のチャプター</span></button><button aria-label="次の音源" class="rew track-side" disabled="" id="trackForward">⏭<span>次の音源</span></button></div><div class="chapters"><div class="focus-chapter-toolbar"><span>チャプター一覧</span><button id="focusGoCurrent" type="button">現在位置へ</button></div><div aria-label="チャプター一覧" class="chapterbar" id="chapterbar"><span class="chapterhelp">音源を読み込むと無音区間から自動生成します</span></div><div class="star-playback-controls"><button aria-pressed="false" disabled="" id="starOnlyToggle" type="button">☆ 登録のみ OFF</button><button aria-controls="chapterMergePanel" aria-expanded="false" id="chapterMergeDetailsToggle" type="button">詳細 ▾</button><span aria-live="polite" id="starPlaybackHint">☆を登録すると、登録した英文だけを再生できます。</span></div><div aria-label="チャプターの手動結合" class="chapter-merge-panel" hidden="" id="chapterMergePanel">
 <div class="chapter-star-editor"><strong>☆ チャプター登録</strong><button type="button" id="detailChapterStar" disabled>☆ 現在のチャプターを登録</button></div>
 <strong>チャプターを結合</strong>
 <div class="chapter-merge-actions"><button disabled="" id="mergePrevChapter" type="button">◀ 前と結合</button><button disabled="" id="mergeNextChapter" type="button">次と結合 ▶</button><button disabled="" id="unmergeChapterGroup" type="button">結合解除</button></div>
@@ -1546,6 +1621,7 @@ function updateDetailChapterStar(){
  const saved=index>=0&&chapterStarSet(t).has(index+1);
  button.classList.toggle('is-saved',saved);
  button.textContent=index<0?'☆ 現在のチャプターを登録':`${saved?'★ 登録解除':'☆ 登録する'}（チャプター ${index+1}）`;
+ info.classList.toggle('is-standard-help',!starOnly&&!t?.pendingChapterReview);
  info.textContent=starOnly?'登録のみOFFにすると編集できます。':t?.pendingChapterReview?'チャプター記録の不一致を先に確認してください。':'現在の再生位置のチャプターを登録・解除します。再生位置は変更しません。';
 }
 $('#detailChapterStar').addEventListener('click',()=>{
@@ -1562,7 +1638,7 @@ function updateMergeControls(){
  prev.disabled=blocked||idx<=0;next.disabled=blocked||idx>=groups.length-1;
  const g=groups[idx];undo.disabled=blocked||!g||g.first===g.last;
  label.textContent=!ready||!t?'音源を読み込んでください。':t.pendingChapterReview?'記録の不一致を解決してから結合してください。':
-  g?`選択：元のチャプター ${g.first+1}${g.last>g.first?'〜'+(g.last+1):''} ／ ${groups.length}グループ。外枠が結合範囲です。`:'チャプターを選んでください。';
+  g?`選択：元のチャプター ${g.first+1}${g.last>g.first?'〜'+(g.last+1):''} ／ ${groups.length}グループ${focusPlayMode?'':'。外枠が結合範囲です。'}`:'チャプターを選んでください。';
 }
 $('#chapterMergeDetailsToggle').addEventListener('click',()=>{
  if(starOnly)return;const toggle=$('#chapterMergeDetailsToggle'),panel=$('#chapterMergePanel');
@@ -1961,30 +2037,47 @@ function applyFocusPlayMode(){
  chapterFollow=true;lastFollowedChapter=-1;lastChapterDraw=-1;
  const heading=$('.focus-chapter-toolbar span');
  if(heading)heading.textContent=focusPlayMode?'チャプター一覧（3段・横送り）':'チャプター一覧';
- drawChapters();maybeDrawChapters(true);
+ drawChapters();maybeDrawChapters(true);updateMergeControls();
 }
+let normalModeScrollY=0;
 function selectFocusMode(value){
  if(focusPlayMode===value)return;
- // Keep the mode selector at the same viewport height when normal-mode
- // controls above it appear/disappear. Do not jump to the page top.
- const switchbar=document.querySelector('.focus-mode-switchbar');
- const previousTop=switchbar?switchbar.getBoundingClientRect().top:0;
+ // The sticky common header stays at the same top inset in either mode.
+ // Return to the same scroll position in normal mode for source management.
+ if(value)normalModeScrollY=window.scrollY||0;
  focusPlayMode=value;
  try{localStorage.setItem(FOCUS_MODE_KEY,focusPlayMode?'1':'0')}catch(e){}
  applyFocusPlayMode();
- const keepSwitchInPlace=()=>{
-  if(!switchbar)return;
-  const currentTop=switchbar.getBoundingClientRect().top;
-  const delta=currentTop-previousTop;
-  if(Math.abs(delta)>1){
-   const scrolling=document.scrollingElement||document.documentElement;
-   scrolling.scrollTop+=delta;
-  }
- };
- // Apply immediately and once after iOS Safari finishes recalculating layout.
- keepSwitchInPlace();
- requestAnimationFrame(()=>{keepSwitchInPlace();requestAnimationFrame(keepSwitchInPlace)});
+ window.scrollTo(0,value?0:normalModeScrollY);
+ scheduleFocusFit();
 }
+let focusFitFrame=0;
+function scheduleFocusFit(){
+ if(focusFitFrame)return;
+ focusFitFrame=requestAnimationFrame(()=>{
+  focusFitFrame=0;
+  const main=document.querySelector('main');
+  if(!main)return;
+  if(!focusPlayMode){main.style.removeProperty('--focus-row-height');return;}
+  const bar=document.getElementById('chapterbar');
+  const viewport=window.visualViewport?.height||window.innerHeight;
+  if(!bar||!viewport)return;
+  // Reserve room for the actual rendered header, details and playback controls.
+  // Do not lock vertical scrolling or clip controls on exceptionally short screens.
+  const pageBottom=main.getBoundingClientRect().bottom+window.scrollY+
+   (parseFloat(getComputedStyle(document.body).paddingBottom)||0);
+  const rowHeight=(bar.getBoundingClientRect().height-12)/3;
+  const wanted=Math.max(50,Math.min(68,Math.floor(rowHeight+(viewport-pageBottom-2)/3)));
+  if(Math.abs(wanted-rowHeight)>.8)main.style.setProperty('--focus-row-height',wanted+'px');
+ });
+}
+window.addEventListener('resize',scheduleFocusFit,{passive:true});
+window.visualViewport?.addEventListener('resize',scheduleFocusFit,{passive:true});
+if(typeof ResizeObserver==='function'){
+ const focusSizeObserver=new ResizeObserver(scheduleFocusFit);
+ focusSizeObserver.observe(document.querySelector('main'));
+}
+queueMicrotask(scheduleFocusFit);
 $('#focusModeNormal').addEventListener('click',()=>selectFocusMode(false));
 $('#focusModePlay').addEventListener('click',()=>selectFocusMode(true));
 // Touching a tile is not a swipe. Lock only after a genuine horizontal drag.
